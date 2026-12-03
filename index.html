@@ -878,6 +878,7 @@ footer{border-top:1px solid var(--line)}
       </aside>
 
       <main class="qmain">
+        <div id="qbLoadTip" style="display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#f9edeb;border:1px solid #e3c8c3;color:#6d5d59;font-size:13px">正在读取量化数据（约 1.5MB，首次需几秒）…</div>
         <div class="qbar">
           <label class="qfld"><span>指数</span>
             <select class="qsel" id="qbIdx" onchange="qbSetIdx(this.value)"></select>
@@ -890,6 +891,9 @@ footer{border-top:1px solid var(--line)}
           </div>
           <div class="qfld"><span>时间范围（下方色条可拖拽微调）</span>
             <div class="qseg" id="qbRange"></div>
+          </div>
+          <div class="qfld"><span>分位样本（红绿区间与 P90/P10 的来源）</span>
+            <div class="qseg" id="qbPwin"></div>
           </div>
           <div class="qfld"><span>数据更新</span>
             <div style="font-size:12.5px;color:var(--ink2);padding:9px 0;font-variant-numeric:tabular-nums" id="qbAsOf">—</div>
@@ -1568,7 +1572,7 @@ function route(){
   });
   const second = target.startsWith('stocks-') || target === 'quant';
   document.getElementById('nav2Wrap').style.display = second ? '' : 'none';
-  if (target === 'quant') { try { qbInit(); } catch(e) { console.warn('quant', e); } }
+  if (target === 'quant') { qbEnsure(); }
   window.scrollTo({top:0, behavior:'instant'});
 }
 window.addEventListener('hashchange', route);
@@ -1596,14 +1600,34 @@ var QB_C20 = '#8a6ba8';
 var QB_RANGE = [ {id:'1y',n:'近1年',y:1}, {id:'2y',n:'近2年',y:2},
                   {id:'3y',n:'近3年',y:3}, {id:'5y',n:'近5年',y:5},
                   {id:'10y',n:'近10年',y:10}, {id:'all',n:'全部',y:0} ];
-var QB = {idx:'000985', mas:[], long:'Y1', t20:true, range:'2y',
-          i0:null, i1:null, ready:false};
+var QB = {idx:'000985', mas:[], long:'Y1', t20:true, range:'2y', pwin:5,
+          i0:null, i1:null, ready:false, loading:false};
 
 function qbGroup(btn){ var g=btn.parentNode; g.classList.toggle('open'); }
 
 function qbIndexName(code){
   var q = D && D.qb && D.qb.idx && D.qb.idx[code];
   return q ? q.n : code;
+}
+
+function qbEnsure(){
+  if(D && D.qb){ try{ qbInit(); }catch(e){ console.warn('quant', e); } return; }
+  if(QB.loading) return;
+  QB.loading = true;
+  var tip = document.getElementById('qbLoadTip');
+  if(tip) tip.style.display = '';
+  var u = 'data_quant.json' + (window.__QV ? ('?v=' + window.__QV) : '');
+  fetch(u)
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(j){
+      D.qb = j.qb; QB.loading = false;
+      if(tip) tip.style.display = 'none';
+      try{ qbInit(); }catch(e){ console.warn('quant', e); }
+    })
+    .catch(function(e){
+      QB.loading = false;
+      if(tip){ tip.style.display = ''; tip.textContent = '量化数据读取失败（' + e.message + '）'; }
+    });
 }
 
 function qbInit(){
@@ -1640,6 +1664,12 @@ function qbInit(){
       return '<button data-r="'+m.id+'" class="'+(QB.range===m.id?'on':'')+'" onclick="qbSetRange(\''+m.id+'\')">'+m.n+'</button>';
     }).join('');
   }
+  var pb = document.getElementById('qbPwin');
+  if(pb){
+    pb.innerHTML = [[3,'近3年'],[5,'近5年'],[10,'近10年'],[0,'全部']].map(function(m){
+      return '<button data-p="'+m[0]+'" class="'+(QB.pwin===m[0]?'on':'')+'" onclick="qbSetPwin('+m[0]+')">'+m[1]+'</button>';
+    }).join('');
+  }
   // 说明 tab
   var tb = document.getElementById('qbTabs');
   if(tb){
@@ -1662,6 +1692,13 @@ function qbSetRange(r){
     b.classList.toggle('on', b.dataset.r === r);
   });
   QB.i0 = null; QB.i1 = null;
+  qbRender(false);
+}
+function qbSetPwin(w){
+  QB.pwin = w;
+  document.querySelectorAll('#qbPwin button').forEach(function(b){
+    b.classList.toggle('on', +b.dataset.p === w);
+  });
   qbRender(false);
 }
 function qbSetLong(id){
@@ -1694,6 +1731,15 @@ function qbMaMeta(id){
   for(var i=0;i<QB_MA.length;i++){ if(QB_MA[i].id===id) return QB_MA[i]; }
   for(var j=0;j<QB_LONG.length;j++){ if(QB_LONG[j].id===id) return QB_LONG[j]; }
   return QB_LONG[0];
+}
+
+function qbSampleStart(){
+  var cal = D.qb.cal, n = cal.length;
+  if(!QB.pwin) return 0;
+  var s = cal[n-1], y = +s.slice(0,4) - QB.pwin;
+  var tgt = y + s.slice(4);
+  for(var k=0;k<cal.length;k++){ if(cal[k] >= tgt) return k; }
+  return 0;
 }
 
 function qbViewStart(){
@@ -1735,23 +1781,23 @@ function qbRender(reset){
   var cal = D.qb.cal, q = D.qb.idx[QB.idx];
   var fid = qbFollowed(), fm = qbMaMeta(fid);
   if(reset || QB.i0 === null){ QB.i0 = qbViewStart(); QB.i1 = cal.length - 1; }
-  var st = qbStats(q.p[fm.k], cal, QB.i0, QB.i1);
+  var si = qbSampleStart();
+  var st = qbStats(q.p[fm.k], cal, si, cal.length-1);
 
   document.getElementById('qbAsOf').textContent = D.qb.as_of;
   document.getElementById('qcNowMa').textContent = fm.n;
   var hint = document.getElementById('qbHint');
   hint.innerHTML = '<b>'+q.n+'</b> · '+q.desc+' ｜ 红绿区间与分位数均取自「'+fm.n+'」在当前窗口内的 P90/P10，'
-    + '分位数取「当前可见区间」内的 P90/P10，所以拉长/缩短时间范围会整体重算；'
-    + '可滚轮缩放、拖拽平移、下方色条拖手柄拉长或缩短视窗。';
+    + '红绿区间与分位数取自「分位样本」窗口（默认近5年）内的 P90/P10，与右侧时间范围无关——'
+    + '所以缩放到近1年，同样的绿区仍在；时间范围只控制看多少，可拖色条手柄或直接框选。';
 
   if(st){
     document.querySelector('#qcNow .val').textContent = st.v.toFixed(1) + '%';
     document.getElementById('qcNowSub').textContent = '有效家数 ' + (q.valid && q.valid[fm.k] ? q.valid[fm.k] : '—');
     var rk = document.querySelector('#qcRank .val');
     rk.textContent = 'P' + Math.round(st.p);
-    var rmeta = null;
-    for(var ri=0;ri<QB_RANGE.length;ri++){ if(QB_RANGE[ri].id===QB.range) rmeta = QB_RANGE[ri]; }
-    document.getElementById('qcRankSub').textContent = (rmeta?rmeta.n:'区间') + ' ' + st.n + ' 个交易日样本';
+    document.getElementById('qcRankSub').textContent = (QB.pwin?('近'+QB.pwin+'年'):'全部')
+      + ' ' + st.n + ' 个交易日样本';
     var zoneEl = document.getElementById('qcZone');
     zoneEl.className = 'qcard';
     var lbl, cls, sub;
@@ -2140,7 +2186,8 @@ window.addEventListener('resize', function(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  fetch('data.json?v=' + Date.now(), {cache:'no-store'})
+  window.__QV = '202612032218';
+  fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
     .catch(function(e){
