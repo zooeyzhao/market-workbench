@@ -1572,7 +1572,7 @@ function route(){
   });
   const second = target.startsWith('stocks-') || target === 'quant';
   document.getElementById('nav2Wrap').style.display = second ? '' : 'none';
-  if (target === 'quant') { qbEnsure(); }
+  if (target === 'quant') { qbEnsure(QB.idx); }
   window.scrollTo({top:0, behavior:'instant'});
 }
 window.addEventListener('hashchange', route);
@@ -1610,19 +1610,29 @@ function qbIndexName(code){
   return q ? q.n : code;
 }
 
-function qbEnsure(){
-  if(D && D.qb){ try{ qbInit(); }catch(e){ console.warn('quant', e); } return; }
-  if(QB.loading) return;
+function qbNeed(code){ return !(D && D.qb && D.qb.idx && D.qb.idx[code] && D.qb.idx[code].p); }
+
+function qbEnsure(code){
+  code = code || QB.idx;
+  if(!D || !D.qb){ return; }
+  if(!qbNeed(code)){ try{ qbInit(); }catch(e){ console.warn('quant', e); } return; }
+  if(QB.loading){ QB.queue = code; return; }
   QB.loading = true;
   var tip = document.getElementById('qbLoadTip');
-  if(tip) tip.style.display = '';
-  var u = 'data_quant.json' + (window.__QV ? ('?v=' + window.__QV) : '');
+  if(tip){ tip.style.display = ''; tip.textContent = '正在读取 ' + qbIndexName(code) + ' 的量化数据…'; }
+  var u = 'qdata_' + code + '.json' + (window.__QV ? ('?v=' + window.__QV) : '');
   fetch(u)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(j){
-      D.qb = j.qb; QB.loading = false;
+      var it = D.qb.idx[code] || {};
+      for(var k in j){ it[k] = j[k]; }
+      D.qb.idx[code] = it;
+      QB.loading = false;
       if(tip) tip.style.display = 'none';
-      try{ qbInit(); }catch(e){ console.warn('quant', e); }
+      var nx = QB.queue; QB.queue = null;
+      try{ if(QB.ready && QB.idx === code){ qbRender(true); } else { qbInit(); } }
+      catch(e){ console.warn('quant', e); }
+      if(nx && nx !== code) qbEnsure(nx);
     })
     .catch(function(e){
       QB.loading = false;
@@ -1685,7 +1695,10 @@ function qbInit(){
   qbRender(true);
 }
 
-function qbSetIdx(v){ QB.idx = v; QB.i0 = null; qbRender(true); }
+function qbSetIdx(v){
+  QB.idx = v; QB.i0 = null;
+  if(qbNeed(v)){ qbEnsure(v); } else { qbRender(true); }
+}
 function qbSetRange(r){
   QB.range = r;
   document.querySelectorAll('#qbRange button').forEach(function(b){
@@ -1777,7 +1790,7 @@ function qbStats(arr, cal, i0, i1){
 }
 
 function qbRender(reset){
-  if(!D || !D.qb || !D.qb.idx[QB.idx]) return;
+  if(!D || !D.qb || !D.qb.idx[QB.idx] || !D.qb.idx[QB.idx].p) return;
   var cal = D.qb.cal, q = D.qb.idx[QB.idx];
   var fid = qbFollowed(), fm = qbMaMeta(fid);
   if(reset || QB.i0 === null){ QB.i0 = qbViewStart(); QB.i1 = cal.length - 1; }
@@ -2186,7 +2199,7 @@ window.addEventListener('resize', function(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612032218';
+  window.__QV = '202612032223';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
