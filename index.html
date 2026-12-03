@@ -1596,7 +1596,7 @@ var QB_C20 = '#8a6ba8';
 var QB_RANGE = [ {id:'1y',n:'近1年',y:1}, {id:'2y',n:'近2年',y:2},
                   {id:'3y',n:'近3年',y:3}, {id:'5y',n:'近5年',y:5},
                   {id:'10y',n:'近10年',y:10}, {id:'all',n:'全部',y:0} ];
-var QB = {idx:'000985', mas:['M1','M3','M6'], long:'Y1', t20:true, range:'2y',
+var QB = {idx:'000985', mas:[], long:'Y1', t20:true, range:'2y',
           i0:null, i1:null, ready:false};
 
 function qbGroup(btn){ var g=btn.parentNode; g.classList.toggle('open'); }
@@ -1921,7 +1921,7 @@ function qbDraw(st, fm, fid){
 }
 
 function qbBindChart(box, g){
-  var cal = D.qb.cal, q = D.qb.idx[QB.idx];
+  var cal = D.qb.cal, q = D.qb.idx[QB.idx], fm = qbMaMeta(QB.long);
   var tip = box.querySelector('#qbTip'), hov = box.querySelector('#qbHover');
   var hit = box.querySelector('#qbHit');
   var drag = null;
@@ -1937,11 +1937,15 @@ function qbBindChart(box, g){
     var i = idxAt(ev.clientX);
     var x = g.X(i);
     hov.setAttribute('x1', x); hov.setAttribute('x2', x); hov.style.display='';
-    var rows = QB.mas.map(function(id){
-      var m = qbMaMeta(id), v = q.p[m.k][i];
-      return '<div class="r"><span><i class="dot" style="background:'+m.c+'"></i>'+m.n+'</span><b>'
+    function row(name, color, v){
+      return '<div class="r"><span><i class="dot" style="background:'+color+'"></i>'+name+'</span><b>'
         + (v===null||v===undefined?'—':v.toFixed(1)+'%')+'</b></div>';
-    }).join('');
+    }
+    var rows = row(fm.n, fm.c, q.p[fm.k][i])
+      + QB.mas.map(function(id){
+          var m = qbMaMeta(id);
+          return row(m.n, m.c, q.p[m.k][i]);
+        }).join('');
     if(QB.t20 && q.t20){
       var v20 = q.t20[fm.k] ? q.t20[fm.k][i] : null;
       rows += '<div class="r"><span><i class="dot" style="background:'+QB_C20+'"></i>前20大</span><b>'
