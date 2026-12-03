@@ -883,11 +883,8 @@ footer{border-top:1px solid var(--line)}
           <label class="qfld"><span>指数</span>
             <select class="qsel" id="qbIdx" onchange="qbSetIdx(this.value)"></select>
           </label>
-          <div class="qfld"><span>短期线与前20大（可多选叠加）</span>
+          <div class="qfld"><span>均线（可多选叠加，判读跟随所选最长的一条）</span>
             <div class="qchk" id="qbMa"></div>
-          </div>
-          <div class="qfld"><span>长期线滚动窗口</span>
-            <div class="qseg" id="qbLong"></div>
           </div>
           <div class="qfld"><span>时间范围（下方色条可拖拽微调）</span>
             <div class="qseg" id="qbRange"></div>
@@ -938,7 +935,7 @@ footer{border-top:1px solid var(--line)}
           <div class="qntabs" id="qbTabs">
             <a href="javascript:void(0)" class="on" data-nt="read">怎么读这张图</a>
             <a href="javascript:void(0)" data-nt="state">四种典型状态</a>
-            <a href="javascript:void(0)" data-nt="ma">四条线的分工</a>
+            <a href="javascript:void(0)" data-nt="ma">六条线的分工</a>
             <a href="javascript:void(0)" data-nt="idx">分指数怎么用</a>
             <a href="javascript:void(0)" data-nt="lim">局限与口径</a>
           </div>
@@ -946,8 +943,8 @@ footer{border-top:1px solid var(--line)}
           <div class="qnp on" data-np="read">
             <div class="qsteps">
               <div class="qstep"><div class="n"></div><div>
-                <div class="h">第一步 · 定立场：看长期线在哪个区</div>
-                <div class="b">长期线（默认年线，可切 3/5/10 年）占比回答的是市场的长期体质。<b>低于 30% ＝ 熊市体质</b>，<b>高于 70% ＝ 牛市体质</b>，中间是中性。这一步不猜拐点，只定多空立场——它是最慢的变量，拐点比指数滞后数月。</div>
+                <div class="h">第一步 · 定立场：看 1 年线在哪个区</div>
+                <div class="b">1 年线（可换 3 年、5 年）占比回答的是市场的长期体质。<b>低于 30% ＝ 熊市体质</b>，<b>高于 70% ＝ 牛市体质</b>，中间是中性。这一步不猜拐点，只定多空立场——它是最慢的变量，拐点比指数滞后数月。</div>
               </div></div>
               <div class="qstep"><div class="n"></div><div>
                 <div class="h">第二步 · 看趋势：季线与半年线同向还是背离</div>
@@ -965,7 +962,7 @@ footer{border-top:1px solid var(--line)}
             <h4>一句话记住</h4>
             <p><b>用年线定立场，用季线/半年线看趋势变化，用月线找节奏。</b>年线占比 &lt;30% 的市场里，月线冲高是熊市反弹的卖出区；年线占比 &gt;70% 的市场里，同样的冲高可以反复出现而不构成风险。</p>
             <h4>阈值怎么来的</h4>
-            <p>图上两条虚线是<b>所选窗口内占比序列的 P90 与 P10</b>，不是固定值——换窗口（3/5/10 年）它们会跟着变。上方绿色区为 ≥P90 的连续时段，下方红色区为 ≤P10 的连续时段，间隔 ≤5 个交易日的同色时段会合并，避免碎带。区间只描述历史分位极端，不代表买卖点。</p>
+            <p>图上两条虚线是<b>所选窗口内占比序列的 P90 与 P10</b>，不是固定值——由上方「分位样本」（近3/5/10年或全部）决定，换分位样本它们才变，缩放时间范围不会变。上方绿色区为 ≥P90 的连续时段，下方红色区为 ≤P10 的连续时段，间隔 ≤5 个交易日的同色时段会合并，避免碎带。区间只描述历史分位极端，不代表买卖点。</p>
           </div>
 
           <div class="qnp" data-np="state">
@@ -991,22 +988,26 @@ footer{border-top:1px solid var(--line)}
             <table>
               <thead><tr><th>均线</th><th>回答的问题</th><th>特性</th><th>典型用法</th></tr></thead>
               <tbody>
-                <tr><td>月线（回溯1个月）</td><td>当下超买还是超卖</td><td>快变量，在 0–100 间反复摆动</td><td>牛市中回落到 30–40% 常为回调买点；熊市中冲到 80%+ 是反弹兑现点而非追涨点</td></tr>
-                <tr><td>季线（回溯3个月）</td><td>中期趋势的参与度</td><td>中间态</td><td>观察趋势是否在改善/恶化</td></tr>
-                <tr><td>半年线（回溯6个月）</td><td>中期体质确认</td><td>慢变量</td><td>辅助确认趋势级别</td></tr>
-                <tr><td>长期线（回溯 1/3/5/10 年可选）</td><td>市场的长期「体质」</td><td>最慢，单向运动，拐点滞后于指数数月</td><td>定多空立场；顶底背离判断的主锚；不能做择时</td></tr>
-                <tr><td>前20大占比（虚线）</td><td>龙头的参与度</td><td>与长期线同窗口</td><td>只算当月流通市值最大的 20 只成分股；与全部成分的差距＝行情的「抱团度」</td></tr>
+                <tr><td>月线（回溯1个月）</td><td>当下超买还是超卖</td><td>快变量，一年自相关约 0，在 0–100 间反复摆动</td><td>牛市中回落到 30–40% 常为回调买点；熊市中冲到 80%+ 是反弹兑现点而非追涨点</td></tr>
+                <tr><td>季线（回溯3个月）</td><td>中期趋势的参与度</td><td>中间态，与半年线相关 0.84</td><td>观察趋势是否在改善/恶化</td></tr>
+                <tr><td>半年线（回溯6个月）</td><td>中期体质确认</td><td>慢变量，与 1 年线相关 0.87</td><td>辅助确认趋势级别</td></tr>
+                <tr><td><b>1 年线</b></td><td>市场的长期「体质」：多数股票是否高于过去一年的平均成本</td><td>最慢的主锚，年自相关约 0；年化有效样本约 17 年</td><td><b>定多空立场</b>（&lt;30% 熊市体质 / &gt;70% 牛市体质）；顶底背离判断的主锚；不能做择时</td></tr>
+                <tr><td><b>3 年线</b></td><td>跨年度趋势是否成立：大致对应<b>一轮库存周期</b>（3 年左右）的参与度</td><td>与 1 年线相关仅 0.67，能提供不重复的中期层；独立样本约 6 年</td><td>用来回答「这轮改善是季度扰动还是跨年趋势」；与 1 年线同向＝趋势级别在扩大，背离＝只是短期资金</td></tr>
+                <tr><td><b>5 年线</b></td><td>相对<b>一轮完整牛熊成本中枢</b>的位置，即长期套牢盘是否被解放</td><td>与 3 年线相关高达 0.88（信息高度重叠）；独立样本仅约 5 年，分位数不稳</td><td><b>边际价值低、慎用</b>。只在一种场景有不可替代性：指数突破多年新高时，看 5 年线占比是否同步走高，判断是「解放套牢盘」的全面行情，还是少数权重拉动的假突破</td></tr>
               </tbody>
             </table>
-            <h4>窗口怎么选</h4>
-            <p>「长期线」可切 1 年 / 3 年 / 5 年 / 10 年，对应 t−12、t−36、t−60、t−120 个自然月的滚动均线，<b>这是均线本身的回溯长度，不是分位数窗口</b>。窗口越长越慢、样本越少：10 年线在 2012 年起点附近没有完整历史，前几年会显示为空。分位数（P90/P10）则始终取「当前屏幕上可见区间」内的样本，所以拖长或缩短时间范围，阈值会跟着变。</p>
+            <h4>六条线怎么组合用</h4>
+            <p>默认只看 <b>1 年线</b>。<b>1 年线定立场 → 季线/半年线看趋势是否在扩大 → 月线找节奏</b>；需要判断「是不是跨年趋势」时加 3 年线；判断「长期套牢盘有没有解放」时才加 5 年线。</p>
+            <p><b>为什么不建议 5 年线与 10 年线同时看</b>：这几条线的回溯长度是 1/3/6/12/36/60 个自然月，<b>这是均线本身的长度，不是分位数窗口</b>。窗口越长，独立信息越少——一年自相关从 −0.07（1 年线）升到 0.38（3 年线）、0.46（5 年线），有效独立样本从约 17 年降到 6 年、5 年。2012 年至今只有 14 年，5 年线的不重叠样本仅约 3 个，所以「5 年线到多少算高」这类分位数没有统计意义，只能看形态。10 年线等效独立样本不足 3 年，且科创50 等新指数根本没有，故不提供。</p>
+            <p><b>分位样本要明显长于均线窗口</b>：拿近 5 年的样本给 5 年线定 P90，等于自己跟自己比。粗略规则是分位样本 ≥ 3–5 倍均线窗口；做不到时，阈值当「相对高低」看，不要当精确的历史分位。</p>
             <h4>经验阈值（会被分位数校正）</h4>
             <table>
               <thead><tr><th>均线</th><th>过热区</th><th>超卖区</th><th>备注</th></tr></thead>
               <tbody>
                 <tr><td>月线</td><td>&gt;80–90%</td><td>&lt;10–20%</td><td>牛市中可反复触及过热区，单独不构成卖出信号</td></tr>
                 <tr><td>季线</td><td>&gt;75–85%</td><td>&lt;10–15%</td><td>大级别顶部/底部区域常见</td></tr>
-                <tr><td>年线</td><td>&gt;80%</td><td>&lt;20%</td><td>极值区可持续数月；真正的信号是从极值区拐头 + 指数价格确认的共振</td></tr>
+                <tr><td>年线（1年）</td><td>&gt;80%</td><td>&lt;20%</td><td>极值区可持续数月；真正的信号是从极值区拐头 + 指数价格确认的共振</td></tr>
+                <tr><td>3 年线 / 5 年线</td><td>&gt;75–85%</td><td>&lt;20–30%</td><td>波动区间本来就窄（5 年线历史区间约 9%–99%，年均变动仅 19pp），阈值漂移更大，优先看方向而非绝对值</td></tr>
               </tbody>
             </table>
             <p>阈值是经验值，不同市场、不同阶段会漂移，<b>以页面上的 P10/P90 分位数阈值为准</b>，上表仅为理解区间的参照。</p>
@@ -1033,9 +1034,8 @@ footer{border-top:1px solid var(--line)}
           <div class="qnp" data-np="lim">
             <h4>计算口径</h4>
             <p>占比 = 当日成分股中收盘价高于 N 日均线的家数 ÷ 有效家数。有效家数＝当日有行情的成分股中，上市已满 N 个自然月、能算出完整均线的股票；<b>停牌日从分子分母同时剔除</b>，次新股在对应口径剔除。</p>
-            <p>均线按<b>自然月回溯</b>：月/季/半年线取 t 往前 1/3/6 个自然月，长期线可选 1/3/5/10 年（12/36/60/120 个自然月），窗口内取全部交易日收盘均值，交易日数逐日浮动（1 年线约 242–250 天），<b>不用固定 60/120/250 天近似</b>。复权用前复权，判断「站上」与均线计算同一口径。</p>
+            <p>均线按<b>自然月回溯</b>：月/季/半年/1年/3年/5年线分别取 t 往前 1/3/6/12/36/60 个自然月内的全部交易日收盘均值，交易日数逐日浮动（1 年线约 242–250 天），<b>不用固定 60/120/250 天近似</b>。复权用前复权，判断「站上」与均线计算同一口径。</p>
             <p>成分全部采用<b>时点成分（point-in-time）</b>，每一家都用当期真实名单，不是用今天的名单回溯：<b>中证全指</b>按 184 期月末截面回放；<b>沪深300、中证500、创业板指</b>以 2012-01-01 截面为起点，叠加历次纳入/剔除记录（含季度、半年度定期调整与临时调整）；<b>中证1000、科创50</b>以成立日首批样本为起点，叠加其后全部进出记录。推演结果在 2026-11-30 与交易所当前名单逐只核对一致（300/500/1000/50/100 只），无差异。</p>
-            <p><b>前20大占比</b>＝当月流通市值最大的 20 只成分股中，收盘价高于同窗口均线的家数占比。排名在每月最后一个交易日按当日流通市值排序、次月沿用；流通股本取当前股本、价格用前复权价（送转导致的股本变动已被前复权还原）。它回答的是「这轮行情是不是只靠几个龙头撑着」——前20大占比显著高于全部成分，说明上涨集中在权重股，宽度其实是虚的。</p>
             <h4>局限</h4>
             <p>· 宽度见底是底部区域的<b>必要条件而非充分条件</b>：宏观流动性不配合时，宽度可在极低位躺很久，需与股债性价比（ERP）、流动性指标配合使用。<br>
             · 创业板指、科创50 在 2015 年前有效家数分别不足 100 / 50 只（现成分股多数尚未上市），2012–2013 年出现的 100% 读数是二三十只样本的结果，不代表当年全板宽度，早期段只作形态参考。<br>
@@ -1586,21 +1586,17 @@ function toTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
 
 /* ================= 量化指标 · 均线占比 ================= */
 var QB_MA = [
-  {id:'M1', k:0, n:'月线',  c:'#c0574a'},
-  {id:'M3', k:1, n:'季线',  c:'#9aa0a8'},
-  {id:'M6', k:2, n:'半年线',c:'#6d5d59'}
+  {id:'M1', k:0, n:'月线',  n2:'1个月', w:1,   c:'#c97a6c'},
+  {id:'M3', k:1, n:'季线',  n2:'3个月', w:3,   c:'#9aa0a8'},
+  {id:'M6', k:2, n:'半年线',n2:'6个月', w:6,   c:'#6d5d59'},
+  {id:'Y1', k:3, n:'1年线', n2:'1年',   w:12,  c:'#c8352a'},
+  {id:'Y3', k:4, n:'3年线', n2:'3年',   w:36,  c:'#8c5a3c'},
+  {id:'Y5', k:5, n:'5年线', n2:'5年',   w:60,  c:'#b08a4f'}
 ];
-var QB_LONG = [
-  {id:'Y1',  k:3, n:'年线',  n2:'1年',  w:12,  c:'#c8352a'},
-  {id:'Y3',  k:4, n:'三年线',n2:'3年',  w:36,  c:'#c8352a'},
-  {id:'Y5',  k:5, n:'五年线',n2:'5年',  w:60,  c:'#c8352a'},
-  {id:'Y10', k:6, n:'十年线',n2:'10年', w:120, c:'#c8352a'}
-];
-var QB_C20 = '#8a6ba8';
 var QB_RANGE = [ {id:'1y',n:'近1年',y:1}, {id:'2y',n:'近2年',y:2},
                   {id:'3y',n:'近3年',y:3}, {id:'5y',n:'近5年',y:5},
                   {id:'10y',n:'近10年',y:10}, {id:'all',n:'全部',y:0} ];
-var QB = {idx:'000985', mas:[], long:'Y1', t20:true, range:'2y', pwin:5,
+var QB = {idx:'000985', mas:['Y1'], range:'2y', pwin:5,
           i0:null, i1:null, ready:false, loading:false};
 
 function qbGroup(btn){ var g=btn.parentNode; g.classList.toggle('open'); }
@@ -1652,20 +1648,11 @@ function qbInit(){
     }).join('');
     sel.value = QB.idx;
   }
-  // 短期线按钮 + 前20大开关
   var mb = document.getElementById('qbMa');
   if(mb){
     mb.innerHTML = QB_MA.map(function(m){
       return '<button data-ma="'+m.id+'" class="'+(QB.mas.indexOf(m.id)>=0?'on':'')+'" onclick="qbToggleMa(\''+m.id+'\')">'
         + '<i style="background:'+m.c+'"></i>'+m.n+'</button>';
-    }).join('')
-    + '<button data-ma="T20" class="'+(QB.t20?'on':'')+'" onclick="qbToggleMa(\'T20\')">'
-      + '<i style="background:'+QB_C20+'"></i>前20大</button>';
-  }
-  var lb = document.getElementById('qbLong');
-  if(lb){
-    lb.innerHTML = QB_LONG.map(function(m){
-      return '<button data-long="'+m.id+'" class="'+(QB.long===m.id?'on':'')+'" onclick="qbSetLong(\''+m.id+'\')">'+m.n2+'</button>';
     }).join('');
   }
   var rb = document.getElementById('qbRange');
@@ -1714,36 +1701,27 @@ function qbSetPwin(w){
   });
   qbRender(false);
 }
-function qbSetLong(id){
-  QB.long = id;
-  document.querySelectorAll('#qbLong button').forEach(function(b){
-    b.classList.toggle('on', b.dataset.long === id);
-  });
-  qbRender(false);
-}
 function qbToggleMa(id){
-  if(id === 'T20'){
-    QB.t20 = !QB.t20;
-    document.querySelectorAll('#qbMa button').forEach(function(b){
-      if(b.dataset.ma === 'T20') b.classList.toggle('on', QB.t20);
-    });
-    qbRender(false);
-    return;
-  }
   var i = QB.mas.indexOf(id);
-  if(i >= 0){ QB.mas.splice(i,1); }
+  if(i >= 0){ if(QB.mas.length === 1) return; QB.mas.splice(i,1); }
   else { QB.mas.push(id); }
   document.querySelectorAll('#qbMa button').forEach(function(b){
-    if(b.dataset.ma !== 'T20') b.classList.toggle('on', QB.mas.indexOf(b.dataset.ma) >= 0);
+    b.classList.toggle('on', QB.mas.indexOf(b.dataset.ma) >= 0);
   });
   qbRender(false);
 }
 
-function qbFollowed(){ return QB.long; }
+function qbFollowed(){
+  var best = QB.mas[0] || 'Y1', bk = -1;
+  QB.mas.forEach(function(id){
+    var m = qbMaMeta(id);
+    if(m.k > bk){ bk = m.k; best = id; }
+  });
+  return best;
+}
 function qbMaMeta(id){
   for(var i=0;i<QB_MA.length;i++){ if(QB_MA[i].id===id) return QB_MA[i]; }
-  for(var j=0;j<QB_LONG.length;j++){ if(QB_LONG[j].id===id) return QB_LONG[j]; }
-  return QB_LONG[0];
+  return QB_MA[3];
 }
 
 function qbSampleStart(){
@@ -1836,8 +1814,7 @@ function qbLegend(fm, st){
     var m = qbMaMeta(id);
     return '<span><i style="background:'+m.c+'"></i>'+m.n+'占比</span>';
   });
-  items.push('<span><i style="background:'+fm.c+'"></i>'+fm.n+'占比（'+fm.n2+'滚动）</span>');
-  if(QB.t20){ items.push('<span><i style="background:'+QB_C20+';height:0;border-top:2px dashed '+QB_C20+'"></i>前20大占比</span>'); }
+
   items.push('<span><i style="background:#b9a8a3;border-top:1px dashed #b9a8a3;height:0"></i>'+qbIndexName(QB.idx)+'收盘（右轴）</span>');
   items.push('<span><i class="band" style="background:rgba(18,143,92,.16);border:1px solid rgba(18,143,92,.3)"></i>顶部时段 ≥P90</span>');
   items.push('<span><i class="band" style="background:rgba(212,58,43,.14);border:1px solid rgba(212,58,43,.3)"></i>底部时段 ≤P10</span>');
@@ -1932,7 +1909,7 @@ function qbDraw(st, fm, fid){
   if(dpx) s += '<path d="'+dpx.trim()+'" fill="none" stroke="#b9a8a3" stroke-width="1.1" stroke-dasharray="3 3"/>';
 
   // 占比曲线（短期线 + 长期线）
-  QB.mas.concat([fid]).forEach(function(id){
+  QB.mas.forEach(function(id){
     var m = qbMaMeta(id), arr = q.p[m.k], d='', pen=false;
     for(var i=i0;i<=i1;i++){
       var v = arr[i];
@@ -1943,18 +1920,6 @@ function qbDraw(st, fm, fid){
     if(d) s += '<path d="'+d.trim()+'" fill="none" stroke="'+m.c+'" stroke-width="'+(id===fid?2:1.5)
       + '" stroke-linejoin="round" stroke-linecap="round" opacity="'+(id===fid?1:.8)+'"/>';
   });
-  // 前20大占比（虚线，跟随长期线窗口）
-  if(QB.t20 && q.t20 && q.t20[fm.k]){
-    var a20 = q.t20[fm.k], d20 = '', p20 = false;
-    for(var i=i0;i<=i1;i++){
-      var v20 = a20[i];
-      if(v20===null||v20===undefined){ p20=false; continue; }
-      d20 += (p20?'L':'M') + X(i).toFixed(1) + ',' + Y1(v20).toFixed(1) + ' ';
-      p20 = true;
-    }
-    if(d20) s += '<path d="'+d20.trim()+'" fill="none" stroke="'+QB_C20+'" stroke-width="1.5" '
-      + 'stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>';
-  }
 
   // x 轴标签（按年份）
   var lastY = null;
@@ -1980,7 +1945,7 @@ function qbDraw(st, fm, fid){
 }
 
 function qbBindChart(box, g){
-  var cal = D.qb.cal, q = D.qb.idx[QB.idx], fm = qbMaMeta(QB.long);
+  var cal = D.qb.cal, q = D.qb.idx[QB.idx], fm = qbMaMeta(qbFollowed());
   var tip = box.querySelector('#qbTip'), hov = box.querySelector('#qbHover');
   var hit = box.querySelector('#qbHit');
   var drag = null;
@@ -2000,16 +1965,10 @@ function qbBindChart(box, g){
       return '<div class="r"><span><i class="dot" style="background:'+color+'"></i>'+name+'</span><b>'
         + (v===null||v===undefined?'—':v.toFixed(1)+'%')+'</b></div>';
     }
-    var rows = row(fm.n, fm.c, q.p[fm.k][i])
-      + QB.mas.map(function(id){
-          var m = qbMaMeta(id);
-          return row(m.n, m.c, q.p[m.k][i]);
-        }).join('');
-    if(QB.t20 && q.t20){
-      var v20 = q.t20[fm.k] ? q.t20[fm.k][i] : null;
-      rows += '<div class="r"><span><i class="dot" style="background:'+QB_C20+'"></i>前20大</span><b>'
-        + (v20===null||v20===undefined?'—':v20.toFixed(1)+'%')+'</b></div>';
-    }
+    var rows = QB.mas.map(function(id){
+      var m = qbMaMeta(id);
+      return row(m.n, m.c, q.p[m.k][i]);
+    }).join('');
     var c = q.c[i];
     tip.innerHTML = '<div class="t">'+cal[i]+'</div>'+rows
       + '<div class="sep"></div><div class="r"><span>'+qbIndexName(QB.idx)+'</span><b>'
@@ -2199,7 +2158,7 @@ window.addEventListener('resize', function(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612032223';
+  window.__QV = '202612040023';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
