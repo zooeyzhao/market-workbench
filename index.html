@@ -3132,6 +3132,7 @@ function qnRead(st, arr){
   var el = document.getElementById('qnRead'); if(!el || !st) return;
   var li = st.i, nh = d.nh[li], nl = d.nl[li], vd = d.v[li];
   var qz = qnZone(st);
+  var _pz = qnPos(st.i), posTxt = (_pz==null ? '—' : ('位置 '+_pz.toFixed(0)+'%'));
   var zeroState, zeroD;
   if(st.v > 0){ zeroState = '多头主导'; zeroD = '差值 '+qnFmt(st.v)+'pp > 0，创新高家数多于创新低'; }
   else if(st.v < 0){ zeroState = '空头主导'; zeroD = '差值 '+qnFmt(st.v)+'pp < 0，创新低家数多于创新高'; }
@@ -3177,12 +3178,12 @@ function qnRead(st, arr){
   var ds = qnDivState();
   var txt, rule;
   if(qz.name === '高位窄幅'){
-    txt = '差值处在历史低分位（'+qnFmt(st.v)+'pp，P'+Math.round(st.p)+'），但指数还在近一年高位区（'+qz.sub.replace(/^.*指数位置 /,'位置 ')+'）。'
+    txt = '差值处在历史低分位（'+qnFmt(st.v)+'pp，P'+Math.round(st.p)+'），但指数还在近一年高位区（'+posTxt+'）。'
       + '这是<b>窄幅上涨</b>：指数由少数股票拉着走、大多数股票在创新低。历史上这一组合在中证全指出现过 43 次，之后 20 个交易日指数平均 <b>−6.5%</b>（中位 −6.8%），'
       + '是明确的风险信号，不是买点。2026 年 6–7 月就是这一形态：指数 6,563（距前高 6,687 仅 −1.9%）、差值 −12.4pp，随后跌到 5,581。';
     rule = '判定规则：差值 ≤P10 且指数位置 ≥70% → 高位窄幅（风险），不加仓；与「低位出清」必须分开看。';
   } else if(qz.name === '低位出清'){
-    txt = '差值到历史低分位（'+qnFmt(st.v)+'pp ≤P10）且指数已在近一年低位（'+qz.sub.replace(/^.*指数位置 /,'位置 ')+'）。'
+    txt = '差值到历史低分位（'+qnFmt(st.v)+'pp ≤P10）且指数已在近一年低位（'+posTxt+'）。'
       + '这属于<b>普遍性出清</b>：历史上这一组合之后 20 个交易日指数平均 +2.1%（中位 +2.0%）。但极端本身不是买点，仍需等新低家数回落、差值收复零轴。';
     rule = '判定规则：差值 ≤P10 且指数位置 ≤30% → 低位出清（机会区），等零轴收复确认。';
   } else if(qz.name === '中位收缩'){
@@ -3217,7 +3218,7 @@ function qnRead(st, arr){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612050011';
+  window.__QV = '202612050012';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
