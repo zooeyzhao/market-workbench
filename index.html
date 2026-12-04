@@ -240,6 +240,15 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 /* ---------- 量化指标 · 左栏导航 ---------- */
 .qwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
 .qmain{min-width:0}
+/* 指标页头 */
+.qhead{margin:2px 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.qhead h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px;color:var(--ink);
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;line-height:1.35}
+.qhead h1:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--brand);flex:0 0 auto}
+.qhead p{margin:7px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.qhead p b{color:var(--ink)}
+.qhead .asof{font-size:11px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.qhead h1{font-size:16px}.qhead p{font-size:12px}}
 .qside{position:sticky;top:56px}
 .qside .qh{font-size:11px;color:var(--ink3);letter-spacing:1px;padding:0 0 8px 2px}
 .qgrp{margin-bottom:4px}
@@ -899,6 +908,10 @@ footer{border-top:1px solid var(--line)}
       </aside>
 
       <main class="qmain">
+        <div class="qhead" id="qbHead">
+          <h1><span id="qbHeadTitle">市场宽度监测 · 均线占比</span></h1>
+          <p id="qbHeadDesc">指数成分股收盘价站上 <b>N 期均线</b>的比例 —— 测量行情参与度，判断市场体质与顶底背离。</p>
+        </div>
         <div id="qbLoadTip" style="display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#f9edeb;border:1px solid #e3c8c3;color:#6d5d59;font-size:13px">正在读取量化数据（约 1.5MB，首次需几秒）…</div>
         <div class="qbar">
           <label class="qfld"><span>指数</span>
@@ -2277,7 +2290,7 @@ window.addEventListener('resize', function(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612041730';
+  window.__QV = '202612041740';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
