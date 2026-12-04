@@ -249,6 +249,16 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .qhead p b{color:var(--ink)}
 .qhead .asof{font-size:11px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums}
 @media (max-width:640px){.qhead h1{font-size:16px}.qhead p{font-size:12px}}
+/* 新高新低差 */
+.qnzero{stroke:#5a4a45;stroke-width:1.6}
+.qnseg{white-space:nowrap}
+.qnmx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qnmx .m{border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:#fff}
+.qnmx .m .h{font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px}
+.qnmx .m .h i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.qnmx .m .b{font-size:12px;color:var(--ink2);margin-top:5px;line-height:1.7}
+.qnmx .m .t{font-size:11px;color:var(--ink3);margin-top:6px;padding-top:6px;border-top:1px dashed var(--divider)}
+@media (max-width:640px){.qnmx{grid-template-columns:1fr}}
 .qside{position:sticky;top:56px}
 .qside .qh{font-size:11px;color:var(--ink3);letter-spacing:1px;padding:0 0 8px 2px}
 .qgrp{margin-bottom:4px}
@@ -891,9 +901,10 @@ footer{border-top:1px solid var(--line)}
       <aside class="qside">
         <div class="qh">指标目录</div>
         <div class="qgrp open" id="qg1">
-          <button class="qg" onclick="qbGroup(this)"><i></i><span>市场宽度</span><span class="cnt">1</span></button>
+          <button class="qg" onclick="qbGroup(this)"><i></i><span>市场宽度</span><span class="cnt">2</span></button>
           <div class="qitems">
-            <a href="javascript:void(0)" class="qi on" data-qind="ma">均线占比</a>
+            <a href="javascript:void(0)" class="qi on" data-qind="ma" onclick="qSwitch('ma')">均线占比</a>
+            <a href="javascript:void(0)" class="qi" data-qind="nhnl" onclick="qSwitch('nhnl')">新高新低差</a>
             <a class="qi soon">站上季线家数<em>待建</em></a>
           </div>
         </div>
@@ -908,6 +919,7 @@ footer{border-top:1px solid var(--line)}
       </aside>
 
       <main class="qmain">
+        <div id="qPanelMA">
         <div class="qhead" id="qbHead">
           <h1><span id="qbHeadTitle">市场宽度监测 · 均线占比</span></h1>
           <p id="qbHeadDesc">指数成分股收盘价站上 <b>N 期均线</b>的比例 —— 测量行情参与度，判断市场体质与顶底背离。</p>
@@ -1100,6 +1112,173 @@ footer{border-top:1px solid var(--line)}
             <p>判定参数写死在 <code>quant.py</code>：宽度反向阈值 3pp、摆动点右侧 5 日确认、两摆动点间隔 ≥20 个交易日、指数新高/新低 ≥1%、60 个交易日超时；跟随线占比 ≥99.5% 或 ≤0.5% 时不判该方向背离（宽度已到边界，无背离空间）。同一时点只保留最近一次信号，新信号出现则旧信号记为「被新信号替代」，不做二次/三次背离叠加。</p>
           </div>
         </div>
+        </div><!-- /qPanelMA -->
+
+        <div id="qPanelNH" style="display:none">
+          <div class="qhead">
+            <h1><span>市场宽度监测 · 新高新低差</span></h1>
+            <p>指数成分股中收盘价创「过去 12 个自然月」新高与新低的股票家数之差 —— 测量宽度在<b>扩张还是收缩</b>，提前发现「指数在涨、参与度在退」。</p>
+          </div>
+          <div id="qnLoadTip" style="display:none;margin:10px 0;padding:10px 14px;border-radius:10px;background:#f9edeb;border:1px solid #e3c8c3;color:#6d5d59;font-size:13px">正在读取新高新低差数据…</div>
+          <div class="qbar">
+            <label class="qfld"><span>指数</span>
+              <select class="qsel" id="qnIdx" onchange="qnSetIdx(this.value)"></select>
+            </label>
+            <div class="qfld"><span>显示（差值 / 差值 + NH·NL 分解）</span>
+              <div class="qseg qnseg" id="qnMode"></div>
+            </div>
+            <div class="qfld"><span>平滑（主信号、分位、背离都用它）</span>
+              <div class="qseg qnseg" id="qnSmooth"></div>
+            </div>
+            <div class="qfld"><span>时间范围（下方色条可拖拽微调）</span>
+              <div class="qseg qnseg" id="qnRange"></div>
+            </div>
+            <div class="qfld"><span>分位样本（红绿区间与 P90/P10 的来源）</span>
+              <div class="qseg qnseg" id="qnPwin"></div>
+            </div>
+            <div class="qfld"><span>数据更新</span>
+              <div style="font-size:12.5px;color:var(--ink2);padding:9px 0;font-variant-numeric:tabular-nums" id="qnAsOf">—</div>
+            </div>
+          </div>
+          <div class="qhint" id="qnHint"></div>
+
+          <div class="qstat">
+            <div class="qcard mid" id="qnNow">
+              <div class="lab">当前差值 · <span id="qnNowLab">20日平滑</span> <em id="qnZeroTag" class="pill">—</em></div>
+              <div class="val">—</div><div class="sub" id="qnNowSub">—</div>
+            </div>
+            <div class="qcard mid" id="qnRank">
+              <div class="lab">当前分位数</div>
+              <div class="val">—</div><div class="sub" id="qnRankSub">—</div>
+            </div>
+            <div class="qcard mid" id="qnZone">
+              <div class="lab">所处区间</div>
+              <div class="val">—</div><div class="sub" id="qnZoneSub">—</div>
+            </div>
+            <div class="qcard mid" id="qnDiv">
+              <div class="lab">背离预警 <em style="font-size:10.5px;color:var(--ink3);font-weight:400">明细见下方</em></div>
+              <div class="val">—</div><div class="sub" id="qnDivSub">—</div>
+            </div>
+          </div>
+
+          <div class="qfig">
+            <div class="qchart" id="qnChart"></div>
+            <div class="qbrush" id="qnBrush"></div>
+            <div class="qlg" id="qnLegend"></div>
+            <div class="qwarn" id="qnWarn"></div>
+            <div class="qdisc">红绿区间只表示差值在自身历史分位中的极端位置，<b>不构成买卖信号</b>：本指标的「高」是宽度扩张、「低」是宽度收缩，与均线占比「高=过热」的含义相反，需结合背离与指数位置再定性。</div>
+          </div>
+
+          <div class="qdivp" id="qnDivPanel">
+            <div class="shead" style="margin:0 0 6px"><h2 style="font-size:13px">背离信号明细 · 最近 5 次</h2>
+              <span class="note" id="qnDivNote"></span></div>
+            <div class="qdivt" id="qnDivTable"></div>
+            <div class="qdisc" style="margin-top:8px">背离是仓位管理信号，不是拐点预测：<b>预警 = 收紧纪律、不加仓；触发 = 执行减仓/试仓预案；失效 = 回归常态</b>。</div>
+          </div>
+
+          <section>
+            <div class="shead"><h2>当前判读</h2><span class="note">按本页规则机械生成，不做人工修饰</span></div>
+            <div class="qread" id="qnRead"></div>
+            <div class="qverdict" id="qnVerdict"></div>
+          </section>
+
+          <div class="qnotes">
+            <div class="qntabs" id="qnTabs">
+              <a href="javascript:void(0)" class="on" data-nt="read">怎么读这张图</a>
+              <a href="javascript:void(0)" data-nt="split">与均线占比的分工</a>
+              <a href="javascript:void(0)" data-nt="state">四种典型状态</a>
+              <a href="javascript:void(0)" data-nt="div">背离信号如何读</a>
+              <a href="javascript:void(0)" data-nt="lim">局限与口径</a>
+            </div>
+
+            <div class="qnp on" data-npn="read">
+              <div class="qsteps">
+                <div class="qstep"><div class="n"></div><div>
+                  <div class="h">第一步 · 看零轴：宽度在扩张还是收缩</div>
+                  <div class="b">差值 = 新高家数 − 新低家数（都换算成占有效成分股的百分比）。零轴上方＝创新高的股票多于创新低的，多头主导；下方则空头主导。<b>零轴只回答「扩散的是上涨还是下跌」，不回答「贵不贵」</b>——它是宽度内部的多空分水岭，不是估值指标。看方向时别只看当天：连续站在同一侧、且离零轴越来越远，才叫扩张。</div>
+                </div></div>
+                <div class="qstep"><div class="n"></div><div>
+                  <div class="h">第二步 · 看分位：极端但不是买卖点</div>
+                  <div class="b">图上 P90/P10 来自这只指数<b>自己在「分位样本」窗口内的分布</b>，不是固定阈值。≥P90 叫扩张极端（突破在普遍发生），≤P10 叫收缩极端（破位在普遍发生）。<b>注意与均线占比相反</b>：这里的高读数多半是趋势在扩散、是确认而不是风险；低读数代表普遍性破位，往往是恐慌段——但「极端」本身既不是卖点也不是买点。</div>
+                </div></div>
+                <div class="qstep"><div class="n"></div><div>
+                  <div class="h">第三步 · 看分解：是哪一端在动</div>
+                  <div class="b">切到「差值 + 分解」：橙色是新高的占比、深灰是新低的占比（画在负半轴，方便与正半轴对照）。同样一根向上的差值，<b>由「新高端往上扩」还是由「新低端往回缩」驱动，含义不同</b>：前者是进攻在扩散，后者只是止跌。这是个很少被用到、但能区分「真突破」与「跌不动」的细节。</div>
+                </div></div>
+                <div class="qstep"><div class="n"></div><div>
+                  <div class="h">第四步 · 看背离：宽度跟不跟得上价格</div>
+                  <div class="b">指数创新高、差值的高点却一波比一波低 = <b>顶背离</b>（指数靠少数股票拉着涨，创新高的队伍在变短）；指数创新低、差值的低点却一波比一波高 = <b>底背离</b>（创新低的队伍不再扩大，跌势在收尾）。图上墨色三角就是这些信号，图下方常驻最近 5 次明细。</div>
+                </div></div>
+              </div>
+              <h4>一句话记住</h4>
+              <p><b>零轴定方向，分位定极端，分解看驱动，背离看风险。</b>这个指标快而尖，它回答的是「谁在带队」而不是「现在贵不贵」；所以它适合做早期警报，不适合单独做仓位决策。</p>
+              <h4>阈值怎么来的</h4>
+              <p>P90/P10 由上方「分位样本」（近3/5/10年或全部）决定，换样本它们才变，缩放时间范围不会变。绿区是差值 ≥P90 的连续时段、红区是 ≤P10 的连续时段，间隔 ≤5 个交易日的同色时段会合并。零轴是一条加粗的深色横线，它比 P90/P10 更重要——分位只在极端时才报警，零轴天天都有信息。</p>
+            </div>
+
+            <div class="qnp" data-npn="split">
+              <p>两块指标用的是同一套成分、同一套前复权收盘价，但回答的问题不同：</p>
+              <table>
+                <thead><tr><th>维度</th><th>均线占比</th><th>新高新低差</th></tr></thead>
+                <tbody>
+                  <tr><td>测量什么</td><td><b>存量位置</b>：多少股票站在均线上</td><td><b>边际极值</b>：多少股票在创一年新高/新低</td></tr>
+                  <tr><td>速度与形态</td><td>慢、连续、平滑</td><td>快、事件型、尖刺</td></tr>
+                  <tr><td>适合回答</td><td>市场体质（牛/熊/中性）</td><td>转折与扩散度（谁在带队）</td></tr>
+                  <tr><td>极端读数意味着</td><td>高 = 参与度过热；低 = 体质虚弱</td><td>高 = 突破普遍；低 = 破位普遍</td></tr>
+                  <tr><td>典型失效场景</td><td>指数与个股长期背离时滞后</td><td>震荡市反复穿零轴</td></tr>
+                </tbody>
+              </table>
+              <h4>为什么先看 NH−NL</h4>
+              <p>一波行情的启动，往往是先有一批股票创出一年新高（差值转正、抬升），然后才有大多数股票站上年线（均线占比整体上移）；行情的尾声，先看到创新高家数萎缩（指数还在涨，差值已掉头），均线占比滞后几个月才回落。所以两页配合的读法是：<b>NH−NL 先动、均线占比确认；同向时可信度高，劈叉时把 NH−NL 当早期警报，但要等价格确认</b>。</p>
+              <h4>外部用法印证</h4>
+              <p>华源证券（2026-07）用「250 日内新高个股比例显著低于新低个股比例」描述当时的一九行情，并把它与站上 250 日均线占比并列，作为指数与市场宽度背离的证据，可比区间为 2017 年 10–11 月、2021 年 1 月；美银美林在多份市场分析中用 52 周新高新低差的 10 日均线，把零轴视为该宽度指标的关键支撑、并用背离做预警。本页做法与这两类用法一致：<b>零轴定方向、分位定极端、背离定风险</b>（本页窗口按 12 个自然月回溯计算，与「52 周」不完全等同）。</p>
+            </div>
+
+            <div class="qnp" data-npn="state">
+              <div class="qnmx">
+                <div class="m"><div class="h"><i style="background:#c8352a"></i>全面走强</div>
+                  <div class="b">差值 &gt;0 且连续抬升，新高家数与指数同步创新高。</div>
+                  <div class="t">含义：宽度在确认趋势。做法：持仓不动，回调不必慌。</div></div>
+                <div class="m"><div class="h"><i style="background:#12855c"></i>龙头独舞</div>
+                  <div class="b">指数创新高，差值高点却走低；同时表现为「指数涨、站上年线的股票反而变少」。</div>
+                  <div class="t">含义：上涨只剩少数权重。做法：收紧纪律、不加仓，等价格确认。</div></div>
+                <div class="m"><div class="h"><i style="background:#9e2a23"></i>恐慌出清</div>
+                  <div class="b">新低家数单日或数日冲到历史极端（NL 脉冲），差值深负。</div>
+                  <div class="t">含义：底部区域，但极端不是买点。做法：等新低家数回落、差值收复零轴。</div></div>
+                <div class="m"><div class="h"><i style="background:#6d5d59"></i>震荡消耗</div>
+                  <div class="b">差值在零轴附近反复穿越（近 60 日 ≥6 次）。</div>
+                  <div class="t">含义：信噪比低。做法：本指标降级，改看均线占比与估值。</div></div>
+              </div>
+              <h4>历史上的极端值长什么样</h4>
+              <p>本页数据复现了三次典型恐慌：<b>2018-10-18</b> 新低 1,575 家（占有效成分 55%）、<b>2022-04-26</b> 新低 2,041 家（51%）、<b>2024-02-05</b> 新低 3,698 家（77%，小微盘流动性危机）。三次都伴随随后数周内差值从深负回升。反过来，扩张极端（≥P90）多出现在普涨加速段，此时差值与指数同向新高，属趋势确认。</p>
+            </div>
+
+            <div class="qnp" data-npn="div">
+              <p>判定逻辑与均线占比页完全一致（同一套摆动点与状态机），只有两处不同：<b>输入序列</b>换成 NH−NL 的平滑差值占比，<b>反向阈值</b>取 2 个百分点（差值占比的量纲小于宽度百分比）。</p>
+              <p>机械规则：摆动点右侧 5 日确认 → 指数新高 ≥1% 且差值反向 ≥2pp 成立信号 → 指数跌破两高点间最低收盘价即<b>触发</b>；差值重新走强（回到信号前水平）则<b>化解</b>；60 个交易日未决自动<b>超时</b>；同周期被新信号取代则记为<b>被新信号替代</b>。</p>
+              <p>三角标记：<b>▲ 顶背离、▼ 底背离</b>；空心 = 预警中、实心 = 已触发、淡化 = 已失效。<b>墨色标记是刻意与红绿区间区分的</b>——本页绿色区间是宽度扩张（不是风险）、红色区间是宽度收缩，若三角也用红绿会读反。把鼠标停在三角上可看信号日期、差值变化与结局。</p>
+              <p>用法纪律：<b>预警 ≠ 卖出，触发才是执行条件</b>。顶背离可以持续数月（尤其是权重抱团行情），把它当「立即清仓」信号是本指标最常见的误用；底背离同理，恐慌段里可能出现多次底背离才见底。</p>
+              <p><b>信号少是设计使然</b>：同一口径下各指数历史信号通常只有个位数到十几次，中证1000、科创50 尤其稀疏（成分少、历史短，摆动点很难同时满足「指数新高低」与「差值反向」）。明细表按实际信号数展示，不补足 5 条；想看更多，切到「5 日均值」口径。</p>
+            </div>
+
+            <div class="qnp" data-npn="lim">
+              <h4>口径（逐条可在 quant.py 核对）</h4>
+              <p>· <b>新高</b>：当日收盘价严格大于此前 <b>12 个自然月</b>内全部交易日收盘价的最大值；<b>新低</b>对称取最小值。窗口按日历回溯（12 个自然月，约 244 个交易日），不是固定 250 个交易日，也不是「自然年」。<br>
+              · <b>复权</b>：前复权收盘价，与均线占比页一致。<br>
+              · <b>有效样本</b>：上市不足 12 个自然月的不纳入（分子分母同时剔除）；窗口内有效交易日少于 200 天的（长期停牌）不纳入；当日无行情不计入分母。所以卡片上的「有效家数」会小于指数成分只数。<br>
+              · <b>差值占比</b> =（NH − NL）÷ 当日有效家数 × 100%，单位是百分点（pp）；主信号默认 20 日算术平均，可切 5 日或无平滑。分位数、红绿区间、背离全部基于所选平滑口径，与展示方式无关。<br>
+              · <b>成分</b>：时点成分（PIT），与均线占比页同一张成员时间线。</p>
+              <h4>使用局限</h4>
+              <p>· <b>成分少的指数粒度粗</b>：科创50 只有 50 只，1 家 = 2pp；创业板指 100 只，1 家 = 1pp。这两只看 20 日平滑与占比口径，不看单日原始家数。<br>
+              · <b>震荡市信噪比低</b>：差值在零轴附近反复穿越时，背离与极端信号都容易失效，应降级为辅助指标。<br>
+              · <b>全面普涨时 NH 可能「该缩不缩」</b>：牛市末段的普涨会让新高家数维持高位，单看本指标会过早下车，需配合估值（ERP）与均线占比。<br>
+              · <b>不预测幅度与时间</b>：它只说明参与结构，不给出目标位与拐点日期。<br>
+              · <b>港股不覆盖</b>：工作台暂无港股成分股与个股日线，恒生综指口径的 NH−NL 暂不提供，港股只做指数与行业层监控。</p>
+              <h4>更新方式</h4>
+              <p>收盘后追加：<code>python3 quant.py nhnl</code> 重算家数（全量约 3 分钟，多进程）→ <code>python3 quant.py build</code> 装配 → <code>python3 build.py</code> 出页。尾部不完整交易日（有效家数明显低于近期中位）自动丢弃，避免半日数据把新低家数算低。</p>
+            </div>
+          </div>
+        </div><!-- /qPanelNH -->
       </main>
     </div>
   </div>
@@ -1683,6 +1862,10 @@ function qbEnsure(code){
       var nx = QB.queue; QB.queue = null;
       try{ if(QB.ready && QB.idx === code){ qbRender(true); } else { qbInit(); } }
       catch(e){ console.warn('quant', e); }
+      try{
+        var nhp = document.getElementById('qPanelNH');
+        if(nhp && nhp.style.display !== 'none' && QN.idx === code){ qnInit(); }
+      }catch(e){ console.warn('nhnl', e); }
       if(nx && nx !== code) qbEnsure(nx);
     })
     .catch(function(e){
@@ -2283,14 +2466,679 @@ window.addEventListener('resize', function(){
   clearTimeout(window.__qbT);
   window.__qbT = setTimeout(function(){
     if(document.querySelector('[data-page="quant"]') &&
-       document.querySelector('[data-page="quant"]').style.display !== 'none'){ qbRender(false); }
+       document.querySelector('[data-page="quant"]').style.display !== 'none'){
+      qbRender(false);
+      if(document.getElementById('qPanelNH') && document.getElementById('qPanelNH').style.display !== 'none'){ qnRender(false); }
+    }
   }, 160);
 });
+/* ================= 新高新低差（NH−NL） ================= */
+var QN = {idx:'000985', mode:'diff', smooth:'m20', range:'2y', pwin:5, i0:null, i1:null};
+var QN_SM = [['d','无平滑'],['m5','5日均值'],['m20','20日均值']];
+var QN_MD = [['diff','差值'],['split','差值 + 分解']];
+
+function qnData(){ var q = D && D.qb && D.qb.idx && D.qb.idx[QN.idx]; return (q && q.nhnl) ? q.nhnl : null; }
+function qnSeries(){
+  var d = qnData(); if(!d) return null;
+  return QN.smooth === 'd' ? d.d : d[QN.smooth];
+}
+function qnSmoothName(){ return QN.smooth==='d' ? '原始' : (QN.smooth==='m5' ? '5日' : '20日'); }
+
+function qnStart(years){
+  var cal = D.qb.cal, n = cal.length; if(!years) return 0;
+  var s = cal[n-1], tgt = (+s.slice(0,4) - years) + s.slice(4);
+  for(var k=0;k<n;k++){ if(cal[k] >= tgt) return k; }
+  return 0;
+}
+function qnSampleStart(){ return QN.pwin ? qnStart(QN.pwin) : 0; }
+function qnViewStart(){
+  var m = null;
+  for(var i=0;i<QB_RANGE.length;i++){ if(QB_RANGE[i].id===QN.range) m = QB_RANGE[i]; }
+  return m ? qnStart(m.y) : 0;
+}
+function qnLast(arr){
+  for(var j=arr.length-1;j>=0;j--){ if(arr[j]!==null&&arr[j]!==undefined) return {v:arr[j], i:j}; }
+  return {v:null, i:null};
+}
+function qnStats(arr){
+  var si = qnSampleStart(), vals = [];
+  for(var i=si;i<arr.length;i++){ var v=arr[i]; if(v!==null&&v!==undefined) vals.push(v); }
+  if(!vals.length) return null;
+  var s = vals.slice().sort(function(a,b){ return a-b; });
+  function rank(x){ var lo=0,hi=s.length; while(lo<hi){ var m=(lo+hi)>>1; if(s[m]<=x) lo=m+1; else hi=m; } return lo/s.length*100; }
+  function pct(p){ var k=(s.length-1)*p, f=Math.floor(k), c=Math.min(s.length-1,f+1); return s[f]+(s[c]-s[f])*(k-f); }
+  var l = qnLast(arr);
+  if(l.v===null) return null;
+  return {v:l.v, i:l.i, p:rank(l.v), p90:pct(0.9), p10:pct(0.1), n:s.length};
+}
+function qnFmt(v,d){ return (v===null||v===undefined) ? '—' : ((v>0?'+':'') + v.toFixed(d===undefined?1:d)); }
+
+function qSwitch(name){
+  var ma = document.getElementById('qPanelMA'), nh = document.getElementById('qPanelNH');
+  if(!ma || !nh) return;
+  ma.style.display = name==='nhnl' ? 'none' : '';
+  nh.style.display = name==='nhnl' ? '' : 'none';
+  document.querySelectorAll('.qi[data-qind]').forEach(function(a){
+    a.classList.toggle('on', a.dataset.qind === name);
+  });
+  if(name === 'nhnl'){
+    if(!qnData()){ qbEnsure(QN.idx); }
+    else { qnInit(); }
+  } else if(QB.ready){ qbRender(false); }
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function qnInit(){
+  if(!D || !D.qb) return;
+  var q = D.qb.idx[QN.idx];
+  if(!q || !q.nhnl){
+    var tip = document.getElementById('qnLoadTip');
+    if(tip){ tip.style.display = ''; tip.textContent = '正在读取新高新低差数据…'; }
+    qbEnsure(QN.idx);
+    return;
+  }
+  var tip2 = document.getElementById('qnLoadTip'); if(tip2) tip2.style.display = 'none';
+  var sel = document.getElementById('qnIdx');
+  if(sel && !sel.options.length){
+    sel.innerHTML = (D.qb.order||[]).map(function(c){
+      return '<option value="'+c+'">'+qbIndexName(c)+'（'+c+'）</option>';
+    }).join('');
+    sel.value = QN.idx;
+  }
+  var mb = document.getElementById('qnMode');
+  if(mb && !mb.innerHTML){
+    mb.innerHTML = QN_MD.map(function(m){
+      return '<button data-m="'+m[0]+'" class="'+(QN.mode===m[0]?'on':'')+'" onclick="qnSetMode(\''+m[0]+'\')">'+m[1]+'</button>';
+    }).join('');
+  }
+  var sb = document.getElementById('qnSmooth');
+  if(sb && !sb.innerHTML){
+    sb.innerHTML = QN_SM.map(function(m){
+      return '<button data-s="'+m[0]+'" class="'+(QN.smooth===m[0]?'on':'')+'" onclick="qnSetSmooth(\''+m[0]+'\')">'+m[1]+'</button>';
+    }).join('');
+  }
+  var rb = document.getElementById('qnRange');
+  if(rb && !rb.innerHTML){
+    rb.innerHTML = QB_RANGE.map(function(m){
+      return '<button data-r="'+m.id+'" class="'+(QN.range===m.id?'on':'')+'" onclick="qnSetRange(\''+m.id+'\')">'+m.n+'</button>';
+    }).join('');
+  }
+  var pb = document.getElementById('qnPwin');
+  if(pb && !pb.innerHTML){
+    pb.innerHTML = [[3,'近3年'],[5,'近5年'],[10,'近10年'],[0,'全部']].map(function(m){
+      return '<button data-p="'+m[0]+'" class="'+(QN.pwin===m[0]?'on':'')+'" onclick="qnSetPwin('+m[0]+')">'+m[1]+'</button>';
+    }).join('');
+  }
+  var tb = document.getElementById('qnTabs');
+  if(tb && !tb.dataset.bound){
+    tb.dataset.bound = '1';
+    tb.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        tb.querySelectorAll('a').forEach(function(x){ x.classList.toggle('on', x===a); });
+        document.querySelectorAll('[data-npn]').forEach(function(p){
+          p.classList.toggle('on', p.dataset.npn === a.dataset.nt);
+        });
+      });
+    });
+  }
+  qnRender(true);
+}
+
+function qnSetIdx(v){ QN.idx = v; QN.i0 = null; QN.i1 = null; qnInit(); }
+function qnSetMode(m){
+  QN.mode = m;
+  document.querySelectorAll('#qnMode button').forEach(function(b){ b.classList.toggle('on', b.dataset.m === m); });
+  qnRender(false);
+}
+function qnSetSmooth(s){
+  QN.smooth = s;
+  document.querySelectorAll('#qnSmooth button').forEach(function(b){ b.classList.toggle('on', b.dataset.s === s); });
+  qnRender(false);
+}
+function qnSetRange(r){
+  QN.range = r;
+  document.querySelectorAll('#qnRange button').forEach(function(b){ b.classList.toggle('on', b.dataset.r === r); });
+  QN.i0 = null; QN.i1 = null;
+  qnRender(false);
+}
+function qnSetPwin(w){
+  QN.pwin = w;
+  document.querySelectorAll('#qnPwin button').forEach(function(b){ b.classList.toggle('on', +b.dataset.p === w); });
+  qnRender(false);
+}
+
+/* ---------- NH-NL 背离 ---------- */
+function qnDivs(){
+  var d = qnData(); if(!d) return [];
+  var S = QN.smooth==='m5' ? d.div5 : d.div;
+  return S || [];
+}
+function qnDivState(){
+  var S = qnDivs(), cal = D.qb.cal;
+  if(!S.length) return {v:'无有效信号', cls:'mid', sub:'该指数与平滑口径暂无背离信号'};
+  var last = S[S.length-1], pend = null;
+  for(var i=S.length-1;i>=0;i--){ if(S[i].status==='pending'){ pend = S[i]; break; } }
+  function nm(d){ return d==='top' ? '顶背离' : '底背离'; }
+  if(pend){
+    var days = cal.length-1 - pend.p2;
+    return {v: nm(pend.dir)+'预警中 · 第'+days+'天', cls: pend.dir==='top'?'top':'bot',
+            sub: '信号日 '+cal[pend.p2]+'（'+qnFmt(pend.p1_br)+'→'+qnFmt(pend.p2_br)+'pp）· 颈线 '+pend.neck};
+  }
+  if(last.status==='trig'){
+    return {v: nm(last.dir)+'已触发', cls: last.dir==='top'?'top':'bot',
+            sub: '信号日 '+cal[last.p2]+' · 触发 '+cal[last.t]+'（'+last.why+'）'};
+  }
+  return {v:'无有效信号', cls:'mid',
+          sub: '最近一次 '+nm(last.dir)+' 已于 '+cal[last.t]+' 失效（'+last.why+'）'};
+}
+function qnRenderDivPanel(){
+  var box = document.getElementById('qnDivTable'); if(!box) return;
+  var S = qnDivs().slice(-5).reverse(), cal = D.qb.cal;
+  var note = document.getElementById('qnDivNote');
+  var all = qnDivs();
+  if(note) note.textContent = qbIndexName(QN.idx)+' · 差值占比 '+qnSmoothName()+'平滑 · 反向阈值 2pp · 摆动点右侧 5 日确认 · 历史共 '+all.length+' 次';
+  if(!S.length){
+    var alt = (QN.smooth==='m5' ? qnData().div : qnData().div5) || [];
+    box.innerHTML = '<div class="qdisc">该指数在「'+qnSmoothName()+'平滑」口径下暂无背离信号。'
+      + (QN.smooth!=='m5' && alt.length ? ' 切到「5日均值」可看到 '+alt.length+' 次。' : ' 背离是稀疏事件，不凑数。')
+      + '</div>';
+    return;
+  }
+  var stTxt = {pending:'预警中', trig:'已触发', void:'已失效'};
+  var stCls = {pending:'pend', trig:'trig', void:'void'};
+  var rows = S.map(function(s){
+    var top = s.dir==='top';
+    var d = '<span class="qbadge '+(top?'top':'bot')+'"><i></i>'+(top?'顶背离':'底背离')+'</span>';
+    var edge = s.status==='trig' ? ('触发 '+cal[s.t]) : ('失效 '+cal[s.t]+'（'+s.why+'）');
+    return '<tr><td>'+d+'</td>'
+      + '<td>'+cal[s.p1]+'<small>'+s.p1_close+' / '+qnFmt(s.p1_br)+'pp</small></td>'
+      + '<td>'+cal[s.p2]+'<small>'+s.p2_close+' / '+qnFmt(s.p2_br)+'pp</small></td>'
+      + '<td>'+s.neck+'</td>'
+      + '<td><span class="qst '+(stCls[s.status]||'')+'">'+stTxt[s.status]+'</span><small>'+edge+'</small></td></tr>';
+  }).join('');
+  box.innerHTML = '<table><thead><tr><th>方向</th><th>摆动点1（收盘/差值）</th><th>摆动点2（收盘/差值）</th>'
+    + '<th>颈线</th><th>状态</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    + (all.length < 5 ? '<div class="qdisc" style="margin-top:8px">该指数在「'+qnSmoothName()+'平滑」口径下历史共 '
+        + all.length + ' 次信号。背离本身是稀疏事件（摆动点成对 + 指数新高低 + 差值反向同时成立），'
+        + '本表按实际信号数展示，不补足 5 条。</div>' : '');
+}
+
+/* ---------- 主渲染 ---------- */
+function qnRender(reset){
+  var d = qnData();
+  if(!D || !D.qb || !d) return;
+  var cal = D.qb.cal, arr = qnSeries(), N = cal.length;
+  if(!arr) return;
+  if(reset || QN.i0 === null){ QN.i0 = qnViewStart(); QN.i1 = N-1; }
+  var st = qnStats(arr);
+  document.getElementById('qnAsOf').textContent = D.qb.as_of;
+
+  var nmIdx = qbIndexName(QN.idx);
+  var hint = document.getElementById('qnHint');
+  if(hint) hint.innerHTML = '<b>'+nmIdx+'</b> · NH 与 NL 都以「当日有效成分股家数」为分母，'
+    + '差值占比 =（新高家数 − 新低家数）÷ 有效家数；分位数与红绿区间取自「分位样本」窗口内的 P90/P10，'
+    + '与下方时间范围无关。零轴是多空分水岭，不是估值标准。';
+
+  if(st){
+    var li = st.i, nh = d.nh[li], nl = d.nl[li], vd = d.v[li];
+    var lab = document.getElementById('qnNowLab');
+    if(lab) lab.textContent = (QN.smooth==='d' ? '原始' : qnSmoothName()+'平滑');
+    document.querySelector('#qnNow .val').textContent = qnFmt(st.v) + ' pp';
+    document.getElementById('qnNowSub').textContent =
+      '新高 ' + (nh==null?'—':nh) + ' 家 / 新低 ' + (nl==null?'—':nl) + ' 家 / 有效 ' + (vd==null?'—':vd) + ' 家';
+    document.querySelector('#qnRank .val').textContent = 'P' + Math.round(st.p);
+    document.getElementById('qnRankSub').textContent = (QN.pwin?('近'+QN.pwin+'年'):'全部')
+      + ' ' + st.n + ' 个交易日样本';
+    var zone = document.getElementById('qnZone');
+    zone.className = 'qcard';
+    var lbl, cls, sub;
+    if(st.v >= st.p90){ lbl='扩张极端'; cls='top'; sub='≥ P90 '+qnFmt(st.p90)+'pp（历史高分位）'; }
+    else if(st.v <= st.p10){ lbl='收缩极端'; cls='bot'; sub='≤ P10 '+qnFmt(st.p10)+'pp（历史低分位）'; }
+    else { lbl='中性区'; cls='mid'; sub='介于 P10 '+qnFmt(st.p10)+' 与 P90 '+qnFmt(st.p90)+' 之间'; }
+    zone.classList.add(cls);
+    zone.querySelector('.val').textContent = lbl;
+    document.getElementById('qnZoneSub').textContent = sub;
+    var zeroEl = document.getElementById('qnZeroTag');
+    if(zeroEl){
+      zeroEl.textContent = st.v > 0 ? '零轴上方 · 多头主导' : (st.v < 0 ? '零轴下方 · 空头主导' : '零轴附近');
+      zeroEl.className = 'pill' + (st.v < 0 ? ' g' : '');
+    }
+    var warn = document.getElementById('qnWarn');
+    if(st.n < 250){ warn.classList.add('on'); warn.textContent = '⚠ 窗口内样本仅 '+st.n+' 个交易日，分位数参考价值有限。'; }
+    else { warn.classList.remove('on'); }
+  }
+
+  var ds = qnDivState(), dEl = document.getElementById('qnDiv');
+  if(dEl){
+    dEl.className = 'qcard ' + ds.cls;
+    dEl.querySelector('.val').textContent = ds.v;
+    document.getElementById('qnDivSub').textContent = ds.sub;
+  }
+  qnRenderDivPanel();
+  qnDraw(st, arr);
+  qnRead(st, arr);
+  qnLegend();
+}
+
+function qnLegend(){
+  var el = document.getElementById('qnLegend'); if(!el) return;
+  var items = [];
+  if(QN.mode==='split'){
+    items.push('<span><i class="band" style="background:rgba(176,138,79,.3);border:1px solid #b08a4f"></i>新高占比（零轴以上）</span>');
+    items.push('<span><i class="band" style="background:rgba(109,93,89,.28);border:1px solid #6d5d59"></i>新低占比（零轴以下，镜像）</span>');
+    items.push('<span><i style="background:#5a4a45;height:2px"></i>零轴</span>');
+    items.push('<span><i style="background:#b9a8a3;border-top:1px dashed #b9a8a3;height:0"></i>'+qbIndexName(QN.idx)+'收盘（右轴）</span>');
+    items.push('<span style="color:var(--ink3)">分解视图只看两端形态；P90/P10、红绿区间与背离标记仅在「差值」视图显示</span>');
+  } else {
+    items.push('<span><i style="background:#c8352a"></i>差值占比（'+qnSmoothName()+'）</span>');
+    items.push('<span><i style="background:#5a4a45;height:2px"></i>零轴（多空分水岭）</span>');
+    items.push('<span><i style="background:#b9a8a3;border-top:1px dashed #b9a8a3;height:0"></i>'+qbIndexName(QN.idx)+'收盘（右轴）</span>');
+    items.push('<span><i class="band" style="background:rgba(18,143,92,.16);border:1px solid rgba(18,143,92,.3)"></i>扩张极端 ≥P90</span>');
+    items.push('<span><i class="band" style="background:rgba(212,58,43,.14);border:1px solid rgba(212,58,43,.3)"></i>收缩极端 ≤P10</span>');
+    items.push('<span><i style="background:transparent;border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #5a4a45"></i>顶背离</span>');
+    items.push('<span><i style="background:transparent;border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #5a4a45"></i>底背离</span>');
+    items.push('<span style="color:var(--ink3)">▲顶 ▼底 · 空心=预警中 · 实心=已触发 · 淡化=已失效 · 墨色标记与红绿区间无关</span>');
+  }
+  el.innerHTML = items.join('');
+}
+
+function qnTicks(mn, mx, want){
+  var span = mx - mn; if(!(span>0)) span = 1;
+  var raw = span / Math.max(2, want||4);
+  var mag = Math.pow(10, Math.floor(Math.log(raw)/Math.LN10));
+  var norm = raw / mag, step;
+  if(norm <= 1) step = 1; else if(norm <= 2) step = 2; else if(norm <= 5) step = 5; else step = 10;
+  step *= mag;
+  var out = [], v = Math.ceil(mn/step)*step;
+  for(; v <= mx + 1e-9; v += step) out.push(Math.abs(v) < step/1e6 ? 0 : v);
+  return out;
+}
+
+function qnDraw(st, arr){
+  var box = document.getElementById('qnChart'); if(!box) return;
+  var cal = D.qb.cal, q = D.qb.idx[QN.idx], d = q.nhnl;
+  var W = Math.max(320, box.clientWidth), H = box.clientHeight || 400;
+  var L = 52, R = 54, T = 14, B = 42;
+  var pw = W - L - R, ph = H - T - B;
+  if(pw < 60 || ph < 60) return;
+  var n = cal.length;
+  var i0 = Math.max(0, Math.min(Math.floor(QN.i0), n-2));
+  var i1 = Math.max(i0+1, Math.min(Math.ceil(QN.i1), n-1));
+  var span = i1 - i0;
+  function X(i){ return L + pw * (i - i0) / span; }
+
+  function nhPct(i){ var v=d.v[i], a=d.nh[i]; return (v&&a!=null) ? a/v*100 : null; }
+  function nlPct(i){ var v=d.v[i], a=d.nl[i]; return (v&&a!=null) ? a/v*100 : null; }
+  var split = QN.mode === 'split';
+
+  var cand = [];
+  if(split){
+    for(var i=i0;i<=i1;i++){
+      var p1 = nhPct(i), p2 = nlPct(i);
+      if(p1!==null) cand.push(p1);
+      if(p2!==null) cand.push(-p2);
+    }
+  } else {
+    for(var i=i0;i<=i1;i++){
+      var v = arr[i];
+      if(v!==null && v!==undefined) cand.push(v);
+    }
+  }
+  var mn = cand.length ? Math.min.apply(null, cand) : -10;
+  var mx = cand.length ? Math.max.apply(null, cand) : 10;
+  mn = Math.min(0, mn); mx = Math.max(0, mx);
+  var pad = Math.max(0.6, (mx-mn)*0.09); mn -= pad; mx += pad;
+  function Y(v){ return T + ph * (1 - (v-mn)/(mx-mn)); }
+
+  var cs = [];
+  for(var i=i0;i<=i1;i++){ var c=q.c[i]; if(c!==null && c!==undefined) cs.push(c); }
+  var cmin = cs.length?Math.min.apply(null,cs):0, cmax = cs.length?Math.max.apply(null,cs):1;
+  if(cmax===cmin) cmax = cmin + 1;
+  var cpad = (cmax-cmin)*0.08; cmin -= cpad; cmax += cpad;
+  function Y2(c){ return T + ph * (1 - (c-cmin)/(cmax-cmin)); }
+
+  var s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">';
+
+  // 红绿区间（分位极端）—— 仅差值模式
+  if(st && !split){
+    var runs = [], cur = null;
+    for(var i=i0;i<=i1;i++){
+      var v = arr[i];
+      var t = (v===null||v===undefined) ? null : (v>=st.p90 ? 'top' : (v<=st.p10 ? 'bot' : null));
+      if(t){ if(cur && cur.t===t) cur.e=i; else { if(cur) runs.push(cur); cur={t:t,s:i,e:i}; } }
+      else if(cur){ runs.push(cur); cur=null; }
+    }
+    if(cur) runs.push(cur);
+    var merged = [];
+    runs.forEach(function(r){
+      var last = merged[merged.length-1];
+      if(last && last.t===r.t && r.s-last.e<=5){ last.e=r.e; } else merged.push({t:r.t,s:r.s,e:r.e});
+    });
+    merged.forEach(function(r){
+      var x1=X(r.s), x2=X(Math.min(i1, r.e+1));
+      var col = r.t==='top' ? 'rgba(18,143,92,.13)' : 'rgba(212,58,43,.11)';
+      s += '<rect x="'+x1.toFixed(1)+'" y="'+T+'" width="'+Math.max(1,(x2-x1)).toFixed(1)
+         + '" height="'+ph+'" fill="'+col+'"/>';
+    });
+  }
+
+  // 网格 + 左轴
+  qnTicks(mn, mx, 4).forEach(function(t){
+    var y = Y(t);
+    s += '<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(L+pw)+'" y2="'+y.toFixed(1)
+       + '" stroke="var(--grid)" stroke-width="1"/>';
+    s += '<text x="'+(L-8)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="end" font-size="10.5" fill="#9c8b86">'
+       + (Math.abs(t)>=1?Math.round(t):t.toFixed(1)) + '</text>';
+  });
+  // 右轴
+  [0,0.5,1].forEach(function(f){
+    var c = cmin + (cmax-cmin)*f, y = Y2(c);
+    s += '<text x="'+(L+pw+8)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="start" font-size="10.5" fill="#9c8b86">'
+       + (c>=1000?Math.round(c).toLocaleString():c.toFixed(0)) + '</text>';
+  });
+  // 零轴
+  if(Y(0) > T && Y(0) < T+ph){
+    s += '<line x1="'+L+'" y1="'+Y(0).toFixed(1)+'" x2="'+(L+pw)+'" y2="'+Y(0).toFixed(1)
+       + '" class="qnzero"/>';
+    s += '<text x="'+(L+6)+'" y="'+(Y(0)+12).toFixed(1)+'" font-size="10" fill="#5a4a45" stroke="#fff" stroke-width="3" paint-order="stroke">零轴</text>';
+  }
+  // P90/P10 —— 仅差值模式
+  if(st && !split){
+    [[st.p90,'P90'],[st.p10,'P10']].forEach(function(t){
+      if(t[0] > mx || t[0] < mn) return;
+      var y = Y(t[0]);
+      s += '<line x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(L+pw)+'" y2="'+y.toFixed(1)
+         + '" stroke="var(--brand2)" stroke-width="1" stroke-dasharray="5 4" opacity=".8"/>';
+      var right = t[1]==='P10';
+      s += '<text x="'+(right ? (L+pw-3) : (L+6))+'" y="'+(y+(t[1]==='P90'?-5:13)).toFixed(1)
+         + '" text-anchor="'+(right?'end':'start')+'" font-size="10.5" fill="#9e2a23" stroke="#fff" stroke-width="3" paint-order="stroke">'
+         + t[1]+' = '+qnFmt(t[0])+'pp</text>';
+    });
+  }
+  // 指数收盘（右轴）
+  var dpx='', pen=false;
+  for(var i=i0;i<=i1;i++){
+    var c = q.c[i];
+    if(c===null||c===undefined){ pen=false; continue; }
+    dpx += (pen?'L':'M') + X(i).toFixed(1) + ',' + Y2(c).toFixed(1) + ' ';
+    pen = true;
+  }
+  if(dpx) s += '<path d="'+dpx.trim()+'" fill="none" stroke="#b9a8a3" stroke-width="1.1" stroke-dasharray="3 3"/>';
+
+  // 分解模式：新高占比向上、新低占比向下镜像
+  if(split){
+    [['nh', 1, '#b08a4f'],['nl', -1, '#6d5d59']].forEach(function(m){
+      var dd='', pn=false;
+      for(var i=i0;i<=i1;i++){
+        var v = m[0]==='nh' ? nhPct(i) : nlPct(i);
+        if(v===null){ if(pn){ dd += 'L' + X(i).toFixed(1) + ',' + Y(0).toFixed(1) + ' '; pn=false; } continue; }
+        dd += (pn?'L':'M') + X(i).toFixed(1) + ',' + Y(m[1]*v).toFixed(1) + ' ';
+        pn = true;
+      }
+      if(dd){
+        var y0 = Y(0).toFixed(1);
+        s += '<path d="M' + X(i0).toFixed(1) + ',' + y0 + ' ' + dd.trim() + ' L' + X(i1).toFixed(1) + ',' + y0 + ' Z"'
+           + ' fill="' + m[2] + '" fill-opacity=".16" stroke="' + m[2] + '" stroke-width="1.1"/>';
+      }
+    });
+  } else {
+    // 主信号线
+    var dd='', pn=false;
+    for(var i=i0;i<=i1;i++){
+      var v = arr[i];
+      if(v===null||v===undefined){ pn=false; continue; }
+      dd += (pn?'L':'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1) + ' ';
+      pn = true;
+    }
+    if(dd) s += '<path d="'+dd.trim()+'" fill="none" stroke="#c8352a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  }
+
+  // 背离标记（仅差值模式）
+  var dS = split ? [] : qnDivs();
+  dS.forEach(function(sg){
+    if(sg.p2 < i0 || sg.p2 > i1) return;
+    var bx = X(sg.p2), bv = arr[sg.p2];
+    if(bv===null||bv===undefined) return;
+    var by = Y(bv);
+    var up = sg.dir === 'top';
+    var col = '#5a4a45';   // 方向由形状区分，不与红绿区间共用颜色语义
+    var y1 = by + (up ? -9 : 9), y2 = by + (up ? -19 : 19);
+    var fill = sg.status === 'trig' ? col : 'none';
+    var op = sg.status === 'void' ? .35 : 1;
+    var tip = (up ? '顶背离' : '底背离') + ' · ' + cal[sg.p2]
+      + ' 差值 ' + qnFmt(sg.p1_br) + '→' + qnFmt(sg.p2_br) + 'pp（指数 ' + sg.p1_close + '→' + sg.p2_close + '）'
+      + ' · ' + (sg.status==='pending' ? '预警中' : (sg.status==='trig' ? ('已触发 ' + cal[sg.t]) : ('已失效 ' + cal[sg.t] + '（' + sg.why + '）')));
+    s += '<path d="M' + (bx-5).toFixed(1) + ',' + y1.toFixed(1) + ' L' + (bx+5).toFixed(1) + ',' + y1.toFixed(1)
+       + ' L' + bx.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + fill + '" stroke="' + col
+       + '" stroke-width="1.4" opacity="' + op + '"><title>' + tip + '</title></path>';
+  });
+
+  // x 轴（年份，按像素间距避免挤在一起）
+  var lastY = null, lastX = -999;
+  for(var i=i0;i<=i1;i++){
+    var yy = cal[i].slice(0,4);
+    if(yy !== lastY){
+      var xx = X(i);
+      if(xx - lastX >= 40){
+        s += '<text x="'+xx.toFixed(1)+'" y="'+(T+ph+18)+'" text-anchor="middle" font-size="10.5" fill="#9c8b86">'+yy+'</text>';
+        s += '<line x1="'+xx.toFixed(1)+'" y1="'+T+'" x2="'+xx.toFixed(1)+'" y2="'+(T+ph)+'" stroke="var(--grid)" stroke-width="1" opacity=".7"/>';
+        lastX = xx;
+      }
+      lastY = yy;
+    }
+  }
+  s += '<line id="qnHover" x1="0" y1="'+T+'" x2="0" y2="'+(T+ph)+'" stroke="#b9a8a3" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>';
+  s += '<rect id="qnHit" x="'+L+'" y="'+T+'" width="'+pw+'" height="'+ph+'" fill="transparent" style="cursor:crosshair"/>';
+  s += '</svg><div class="qtt" id="qnTip"></div>';
+  box.innerHTML = s;
+
+  qnBindChart(box, {L:L,R:R,T:T,B:B,pw:pw,ph:ph,W:W,H:H,i0:i0,i1:i1,X:X,Y:Y});
+  qnDrawBrush(arr);
+}
+
+function qnBindChart(box, g){
+  var cal = D.qb.cal, q = D.qb.idx[QN.idx], d = q.nhnl;
+  var tip = box.querySelector('#qnTip'), hov = box.querySelector('#qnHover');
+  var hit = box.querySelector('#qnHit');
+  var drag = null;
+  function idxAt(clientX){
+    var r = box.getBoundingClientRect();
+    var px = (clientX - r.left) / r.width * g.W;
+    var f = (px - g.L) / g.pw;
+    var i = Math.round(g.i0 + f * (g.i1 - g.i0));
+    return Math.max(g.i0, Math.min(g.i1, i));
+  }
+  function show(ev){
+    var i = idxAt(ev.clientX);
+    var x = g.X(i);
+    hov.setAttribute('x1', x); hov.setAttribute('x2', x); hov.style.display='';
+    var arr = qnSeries();
+    var v = arr[i];
+    var nh = d.nh[i], nl = d.nl[i], vd = d.v[i];
+    function line(name, color, val){
+      return '<div class="r"><span><i class="dot" style="background:'+color+'"></i>'+name+'</span><b>'+val+'</b></div>';
+    }
+    var rows = line('差值占比', '#c8352a', (v===null||v===undefined)?'—':qnFmt(v)+'pp');
+    rows += line('新高家数', '#b08a4f', nh==null?'—':(nh+' 家'));
+    rows += line('新低家数', '#6d5d59', nl==null?'—':(nl+' 家'));
+    var c = q.c[i];
+    tip.innerHTML = '<div class="t">'+cal[i]+'</div>'+rows
+      + '<div class="sep"></div><div class="r"><span>'+qbIndexName(QN.idx)+'</span><b>'
+      + (c===null||c===undefined?'—':(c>=1000?Math.round(c).toLocaleString():c.toFixed(2)))+'</b></div>';
+    tip.style.display='block';
+    var r = box.getBoundingClientRect();
+    var leftPx = x / g.W * r.width;
+    var tw = tip.offsetWidth || 150;
+    tip.style.left = (leftPx + 14 + tw > r.width ? leftPx - tw - 14 : leftPx + 14) + 'px';
+    tip.style.top = '18px';
+  }
+  hit.addEventListener('mousemove', show);
+  hit.addEventListener('mouseleave', function(){ tip.style.display='none'; hov.style.display='none'; });
+  box.addEventListener('wheel', function(e){
+    if(!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
+    e.preventDefault();
+    var i = idxAt(e.clientX);
+    var n = cal.length;
+    var span0 = g.i1 - g.i0;
+    var factor = e.deltaY > 0 ? 1.18 : 0.85;
+    var nspan = Math.max(30, Math.min(n-1, span0 * factor));
+    var ratio = (i - g.i0) / span0;
+    var i0 = Math.round(i - nspan * ratio), i1 = Math.round(i0 + nspan);
+    if(i0 < 0){ i0 = 0; i1 = Math.round(nspan); }
+    if(i1 > n-1){ i1 = n-1; i0 = Math.max(0, i1 - Math.round(nspan)); }
+    QN.i0 = i0; QN.i1 = i1;
+    qnRender(false);
+  }, {passive:false});
+  hit.addEventListener('mousedown', function(e){ drag = {x:e.clientX, i0:QN.i0, i1:QN.i1}; e.preventDefault(); });
+  window.addEventListener('mousemove', function(e){
+    if(!drag) return;
+    var r = box.getBoundingClientRect();
+    var dx = (e.clientX - drag.x) / r.width * g.W;
+    var shift = -dx / g.pw * (drag.i1 - drag.i0);
+    var n = cal.length, sp = drag.i1 - drag.i0;
+    var i0 = Math.round(drag.i0 + shift);
+    i0 = Math.max(0, Math.min(n-1-sp, i0));
+    QN.i0 = i0; QN.i1 = i0 + sp;
+    qnRender(false);
+  });
+  window.addEventListener('mouseup', function(){ drag = null; });
+}
+
+function qnDrawBrush(arr){
+  var box = document.getElementById('qnBrush'); if(!box) return;
+  var cal = D.qb.cal;
+  var W = Math.max(200, box.clientWidth), H = box.clientHeight || 38;
+  var n = cal.length;
+  var mn = 0, mx = 0;
+  for(var i=0;i<n;i++){ var v=arr[i]; if(v===null||v===undefined) continue; if(v<mn) mn=v; if(v>mx) mx=v; }
+  if(mx===mn) mx = mn + 1;
+  var yz = H - 4 - (0-mn)/(mx-mn)*(H-8);
+  var d='', pen=false;
+  for(var i=0;i<n;i++){
+    var v = arr[i];
+    var x = i/(n-1)*W;
+    if(v===null||v===undefined){ pen=false; continue; }
+    var y = H - 4 - (v-mn)/(mx-mn)*(H-8);
+    d += (pen?'L':'M') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+    pen = true;
+  }
+  var i0 = QN.i0===null?0:QN.i0, i1 = QN.i1===null?n-1:QN.i1;
+  var x1 = i0/(n-1)*W, x2 = i1/(n-1)*W;
+  box.innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'
+    + '<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="var(--bg)" rx="4"/>'
+    + '<line x1="0" y1="'+yz.toFixed(1)+'" x2="'+W+'" y2="'+yz.toFixed(1)+'" stroke="#c3b3ae" stroke-width="1" stroke-dasharray="3 3"/>'
+    + '<path d="'+d.trim()+'" fill="none" stroke="#c8352a" stroke-width="1" opacity=".55"/>'
+    + '<rect x="0" y="0" width="'+x1.toFixed(1)+'" height="'+H+'" fill="rgba(36,26,24,.07)"/>'
+    + '<rect x="'+x2.toFixed(1)+'" y="0" width="'+Math.max(0,W-x2).toFixed(1)+'" height="'+H+'" fill="rgba(36,26,24,.07)"/>'
+    + '<rect x="'+x1.toFixed(1)+'" y="1" width="'+Math.max(2,x2-x1).toFixed(1)+'" height="'+(H-2)
+    + '" fill="none" stroke="var(--brand)" stroke-width="1.4" rx="3"/>'
+    + '<rect x="'+(x1-1).toFixed(1)+'" y="0" width="5" height="'+H+'" fill="var(--brand)" rx="2" opacity=".85"/>'
+    + '<rect x="'+(x2-4).toFixed(1)+'" y="0" width="5" height="'+H+'" fill="var(--brand)" rx="2" opacity=".85"/>'
+    + '</svg>';
+  var mode = null, bn = n;
+  function pos(e){ var r = box.getBoundingClientRect(); return Math.max(0, Math.min(W, (e.clientX - r.left)/r.width*W)); }
+  function idx(px){ return Math.round(px/W*(bn-1)); }
+  box.onmousedown = function(e){
+    var px = pos(e);
+    var xa = QN.i0/(n-1)*W, xb = QN.i1/(n-1)*W;
+    if(Math.abs(px-xa) < 12) mode = 'a';
+    else if(Math.abs(px-xb) < 12) mode = 'b';
+    else if(px > xa && px < xb) mode = 'move';
+    else mode = 'new';
+    if(mode === 'new'){ var i = idx(px); QN.i0 = i; QN.i1 = Math.min(n-1, i + 60); qnRender(false); }
+    e.preventDefault();
+  };
+  window.addEventListener('mousemove', function(e){
+    if(!mode) return;
+    var i = idx(pos(e));
+    if(mode === 'a') QN.i0 = Math.min(i, QN.i1-20);
+    else if(mode === 'b') QN.i1 = Math.max(i, QN.i0+20);
+    else if(mode === 'move'){
+      var sp = QN.i1 - QN.i0;
+      var ni = Math.max(0, Math.min(bn-1-sp, i - Math.round(sp/2)));
+      QN.i0 = ni; QN.i1 = ni + sp;
+    }
+    qnRender(false);
+  });
+  window.addEventListener('mouseup', function(){ mode = null; });
+}
+
+/* ---------- 判读 ---------- */
+function qnRead(st, arr){
+  var d = qnData(), cal = D.qb.cal;
+  var el = document.getElementById('qnRead'); if(!el || !st) return;
+  var li = st.i, nh = d.nh[li], nl = d.nl[li], vd = d.v[li];
+  var zeroState, zeroD;
+  if(st.v > 0){ zeroState = '多头主导'; zeroD = '差值 '+qnFmt(st.v)+'pp > 0，创新高家数多于创新低'; }
+  else if(st.v < 0){ zeroState = '空头主导'; zeroD = '差值 '+qnFmt(st.v)+'pp < 0，创新低家数多于创新高'; }
+  else { zeroState = '零轴附近'; zeroD = '差值接近 0，多空无明确方向'; }
+
+  // 近 60 日零轴穿越次数
+  var cross = 0, prev = null, cnt60 = 0;
+  for(var i=Math.max(0, cal.length-60);i<cal.length;i++){
+    var v = arr[i];
+    if(v===null||v===undefined) continue;
+    cnt60++;
+    var sg = v > 0 ? 1 : (v < 0 ? -1 : 0);
+    if(prev !== null && sg !== 0 && prev !== 0 && sg !== prev) cross++;
+    if(sg !== 0) prev = sg;
+  }
+  var regime, regimeD;
+  if(cnt60 < 20){ regime='—'; regimeD='近 60 日有效样本不足'; }
+  else if(cross >= 6){ regime='震荡市'; regimeD='近 60 日穿越零轴 '+cross+' 次，信号可信度下降'; }
+  else if(st.v > 0){ regime='趋势偏多'; regimeD='近 60 日仅 '+cross+' 次穿越零轴'; }
+  else { regime='趋势偏空'; regimeD='近 60 日仅 '+cross+' 次穿越零轴'; }
+
+  // 指数 20 日涨跌与宽度方向
+  var c1 = null, c0 = null, k = cal.length-1;
+  for(var i=k;i>=Math.max(0,k-20);i--){ if(d && D.qb.idx[QN.idx].c[i]!=null){ c1 = D.qb.idx[QN.idx].c[k]; c0 = D.qb.idx[QN.idx].c[Math.max(0,k-20)]; break; } }
+  var i20 = Math.max(0, k-20), idx20 = null;
+  if(D.qb.idx[QN.idx].c[k]!=null && D.qb.idx[QN.idx].c[i20]!=null){
+    idx20 = (D.qb.idx[QN.idx].c[k]/D.qb.idx[QN.idx].c[i20]-1)*100;
+  }
+  var a20 = arr[i20], struct, structD;
+  if(idx20===null || a20===null || a20===undefined){ struct='—'; structD='数据不足'; }
+  else if(idx20 > 1 && st.v < a20 - 1){ struct='指数涨、宽度退'; structD='指数 20 日 '+qnFmt(idx20)+'%，差值 '+qnFmt(a20)+'→'+qnFmt(st.v)+'pp，参与度在收缩'; }
+  else if(idx20 > 1 && st.v >= a20){ struct='量价同向向上'; structD='指数 20 日 '+qnFmt(idx20)+'%，差值同步抬升'; }
+  else if(idx20 < -1 && st.v > a20 + 1){ struct='指数跌、宽度改善'; structD='指数 20 日 '+qnFmt(idx20)+'%，差值 '+qnFmt(a20)+'→'+qnFmt(st.v)+'pp，跌势在收敛'; }
+  else if(idx20 < -1 && st.v <= a20){ struct='量价同向向下'; structD='指数 20 日 '+qnFmt(idx20)+'%，差值同步走低'; }
+  else { struct='方向不明'; structD='指数与差值均处窄幅波动'; }
+
+  el.innerHTML =
+    '<div class="r"><div class="k">① 零轴（多空分水岭）</div><div class="v">'+zeroState+'</div><div class="d">'+zeroD+'</div></div>'
+  + '<div class="r"><div class="k">② 分位（扩张 / 收缩）</div><div class="v">P'+Math.round(st.p)+' · '+(st.v>=st.p90?'扩张极端':(st.v<=st.p10?'收缩极端':'中性'))+'</div><div class="d">分位只描述宽度在自身历史中的位置，不等于买卖方向</div></div>'
+  + '<div class="r"><div class="k">③ 结构（指数 vs 宽度）</div><div class="v">'+struct+'</div><div class="d">'+structD+'</div></div>';
+
+  // 机械结论
+  var ds = qnDivState();
+  var txt, rule;
+  if(ds.cls === 'top' && st.v >= st.p90){
+    txt = '宽度扩张到历史极端（≥P90）且出现顶背离结构，说明创新高家数已跟不上指数。按规则：<b>收紧仓位、不加仓</b>，等价格确认。';
+    rule = '判定规则：差值 ≥P90 且顶背离 → 扩张末段预警。';
+  } else if(st.v >= st.p90){
+    txt = '宽度扩张到历史极端（'+qnSmoothName()+'平滑值 '+qnFmt(st.v)+'pp ≥ P90）。注意：对 NH−NL 而言，高位通常意味着<b>突破在扩散</b>，是趋势确认而非风险信号，除非同时出现顶背离。';
+    rule = '判定规则：差值 ≥P90 → 扩张极端，需看背离与指数位置再定性。';
+  } else if(st.v <= st.p10){
+    txt = '宽度收缩到历史极端（'+qnSmoothName()+'平滑值 '+qnFmt(st.v)+'pp ≤ P10）；最近一个交易日新高 '+(nh||0)+' 家、新低 '+(nl||0)+' 家。历史上这种状态多出现在恐慌抛售段，'
+      + '但<b>极端本身不是买点</b>：要等新低家数回落（差值回升）并收复零轴，才构成底部确认。';
+    rule = '判定规则：差值 ≤P10 → 收缩极端，观察差值回升与零轴收复。';
+  } else if(regime === '震荡市'){
+    txt = '差值在零轴附近反复穿越（近 60 日 '+cross+' 次），属震荡市结构。此时新高新低差信噪比低，单独使用容易被打脸，应降级为辅助指标。';
+    rule = '判定规则：近 60 日穿越零轴 ≥6 次 → 信号降级。';
+  } else {
+    txt = '差值处于中性区间（'+qnSmoothName()+'平滑值 '+qnFmt(st.v)+'pp，P'+Math.round(st.p)+'），零轴'+(st.v>0?'上方':'下方')+'，宽度方向尚未走到极端。'
+      + '此时应看差值自身的方向（是否连续抬升/走低）与均线占比是否同向。';
+    rule = '判定规则：P10–P90 之间 → 只描述方向，不给极端结论。';
+  }
+  document.getElementById('qnVerdict').innerHTML =
+    '<div class="t">自动判读 · '+qbIndexName(QN.idx)+' · '+D.qb.as_of+'</div>'
+  + '<div class="b">'+txt+'</div><div class="rule">'+rule+' 本判读只复述规则，不构成投资建议。</div>';
+}
 </script>
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612041740';
+  window.__QV = '202612041829';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
