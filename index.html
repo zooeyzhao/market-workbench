@@ -239,6 +239,7 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 
 /* ---------- 量化指标 · 左栏导航 ---------- */
 .qwrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;margin-top:14px;align-items:start}
+.qmain{min-width:0}
 .qside{position:sticky;top:56px}
 .qside .qh{font-size:11px;color:var(--ink3);letter-spacing:1px;padding:0 0 8px 2px}
 .qgrp{margin-bottom:4px}
@@ -330,10 +331,12 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
   border-left:2px solid var(--brand2);padding-left:9px}
 /* 背离信号明细（常驻） */
 .qdivp{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:14px 14px 10px}
-.qdivt table{font-size:12.5px}
+  box-shadow:var(--shadow);padding:14px 14px 10px;min-width:0;overflow:hidden}
+.qdivt{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+.qdivt table{font-size:12.5px;min-width:560px}
 .qdivt th,.qdivt td{padding:8px 9px;vertical-align:top}
-.qdivt th{font-size:11px;letter-spacing:.3px}
+.qdivt th{font-size:11px;letter-spacing:.3px;white-space:nowrap}
+.qdivt td{white-space:nowrap}
 .qdivt td small{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums;display:block;margin-top:2px}
 .qbadge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
   font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid transparent}
@@ -2274,7 +2277,7 @@ window.addEventListener('resize', function(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612041721';
+  window.__QV = '202612041728';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
