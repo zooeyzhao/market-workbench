@@ -911,9 +911,9 @@ footer{border-top:1px solid var(--line)}
             <div class="lab">所处区间</div>
             <div class="val">—</div><div class="sub" id="qcZoneSub">—</div>
           </div>
-          <div class="qcard soon">
-            <div class="lab">背离预警</div>
-            <div class="val">待二期实现</div><div class="sub">顶/底背离判定已预留位置</div>
+          <div class="qcard mid" id="qcDiv" onclick="qbToggleDiv()" style="cursor:pointer" title="点击展开/收起最近 5 次信号明细">
+            <div class="lab">背离预警 <em style="font-size:10.5px;color:var(--ink3);font-weight:400">点开看明细</em></div>
+            <div class="val">—</div><div class="sub" id="qcDivSub">—</div>
           </div>
         </div>
 
@@ -923,6 +923,13 @@ footer{border-top:1px solid var(--line)}
           <div class="qlg" id="qbLegend"></div>
           <div class="qwarn" id="qbWarn"></div>
           <div class="qdisc">红绿区间仅表示指标历史分位极端，不构成买卖信号；需结合趋势、背离与宏观环境综合判断。</div>
+        </div>
+
+        <div class="qdivp" id="qbDivPanel" style="display:none">
+          <div class="shead" style="margin:0 0 8px"><h2 style="font-size:13px">背离信号明细 · 最近 5 次</h2>
+            <span class="note" id="qbDivNote"></span></div>
+          <div class="qdivt" id="qbDivTable"></div>
+          <div class="qdisc" style="margin-top:8px">背离是仓位管理信号，不是拐点预测：<b>预警 = 收紧纪律、不加仓；触发 = 执行减仓/试仓预案；失效 = 回归常态</b>。顶背离可以持续数月，把它当「立即清仓/反手做空」信号是本指标最常见的误用。</div>
         </div>
 
         <section>
@@ -937,6 +944,7 @@ footer{border-top:1px solid var(--line)}
             <a href="javascript:void(0)" data-nt="state">四种典型状态</a>
             <a href="javascript:void(0)" data-nt="ma">六条线的分工</a>
             <a href="javascript:void(0)" data-nt="idx">分指数怎么用</a>
+            <a href="javascript:void(0)" data-nt="div">背离信号如何读</a>
             <a href="javascript:void(0)" data-nt="lim">局限与口径</a>
           </div>
 
@@ -956,7 +964,7 @@ footer{border-top:1px solid var(--line)}
               </div></div>
               <div class="qstep"><div class="n"></div><div>
                 <div class="h">第四步 · 验背离：指数新高/新低时宽度跟不跟</div>
-                <div class="b">指数创新高而年线占比不创新高（顶背离），说明上涨只剩少数权重股支撑；反向为底背离。背离只是<b>收紧纪律</b>的信号，需价格行为确认（跌破两高点间低点或 20 日线）才算触发。二期实现。</div>
+                <div class="b">指数创新高而跟随均线占比反而下降（顶背离），说明上涨只剩少数权重股支撑；反向为底背离。<b>规则是机械的</b>：摆动点右侧 5 日确认 → 指数新高 ≥1% 且宽度反向 ≥3pp 成立信号 → 指数跌破两高点间最低收盘价即触发，宽度重新走强则化解，60 个交易日未决自动超时。图上三角形就是这些信号，卡片可查明细。</div>
               </div></div>
             </div>
             <h4>一句话记住</h4>
@@ -1031,6 +1039,18 @@ footer{border-top:1px solid var(--line)}
             2）行情阶段的典型次序（经验规律）：牛市初期大盘宽度先改善 → 中段向中小盘扩散 → 后段小盘宽度打满而大盘先行走弱（「鸡犬升天」是后段特征）；熊市末期常见小盘先跌透、大盘补跌出清。</p>
           </div>
 
+          <div class="qnp" data-np="div">
+            <h4>顶背离意味着什么</h4>
+            <p>指数创了新高，但跟着上涨的股票变少了——新高是靠少数权重股撑出来的，大多数股票已经在悄悄掉队。这通常发生在行情后段：先知先觉的资金从多数股票中撤出，只剩流动性最好的大盘股在接最后一棒。<b>它说的不是「马上要跌」，而是「这段上涨的根基正在变薄，赔率正在变差」</b>——趋势可能还能延续很久（历史上顶背离持续数月很常见），但仓位承担的风险回报比已经和行情初期完全不同。正确动作是：停止加仓、收紧止损、想好什么价格走，而不是立刻清仓，更不是反手做空。</p>
+            <h4>底背离意味着什么</h4>
+            <p>指数创了新低，但跟着创新低的股票变少了——恐慌性抛售进入「抛无可抛」的阶段，多数股票拒绝再跌，指数的低点是少数补跌股砸出来的。这通常发生在熊市末期。<b>它说的不是「马上见底」，而是「抛压正在衰竭，可以开始为机会做准备」</b>——底部可能需要反复磨，但继续恐慌割肉的胜率已经很低。正确动作是：停止割肉、列观察清单、按计划分批建仓，而不是一把梭哈。</p>
+            <h4>为什么背离会反复出现又失效</h4>
+            <p>背离本质是「宽度与价格的赛跑」：宽度重新跟上（顶背离后补涨板块启动、底背离后恐慌再宣泄一轮），背离就被化解。所以页面允许信号失效并标注原因——失效不是系统错了，而是市场自己修复了分歧。</p>
+            <h4>标记图例</h4>
+            <p>绿色倒三角 = 顶背离（风险），红色正三角 = 底背离（机会）；<b>空心 = 预警中，实心 = 已触发，淡化 = 已失效</b>。历史信号全部保留在图上，便于回看胜率。把鼠标停在三角形上可看该次信号的摆动点日期、宽度变化与结局；点击「背离预警」卡片可展开最近 5 次明细。</p>
+            <p style="color:var(--ink3)">口径提示：跟随哪条均线就用哪条线的宽度判背离。年线最钝，14 年只出几个信号；季线最灵敏，适合看中期背离。宽度到达 100%（或 0%）时不可能再出现同向背离，这类时段会被自动跳过。</p>
+          </div>
+
           <div class="qnp" data-np="lim">
             <h4>计算口径</h4>
             <p>占比 = 当日成分股中收盘价高于 N 日均线的家数 ÷ 有效家数。有效家数＝当日有行情的成分股中，上市已满 N 个自然月、能算出完整均线的股票；<b>停牌日从分子分母同时剔除</b>，次新股在对应口径剔除。</p>
@@ -1041,8 +1061,9 @@ footer{border-top:1px solid var(--line)}
             · 创业板指、科创50 在 2015 年前有效家数分别不足 100 / 50 只（现成分股多数尚未上市），2012–2013 年出现的 100% 读数是二三十只样本的结果，不代表当年全板宽度，早期段只作形态参考。<br>
             · 科创50、创业板指历史短，分位数样本不足时页面会提示，参考价值有限。<br>
             · 指标跨周期不可比，一切判断基于历史分位数而非绝对水平。</p>
-            <h4>背离的正确用法（二期实现）</h4>
-            <p>背离只是预警不是信号：成立 → 收紧止损、不开新仓，需价格行为确认才算触发；宽背离可被化解（宽度重新创新高即失效）；用途是管理已有仓位，不是预测拐点，更不是反手做空的依据。不叠加「二次/三次背离加强信号」——事后看更准只是幸存者偏差。</p>
+            <h4>背离的正确用法（规则化，防马后炮）</h4>
+            <p>背离是仓位管理信号，不是拐点预测：<b>预警 = 收紧纪律、不加仓；触发 = 执行减仓/试仓预案；失效 = 回归常态</b>。顶背离可以持续数月，把它当「立即清仓/反手做空」信号是本指标最常见的误用。</p>
+            <p>判定参数写死在 <code>quant.py</code>：宽度反向阈值 3pp、摆动点右侧 5 日确认、两摆动点间隔 ≥20 个交易日、指数新高/新低 ≥1%、60 个交易日超时；跟随线占比 ≥99.5% 或 ≤0.5% 时不判该方向背离（宽度已到边界，无背离空间）。同一时点只保留最近一次信号，新信号出现则旧信号记为「被新信号替代」，不做二次/三次背离叠加。</p>
           </div>
         </div>
       </main>
@@ -1596,7 +1617,7 @@ var QB_MA = [
 var QB_RANGE = [ {id:'1y',n:'近1年',y:1}, {id:'2y',n:'近2年',y:2},
                   {id:'3y',n:'近3年',y:3}, {id:'5y',n:'近5年',y:5},
                   {id:'10y',n:'近10年',y:10}, {id:'all',n:'全部',y:0} ];
-var QB = {idx:'000985', mas:['Y1'], range:'2y', pwin:5,
+var QB = {idx:'000985', mas:['Y1'], range:'2y', pwin:5, divOpen:false,
           i0:null, i1:null, ready:false, loading:false};
 
 function qbGroup(btn){ var g=btn.parentNode; g.classList.toggle('open'); }
@@ -1803,9 +1824,67 @@ function qbRender(reset){
     else { warn.classList.remove('on'); }
   }
 
+  var ds = qbDivState(), dEl = document.getElementById('qcDiv');
+  if(dEl){
+    dEl.className = 'qcard ' + ds.cls;
+    dEl.querySelector('.val').textContent = ds.v;
+    document.getElementById('qcDivSub').textContent = ds.sub;
+  }
+  if(QB.divOpen) qbRenderDivPanel();
   qbDraw(st, fm, fid);
   qbRead(fm, st);
   qbLegend(fm, st);
+}
+
+/* ---------- 背离信号 ---------- */
+function qbDivs(){
+  var q = D.qb.idx[QB.idx], fm = qbMaMeta(qbFollowed());
+  return (q.div && q.div[fm.id]) ? q.div[fm.id] : [];
+}
+function qbDivState(){
+  var S = qbDivs(), fm = qbMaMeta(qbFollowed()), cal = D.qb.cal;
+  if(!S.length) return {v:'无有效信号', cls:'mid', sub:'该指数与均线组合暂无背离信号'};
+  var last = S[S.length-1];
+  var pend = null;
+  for(var i=S.length-1;i>=0;i--){ if(S[i].status==='pending'){ pend = S[i]; break; } }
+  var nmDir = function(d){ return d==='top' ? '顶背离' : '底背离'; };
+  if(pend){
+    var days = cal.length-1 - pend.p2;
+    return {v: nmDir(pend.dir)+'预警中 · 第'+days+'天',
+            cls: pend.dir==='top' ? 'top' : 'bot',
+            sub: '信号日 '+cal[pend.p2]+'（'+fm.n+' '+pend.p1_br+'%→'+pend.p2_br+'%）· 颈线 '+pend.neck};
+  }
+  if(last.status==='trig'){
+    return {v: nmDir(last.dir)+'已触发', cls: last.dir==='top' ? 'top' : 'bot',
+            sub: '信号日 '+cal[last.p2]+' · 触发 '+cal[last.t]+'（'+last.why+'）'};
+  }
+  return {v:'无有效信号', cls:'mid',
+          sub: '最近一次 '+nmDir(last.dir)+' 已于 '+cal[last.t]+' 失效（'+last.why+'）'};
+}
+function qbToggleDiv(){
+  QB.divOpen = !QB.divOpen;
+  var p = document.getElementById('qbDivPanel');
+  if(p) p.style.display = QB.divOpen ? '' : 'none';
+  if(QB.divOpen) qbRenderDivPanel();
+}
+function qbRenderDivPanel(){
+  var box = document.getElementById('qbDivTable'); if(!box) return;
+  var S = qbDivs().slice(-5).reverse(), cal = D.qb.cal, fm = qbMaMeta(qbFollowed());
+  var note = document.getElementById('qbDivNote');
+  if(note) note.textContent = qbIndexName(QB.idx)+' · '+fm.n+'口径 · 宽度反向阈值 3pp · 摆动点右侧 5 日确认';
+  if(!S.length){ box.innerHTML = '<div class="qdisc">该组合下暂无背离信号。</div>'; return; }
+  var stTxt = {pending:'预警中', trig:'已触发', void:'已失效'};
+  var rows = S.map(function(s){
+    var d = s.dir==='top' ? '<span style="color:#12855c">顶背离</span>' : '<span style="color:#c8352a">底背离</span>';
+    var edge = s.status==='trig' ? ('触发 '+cal[s.t]) : ('失效 '+cal[s.t]+'（'+s.why+'）');
+    return '<tr><td>'+d+'</td>'
+      + '<td>'+cal[s.p1]+'<br><span style="color:var(--ink3)">'+s.p1_close+' / '+s.p1_br+'%</span></td>'
+      + '<td>'+cal[s.p2]+'<br><span style="color:var(--ink3)">'+s.p2_close+' / '+s.p2_br+'%</span></td>'
+      + '<td>'+s.neck+'</td>'
+      + '<td>'+stTxt[s.status]+'<br><span style="color:var(--ink3)">'+edge+'</span></td></tr>';
+  }).join('');
+  box.innerHTML = '<table><thead><tr><th>方向</th><th>摆动点1（收盘/宽度）</th><th>摆动点2（收盘/宽度）</th>'
+    + '<th>颈线</th><th>状态</th></tr></thead><tbody>'+rows+'</tbody></table>';
 }
 
 function qbLegend(fm, st){
@@ -1818,6 +1897,9 @@ function qbLegend(fm, st){
   items.push('<span><i style="background:#b9a8a3;border-top:1px dashed #b9a8a3;height:0"></i>'+qbIndexName(QB.idx)+'收盘（右轴）</span>');
   items.push('<span><i class="band" style="background:rgba(18,143,92,.16);border:1px solid rgba(18,143,92,.3)"></i>顶部时段 ≥P90</span>');
   items.push('<span><i class="band" style="background:rgba(212,58,43,.14);border:1px solid rgba(212,58,43,.3)"></i>底部时段 ≤P10</span>');
+  items.push('<span><i style="background:transparent;border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #12855c"></i>顶背离</span>');
+  items.push('<span><i style="background:transparent;border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #c8352a"></i>底背离</span>');
+  items.push('<span style="color:var(--ink3)">空心=预警中 · 实心=已触发 · 淡化=已失效</span>');
   items.push('<span style="color:var(--ink3)">着色跟随：'+fm.n+'</span>');
   items.push('<span style="color:var(--ink3)">左轴 占比% · 右轴 指数点位</span>');
   el.innerHTML = items.join('');
@@ -1919,6 +2001,26 @@ function qbDraw(st, fm, fid){
     }
     if(d) s += '<path d="'+d.trim()+'" fill="none" stroke="'+m.c+'" stroke-width="'+(id===fid?2:1.5)
       + '" stroke-linejoin="round" stroke-linecap="round" opacity="'+(id===fid?1:.8)+'"/>';
+  });
+
+  // 背离标记
+  var dS = (q.div && q.div[fm.id]) ? q.div[fm.id] : [];
+  dS.forEach(function(sg){
+    if(sg.p2 < i0 || sg.p2 > i1) return;
+    var bx = X(sg.p2), bv = q.p[fm.k][sg.p2];
+    if(bv===null||bv===undefined) return;
+    var by = Y1(bv);
+    var up = sg.dir === 'top';
+    var col = up ? '#12855c' : '#c8352a';
+    var y1 = by + (up ? -9 : 9), y2 = by + (up ? -19 : 19);
+    var fill = sg.status === 'trig' ? col : 'none';
+    var op = sg.status === 'void' ? .35 : 1;
+    var tip = (up ? '顶背离' : '底背离') + ' · ' + cal[sg.p2]
+      + ' 宽度 ' + sg.p1_br + '%→' + sg.p2_br + '%（指数 ' + sg.p1_close + '→' + sg.p2_close + '）'
+      + ' · ' + (sg.status==='pending' ? '预警中' : (sg.status==='trig' ? ('已触发 ' + cal[sg.t]) : ('已失效 ' + cal[sg.t] + '（' + sg.why + '）')));
+    s += '<path d="M' + (bx-5).toFixed(1) + ',' + y1.toFixed(1) + ' L' + (bx+5).toFixed(1) + ',' + y1.toFixed(1)
+       + ' L' + bx.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + fill + '" stroke="' + col
+       + '" stroke-width="1.4" opacity="' + op + '"><title>' + tip + '</title></path>';
   });
 
   // x 轴标签（按年份）
@@ -2158,7 +2260,7 @@ window.addEventListener('resize', function(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612041200';
+  window.__QV = '202612041453';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
