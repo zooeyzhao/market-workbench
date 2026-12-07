@@ -3218,7 +3218,7 @@ function qnRead(st, arr){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612071142';
+  window.__QV = '202612071200';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
