@@ -2107,6 +2107,11 @@ function qbDivState(){
             sub: '信号日 '+cal[pend.p2]+'（'+fm.n+' '+pend.p1_br+'%→'+pend.p2_br+'%）· 颈线 '+pend.neck};
   }
   if(last.status==='trig'){
+    var age = cal.length-1 - last.t;
+    if(age > 250){
+      return {v: nmDir(last.dir)+'已触发（历史）', cls:'mid',
+              sub: '信号日 '+cal[last.p2]+' · 触发 '+cal[last.t]+'，此后 '+age+' 个交易日无新背离'};
+    }
     return {v: nmDir(last.dir)+'已触发', cls: last.dir==='top' ? 'top' : 'bot',
             sub: '信号日 '+cal[last.p2]+' · 触发 '+cal[last.t]+'（'+last.why+'）'};
   }
@@ -2681,6 +2686,11 @@ function qnDivState(){
             sub: '信号日 '+cal[pend.p2]+'（'+qnFmt(pend.p1_br)+'→'+qnFmt(pend.p2_br)+'pp）· 颈线 '+pend.neck};
   }
   if(last.status==='trig'){
+    var age = cal.length-1 - last.t;
+    if(age > 250){
+      return {v: nm(last.dir)+'已触发（历史）', cls:'mid',
+              sub: '信号日 '+cal[last.p2]+' · 触发 '+cal[last.t]+'，此后 '+age+' 个交易日无新背离'};
+    }
     return {v: nm(last.dir)+'已触发', cls: last.dir==='top'?'top':'bot',
             sub: '信号日 '+cal[last.p2]+' · 触发 '+cal[last.t]+'（'+last.why+'）'};
   }
@@ -3218,7 +3228,7 @@ function qnRead(st, arr){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612071759';
+  window.__QV = '202612071802';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
