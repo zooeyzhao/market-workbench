@@ -1168,7 +1168,7 @@ footer{border-top:1px solid var(--line)}
             <div class="qbrush" id="qnBrush"></div>
             <div class="qlg" id="qnLegend"></div>
             <div class="qwarn" id="qnWarn"></div>
-            <div class="qdisc">色带表示差值的分位极端，但含义由<b>指数位置</b>决定：琥珀＝指数在高位且宽度收缩（窄幅上涨，风险），红＝指数不在高位且宽度收缩（出清），绿＝扩张（扩散确认）。分位本身不是买卖信号。</div>
+            <div class="qdisc">色带表示差值的分位极端，但含义由<b>指数位置</b>决定：琥珀＝指数在高位而宽度收缩（宽度背离，风险），红＝指数不在高位且宽度收缩（出清），绿＝扩张（扩散确认）。分位本身不是买卖信号。</div>
           </div>
 
           <div class="qdivp" id="qnDivPanel">
@@ -1239,14 +1239,14 @@ footer{border-top:1px solid var(--line)}
                 </tbody>
               </table>
               <p>口径：中证全指 2012–2026，差值用 20 日平滑，分位用<b>当时可得的滚动 5 年</b>历史计算（不用未来数据）；指数位置 = 收盘在近 250 个交易日高低区间中的百分位。表中所有样本的 20/60 日结果均在数据截止日（2026-12-02）之前已经实现，属事后观测；样本高度重叠（同一段行情会贡献很多个样本日），数字只用于判断方向，不是策略回测。</p>
-              <h4>历史上出现过的三次「高位窄幅」</h4>
+              <h4>历史上出现过的三次「宽度背离」</h4>
               <p>· <b>2017-11-20~11-24</b>：指数 5,055→4,974，位置 84%→72%、差值 P8→P3，20 日后（2017-12-22）−1.2%；<br>
                  · <b>2018-01-03~01-19</b>：指数 4,995→5,037（年初顶部区），位置 75%→81%、差值 P7→P10，20 日后（2018-02-23）−6.5%，随后是 2018 年全年熊市；<br>
                  · <b>2026-06-05~07-10</b>：指数 6,292→6,215，位置 80%→73%、差值 P8→P4，20 日后（2026-08-07）−3.8%，7 月底见 5,581。</p>
               <p>三条均满足「指数位置 ≥70% 且差值分位 ≤P10」的同一个筛选条件（用的是当日可得的滚动 5 年分位，不是事后回填）。
               <p>三次都发生在<b>指数尚未跌破趋势、但宽度已经塌陷</b>的时候——正是最容易被「宽度见底」骗进去的位置。</p>
               <h4>所以区间标注改成了什么</h4>
-              <p>色带不再只按分位单维着色，而是按「<b>指数位置 × 差值分位</b>」：琥珀＝收缩极端且在指数高位（窄幅风险）、红＝收缩极端且指数不在高位（出清）、绿＝扩张极端（扩散确认）。「所处区间」卡片显示象限名，自动判读也先判象限再给结论。</p>
+              <p>色带不再只按分位单维着色，而是按「<b>指数位置 × 差值分位</b>」：琥珀＝收缩极端且在指数高位（宽度背离）、红＝收缩极端且指数不在高位（出清）、绿＝扩张极端（扩散确认）。「所处区间」卡片显示象限名，自动判读也先判象限再给结论。琥珀带不是「区间震荡」：这三段都发生在指数仍站在区间顶部，随后 20 日均值 −6.5%，本质是宽度与指数的顶背离，只是用分位×位置提前标出，比摆动点三角更早一步。</p>
               <h4>为什么背离三角没标出来</h4>
               <p>2026-05-13 的指数新高（6,686.87）对应差值 3.1pp，前一个高点 2026-02-27（6,398.46）对应 4.2pp，只差 <b>−1.1pp</b>，未达 2pp 阈值，所以摆动点式背离不会触发。这是摆动点规则的<b>盲区</b>：它只比「两个高点之间」，不比「高点与当前极低分位」。象限层就是用来补这个缺口的——只要「指数高位 + 差值≤P10」成立就标琥珀，不依赖摆动点几何。</p>
             </div>
@@ -2566,7 +2566,7 @@ function qnZone(st){
     return {name:'普遍扩散', cls:'top', sub:'差值 '+pp+' ≥P90 · '+ps+'（趋势确认，多非卖点）'};
   }
   if(st.v <= st.p10){
-    if(pz!=null && pz>=70) return {name:'高位窄幅', cls:'warn', sub:'差值 '+pp+' ≤P10 · '+ps+'（窄幅上涨，风险）'};
+    if(pz!=null && pz>=70) return {name:'宽度背离', cls:'warn', sub:'差值 '+pp+' ≤P10 · '+ps+'（指数在区间高位、宽度收缩至极）'};
     if(pz!=null && pz<=30) return {name:'低位出清', cls:'bot', sub:'差值 '+pp+' ≤P10 · '+ps+'（恐慌出清，待确认）'};
     return {name:'中位收缩', cls:'bot', sub:'差值 '+pp+' ≤P10 · '+ps+'（回调中收缩）'};
   }
@@ -2797,7 +2797,7 @@ function qnLegend(){
     items.push('<span><i style="background:#b9a8a3;border-top:1px dashed #b9a8a3;height:0"></i>'+qbIndexName(QN.idx)+'收盘（右轴）</span>');
     items.push('<span><i class="band" style="background:rgba(18,143,92,.16);border:1px solid rgba(18,143,92,.3)"></i>扩张极端 ≥P90（扩散确认）</span>');
     items.push('<span><i class="band" style="background:rgba(212,58,43,.14);border:1px solid rgba(212,58,43,.3)"></i>收缩极端 · 指数低位（出清）</span>');
-    items.push('<span><i class="band" style="background:rgba(196,122,30,.22);border:1px solid rgba(196,122,30,.45)"></i>收缩极端 · 指数高位（窄幅风险）</span>');
+    items.push('<span><i class="band" style="background:rgba(196,122,30,.22);border:1px solid rgba(196,122,30,.45)"></i>收缩极端 · 宽度背离</span>');
     items.push('<span><i style="background:transparent;border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid #5a4a45"></i>顶背离</span>');
     items.push('<span><i style="background:transparent;border:0;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid #5a4a45"></i>底背离</span>');
     items.push('<span style="color:var(--ink3)">▲顶 ▼底 · 空心=预警中 · 实心=已触发 · 淡化=已失效 · 墨色标记与红绿区间无关</span>');
@@ -3187,17 +3187,17 @@ function qnRead(st, arr){
   // 机械结论
   var ds = qnDivState();
   var txt, rule;
-  if(qz.name === '高位窄幅'){
+  if(qz.name === '宽度背离'){
     txt = '差值处在历史低分位（'+qnFmt(st.v)+'pp，P'+Math.round(st.p)+'），但指数还在近一年高位区（'+posTxt+'）。'
-      + '这是<b>窄幅上涨</b>：指数由少数股票拉着走、大多数股票在创新低。历史上这一组合在中证全指出现过 43 次，之后 20 个交易日指数平均 <b>−6.5%</b>（中位 −6.8%），'
+      + '这是<b>宽度背离</b>：指数由少数股票拉着走、大多数股票在创新低，指数已在区间顶部、参与度却在塌陷。历史上这一组合在中证全指出现过 43 次，之后 20 个交易日指数平均 <b>−6.5%</b>（中位 −6.8%），'
       + '是明确的风险信号，不是买点。2026 年 6–7 月就是这一形态：指数 6,563（距前高 6,687 仅 −1.9%）、差值 −12.4pp，随后跌到 5,581。';
-    rule = '判定规则：差值 ≤P10 且指数位置 ≥70% → 高位窄幅（风险），不加仓；与「低位出清」必须分开看。';
+    rule = '判定规则：差值 ≤P10 且指数位置 ≥70% → 宽度背离（风险），不加仓；与「低位出清」必须分开看。';
   } else if(qz.name === '低位出清'){
     txt = '差值到历史低分位（'+qnFmt(st.v)+'pp ≤P10）且指数已在近一年低位（'+posTxt+'）。'
       + '这属于<b>普遍性出清</b>：历史上这一组合之后 20 个交易日指数平均 +2.1%（中位 +2.0%）。但极端本身不是买点，仍需等新低家数回落、差值收复零轴。';
     rule = '判定规则：差值 ≤P10 且指数位置 ≤30% → 低位出清（机会区），等零轴收复确认。';
   } else if(qz.name === '中位收缩'){
-    txt = '差值到历史低分位（'+qnFmt(st.v)+'pp），但指数处在近一年区间的中部，既不是普遍出清也不是高位窄幅。历史上这一组合之后 20 个交易日平均 +1.7%，方向偏正但确定性中等。';
+    txt = '差值到历史低分位（'+qnFmt(st.v)+'pp），但指数处在近一年区间的中部，既不是普遍出清也不是宽度背离。历史上这一组合之后 20 个交易日平均 +1.7%，方向偏正但确定性中等。';
     rule = '判定规则：差值 ≤P10 且指数位置 30–70% → 中位收缩，按回调对待。';
   } else if(qz.name === '普遍扩散'){
     txt = '差值到历史高分位（'+qnFmt(st.v)+'pp ≥P90）且指数在高位，说明<b>突破在普遍发生</b>，宽度确认趋势。这一组合之后 20 个交易日指数平均 +2.6%，'
@@ -3228,7 +3228,7 @@ function qnRead(st, arr){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612080807';
+  window.__QV = '202612081026';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
