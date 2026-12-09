@@ -3646,7 +3646,7 @@ function qaRender(reset){
   var st = qaStats(arr);
   document.getElementById('qaAsOf').textContent = D.qb.as_of;
   var hint = document.getElementById('qaHint');
-  if(hint) hint.innerHTML = '<b>'+qbIndexName(QA.idx)+'</b> · AD 差 = 上涨家数 − 下跌家数（停牌不计，涨跌按个股自身前收盘比较），占比 = AD 差 ÷ 当日有效家数。'
+  if(hint) hint.innerHTML = '<b>'+qbIndexName(QA.idx)+'</b> · AD 差 = 上涨家数 − 下跌家数（停牌不计，涨跌按个股自身前收盘比较），占比 = AD 差 ÷ 当日有效家数（有效家数 2012 年约 1,800 只 → 2026 年约 5,100 只，占比口径把家数基数变化除掉，全程可比）。'
     + '分位数、红绿区间与 P90/P10 一律取占比口径，窗口为「分位样本」；ADL 是 AD 差的逐日累计，<b>不参与分位与着色</b>。图中左轴恒为占比（家数口径只改卡片与悬停）。';
   if(st){
     var li = st.i;
@@ -3967,7 +3967,7 @@ function qaRead(st, arr){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612092028';
+  window.__QV = '202612092308';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
