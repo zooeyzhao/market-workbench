@@ -436,6 +436,93 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
   .qsel{width:100%}
   .qchk button{flex:1;justify-content:center}
 }
+/* 宏观日历 / 解禁 / 回购：沿用工作台红色液态玻璃语言 */
+.mcHead{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mcHead h1{margin:0;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.mcHead h1:before{content:"";width:4px;height:19px;border-radius:2px;background:var(--brand)}
+.mcHead p{margin:7px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.mcCal{padding:14px 16px 12px;margin-top:14px}
+.mcCalBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.mcMonth{font-size:17px;font-weight:700;color:var(--ink);min-width:126px;text-align:center;font-variant-numeric:tabular-nums}
+.mcBtn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.7);color:var(--ink2);cursor:pointer;font-size:14px;padding:0 12px}
+.mcBtn:hover,.mcBtn:focus-visible{border-color:var(--brand);color:var(--brand);outline:none}
+.mcJump{height:44px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.72);color:var(--ink2);padding:0 8px;font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.mcAsOf{margin-left:auto;font-size:11.5px;color:var(--ink3)}
+.mcWeek,.mcGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mcWeek{padding:4px 0 6px;color:var(--ink3);font-size:11px;text-align:center}
+.mcBlank{min-height:94px}
+.mcDay{appearance:none;text-align:left;vertical-align:top;min-width:0;min-height:94px;padding:6px 5px;border:1px solid transparent;border-radius:10px;background:rgba(255,255,255,.36);cursor:pointer;color:var(--ink);overflow:hidden}
+.mcDay:hover{border-color:rgba(200,53,42,.35);background:rgba(255,255,255,.72)}
+.mcDay:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.mcDay.sel{border-color:var(--brand);background:rgba(200,53,42,.07);box-shadow:inset 0 0 0 1px rgba(200,53,42,.12)}
+.mcDay.today .mcDNum{color:var(--brand);font-weight:800}
+.mcDNum{display:block;font-size:12px;line-height:16px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.mcEv{display:block;margin:2px 0;padding:2px 4px;border-radius:4px;font-size:9.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid transparent}
+.mcEv.CN{background:rgba(200,53,42,.10);border-left-color:#c8352a;color:#9e2a23}
+.mcEv.US,.mcEv.OTHER{background:rgba(91,108,125,.10);border-left-color:#6f7f90;color:#536273}
+.mcEv.EU{background:rgba(18,133,92,.10);border-left-color:#12855c;color:#176b4e}
+.mcEv.fomc{background:rgba(112,61,78,.15);border-left-color:#703d4e;color:#703d4e;font-weight:800;box-shadow:inset 0 0 0 1px rgba(112,61,78,.16)}
+.mcMore{font-size:9px;color:var(--ink3);padding-left:3px}
+.mcLegend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--ink3)}
+.mcLegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.mcDetail{margin-top:16px}
+.mcTabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.mcTab{min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.68);color:var(--ink2);font-size:13px;cursor:pointer}
+.mcTab.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:650}
+.mcPane{display:none}.mcPane.on{display:block}
+.mcEventHead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:4px 0 9px}
+.mcEventHead h2{font-size:15px;margin:0;color:var(--ink)}
+.mcEventHead span{font-size:11px;color:var(--ink3)}
+.mcEvent{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:13px 16px;border-bottom:1px solid var(--divider)}
+.mcEvent:last-child{border-bottom:0}
+.mcTags{display:flex;gap:4px;flex-wrap:wrap;align-content:flex-start}
+.mcTag{display:inline-block;padding:2px 6px;border-radius:5px;font-size:10px;line-height:1.5;background:rgba(200,53,42,.1);color:#9e2a23}
+.mcTag.ov{background:rgba(91,108,125,.11);color:#536273}.mcTag.eu{background:rgba(18,133,92,.1);color:#176b4e}.mcTag.fomc{background:#703d4e;color:#fff}
+.mcETitle{font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.55}
+.mcEDesc{font-size:12px;color:var(--ink2);line-height:1.7;margin-top:4px}
+.mcSrc{font-size:11px;margin-top:5px;color:var(--ink3)}.mcSrc a{color:var(--brand);text-decoration:none}
+.mcEmpty{padding:28px 18px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.8}
+.mcFootnote{font-size:11px;color:var(--ink3);line-height:1.75;margin-top:8px}
+/* 解禁 */
+.unBar,.bbBar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 10px}
+.unSeg{display:flex;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.unSeg button{min-height:44px;padding:7px 16px;border:0;border-right:1px solid var(--line);background:rgba(255,255,255,.65);color:var(--ink2);cursor:pointer;font-size:12.5px}
+.unSeg button:last-child{border-right:0}.unSeg button.on{background:var(--brand);color:#fff}
+.unMeta{font-size:11.5px;color:var(--ink3);line-height:1.65;margin:6px 0 8px}
+.unChart{height:330px;position:relative}.unChart svg{display:block}
+.unLegend{display:flex;gap:13px;flex-wrap:wrap;font-size:11px;color:var(--ink3);margin:7px 0 10px}
+.unLegend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+.unMonth{margin-left:auto;display:flex;align-items:center;gap:6px}
+.unMonthLabel{min-width:105px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
+.mcTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.45)}
+.mcTable{border-collapse:collapse;width:100%;min-width:1060px;font-size:11.5px}
+.mcTable th{position:sticky;top:0;background:#fbf7f5;color:var(--ink3);font-weight:600;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mcTable td{padding:9px 8px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.5}
+.mcTable tr:last-child td{border-bottom:0}.mcTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcTable .r20{color:#a45e0d;background:rgba(196,122,30,.11);font-weight:750}
+.mcTable .r50{color:#9e2a23;background:rgba(200,53,42,.13);font-weight:800}
+.unNotes{margin-top:10px;padding:12px 15px;font-size:11px;color:var(--ink3);line-height:1.8}
+.unNotes b{color:var(--ink2)}
+/* 回购 */
+.bbChart{position:relative;min-height:120px}.bbChart svg{display:block}
+.bbList{display:grid;gap:9px;margin-top:10px}
+.bbItem{padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.45)}
+.bbTop{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.bbName{font-size:13.5px;font-weight:700;color:var(--ink)}
+.bbStatus{font-size:10px;padding:2px 6px;border-radius:5px;background:rgba(200,53,42,.09);color:var(--brand)}
+.bbDate{margin-left:auto;font-size:11px;color:var(--ink3)}
+.bbGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
+.bbKV .k{font-size:10.5px;color:var(--ink3)}.bbKV .v{font-size:13px;font-weight:650;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums}
+.bbPurpose{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:8px}.bbLink{font-size:11px;margin-top:6px}.bbLink a{color:var(--brand);text-decoration:none}
+.stockUnlockHead{margin:14px 0 10px}
+@media(max-width:900px){.mcAsOf{width:100%;margin-left:0}.bbGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.unChart{height:300px}}
+@media(max-width:640px){
+ .mcCal{padding:10px 7px}.mcWeek,.mcGrid{gap:2px}.mcDay,.mcBlank{min-height:70px}.mcDay{padding:4px 2px;border-radius:6px}
+ .mcEv{display:block;width:auto;font-size:7.5px;line-height:1.3;height:auto;padding:1px 2px;margin:2px 0;border-left-width:2px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mcMore{font-size:8px;padding-left:2px}.mcDNum{font-size:11px;margin-bottom:5px}.mcLegend{gap:8px;font-size:10px}
+ .mcEvent{grid-template-columns:1fr;padding:11px 12px}.mcEventHead{display:block}.mcEventHead span{display:block;margin-top:3px}
+ .unMonth{margin-left:0;width:100%;justify-content:space-between}.unChart{height:270px}.mcTable{font-size:11px}
+ .bbGrid{grid-template-columns:1fr 1fr}.bbDate{width:100%;margin-left:0}.mcTab{padding:8px 12px}
+}
 
 /* ================= 液态玻璃主题（中性白灰底 + 单一品牌红，干净配色） ================= */
 :root{
@@ -608,6 +695,7 @@ footer{border-top:1px solid var(--line)}
     <a href="#stocks-hk">港股</a>
     <a href="#stocks-global">海外</a>
     <a href="#stocks-commodity">商品</a>
+    <a href="#stocks-unlock">解禁统计</a>
     <a href="#quant">量化指标</a>
   </div>
 
@@ -895,6 +983,34 @@ footer{border-top:1px solid var(--line)}
       </div>
     </section>
     <div class="notebox">LME 铜库内仅有 2025-05-16 起的日线（换月 35 次，价格有跳变）；COMEX 铜为周频近3年。铜卡片图位展示 LME，COMEX 仅给数值。</div>
+  </div>
+  <div data-page="stocks-unlock" style="display:none">
+    
+  <div class="mcHead stockUnlockHead"><h1>解禁统计</h1><p>A股与港股公开披露的限售股解禁排期，月度规模与当月Top10共用宏观日历的同一数据层。金额为按 2026-12-10 收盘静态估算，不代表未来实际减持。</p></div>
+  
+    <div class="unBar">
+      <div class="unSeg" data-unseg="su">
+        <button type="button" class="on" data-market="A" onclick="unSetMarket('su','A')">A股</button>
+        <button type="button" data-market="HK" onclick="unSetMarket('su','HK')">港股</button>
+      </div>
+      <div class="unMonth">
+        <button type="button" class="mcBtn" onclick="unShift('su',-1)" aria-label="上一月">←</button>
+        <span class="unMonthLabel" id="suUnMonth">—</span>
+        <button type="button" class="mcBtn" onclick="unShift('su',1)" aria-label="下一月">→</button>
+      </div>
+    </div>
+    <div class="unMeta" id="suUnMeta">数据读取中…</div>
+    <div class="card" style="padding:12px 12px 10px">
+      <div class="unChart" id="suUnChart"></div>
+      <div class="unLegend"><span><i style="background:rgba(200,53,42,.62)"></i>解禁市值（亿元/亿港元）</span><span><i style="background:#703d4e;height:2px"></i>占当前流通市值</span><span><i style="background:#7f8b96;height:2px"></i>占当前总市值</span><span>比例 &gt;20% 琥珀、&gt;50% 红色；表格同规则</span></div>
+    </div>
+    <div class="shead" style="margin-top:12px"><h2>当月解禁市值 Top10</h2><span class="note">左右箭头切换 T 至 T+12 月 · 静态价格估算</span></div>
+    <div id="suUnTable"></div>
+    <div class="card unNotes">
+      <b>解禁来源字段：</b>终端没有可直接映射为「创投/首发原股东、定增、股权激励、控股股东」的统一类型字段，本页标「未获取」，并保留股东属性、限售期与最大股东等原始信息，不按股东名称猜测。<br>
+      <b>比例为何可能超过100%：</b>A股分母是价格基准日的当前流通市值，次新股解禁前流通盘很小，因此占流通比可超过100%；港股流通比不展示；总市值比只在解禁股数与上市股份可比的白名单内计算。比例为静态估算，不是未来实际减持比例。<br>
+      <b>来源类型的一般解读（仅作背景，不用于给个股贴标签）：</b>①创投机构与首发原股东通常成本较低，持股期满后退出意愿相对更强；②定增机构常有退出期限与收益考核，浮盈时减持约束较少；③股权激励员工常分批解禁，可能有部分变现；④控股股东/实控人受减持规则与控制权约束，直接减持意愿通常相对低，更多影响情绪。实际行为仍须看股东公告、成本、减持规则与公司基本面。
+    </div>
   </div>
   
   <!-- ============ 量化指标 ============ -->
@@ -1465,7 +1581,71 @@ footer{border-top:1px solid var(--line)}
 
 
   <div data-page="macro" style="display:none">
-    <div class="placeholder"><b>宏观 · 待搭建</b></div>
+    
+  <div class="mcHead"><h1>宏观日历</h1><p>重点会议、宏观数据与央行决议提示；中国为红色标签，美国/其他海外为灰蓝，欧洲利率决议为绿色，<b>FOMC重点描边</b>。点击日期后，下方默认显示当天宏观事件。</p></div>
+  <div class="card mcCal">
+    <div class="mcCalBar">
+      <button type="button" class="mcBtn" onclick="mcShift(-1)" aria-label="上一月">←</button>
+      <span class="mcMonth" id="mcMonth">—</span>
+      <button type="button" class="mcBtn" onclick="mcShift(1)" aria-label="下一月">→</button>
+      <input type="month" class="mcJump" id="mcJump" onchange="mcJump(this.value)" aria-label="跳转月份">
+      <button type="button" class="mcBtn" onclick="mcToday()">当前月</button>
+      <span class="mcAsOf">事件截至 2026-12-11 · 仅列官方已确认日期</span>
+    </div>
+    <div class="mcWeek"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="mcGrid" id="mcGrid"></div>
+    <div class="mcLegend"><span><i style="background:#c8352a"></i>中国</span><span><i style="background:#6f7f90"></i>美国/其他海外</span><span><i style="background:#12855c"></i>欧洲利率决议</span><span><i style="background:#703d4e"></i>FOMC重点</span><span>每天最多3个标签，其余显示 +N，点击查看完整列表</span></div>
+  </div>
+  <div class="mcFootnote">只列官方已确认日期的重点事件；国家统计局日程为初步计划，2027年中国数据日程尚未发布，不作推算。FOMC落在决议日。 未公布日期的中国未来会议不预填；日历空白不等于当日没有临时事件。</div>
+  <div class="mcDetail" id="mcDetail">
+    <div class="mcTabs">
+      <button type="button" class="mcTab on" data-mct="events" onclick="mcTab('events')">宏观事件</button>
+      <button type="button" class="mcTab" data-mct="unlock" onclick="mcTab('unlock')">股票解禁</button>
+      <button type="button" class="mcTab" data-mct="buyback" onclick="mcTab('buyback')">股东回购</button>
+      <button type="button" class="mcTab" data-mct="rebalance" onclick="mcTab('rebalance')">指数调仓</button>
+    </div>
+    <div class="mcPane on" data-mcp="events"><div id="mcEvents"></div></div>
+    <div class="mcPane" data-mcp="unlock">
+    <div class="unBar">
+      <div class="unSeg" data-unseg="mu">
+        <button type="button" class="on" data-market="A" onclick="unSetMarket('mu','A')">A股</button>
+        <button type="button" data-market="HK" onclick="unSetMarket('mu','HK')">港股</button>
+      </div>
+      <div class="unMonth">
+        <button type="button" class="mcBtn" onclick="unShift('mu',-1)" aria-label="上一月">←</button>
+        <span class="unMonthLabel" id="muUnMonth">—</span>
+        <button type="button" class="mcBtn" onclick="unShift('mu',1)" aria-label="下一月">→</button>
+      </div>
+    </div>
+    <div class="unMeta" id="muUnMeta">数据读取中…</div>
+    <div class="card" style="padding:12px 12px 10px">
+      <div class="unChart" id="muUnChart"></div>
+      <div class="unLegend"><span><i style="background:rgba(200,53,42,.62)"></i>解禁市值（亿元/亿港元）</span><span><i style="background:#703d4e;height:2px"></i>占当前流通市值</span><span><i style="background:#7f8b96;height:2px"></i>占当前总市值</span><span>比例 &gt;20% 琥珀、&gt;50% 红色；表格同规则</span></div>
+    </div>
+    <div class="shead" style="margin-top:12px"><h2>当月解禁市值 Top10</h2><span class="note">左右箭头切换 T 至 T+12 月 · 静态价格估算</span></div>
+    <div id="muUnTable"></div>
+    <div class="card unNotes">
+      <b>解禁来源字段：</b>终端没有可直接映射为「创投/首发原股东、定增、股权激励、控股股东」的统一类型字段，本页标「未获取」，并保留股东属性、限售期与最大股东等原始信息，不按股东名称猜测。<br>
+      <b>比例为何可能超过100%：</b>A股分母是价格基准日的当前流通市值，次新股解禁前流通盘很小，因此占流通比可超过100%；港股流通比不展示；总市值比只在解禁股数与上市股份可比的白名单内计算。比例为静态估算，不是未来实际减持比例。<br>
+      <b>来源类型的一般解读（仅作背景，不用于给个股贴标签）：</b>①创投机构与首发原股东通常成本较低，持股期满后退出意愿相对更强；②定增机构常有退出期限与收益考核，浮盈时减持约束较少；③股权激励员工常分批解禁，可能有部分变现；④控股股东/实控人受减持规则与控制权约束，直接减持意愿通常相对低，更多影响情绪。实际行为仍须看股东公告、成本、减持规则与公司基本面。
+    </div></div>
+    <div class="mcPane" data-mcp="buyback">
+  <div class="bbBar">
+    <div class="unSeg" data-bbseg>
+      <button type="button" class="on" data-market="A" onclick="bbSetMarket('A')">A股</button>
+      <button type="button" data-market="HK" onclick="bbSetMarket('HK')">港股</button>
+    </div>
+  </div>
+  <div class="unMeta" id="bbMeta"></div>
+  <div class="card" style="padding:12px">
+    <div class="bbChart" id="bbChart"></div>
+    <div class="unLegend"><span><i style="background:#d98c84"></i>计划回购金额上限</span><span><i style="background:#703d4e"></i>已累计回购金额</span><span>A股亿元 · 港股亿港元</span></div>
+  </div>
+  <div class="mcFootnote">口径修正：金额不能占「总股本」，本页改为「金额占当前总市值」；另列「已回购股数占总股本」。港股一般授权只有股数上限，不当作固定金额计划。</div>
+  <div class="shead" style="margin-top:12px"><h2>自选股回购公告</h2><span class="note">A股12只 · 港股2只 · 仅自选股</span></div>
+  <div class="bbList" id="bbList"></div></div>
+    <div class="mcPane" data-mcp="rebalance"><div class="card mcEmpty">指数调仓后续再讨论，本版不取数、不展示占位数值。</div></div>
+  </div>
   </div>
   <div data-page="bond" style="display:none">
     <div class="placeholder"><b>固收 · 待搭建</b></div>
@@ -1474,7 +1654,6 @@ footer{border-top:1px solid var(--line)}
     <div class="btabs" id="bTabs">
       <a href="javascript:void(0)" data-btab="social" class="on">公众号</a>
       <a href="javascript:void(0)" data-btab="roadshow">近期路演</a>
-      <a href="javascript:void(0)" data-btab="ann">公司公告</a>
     </div>
     <div data-btab-pane="social">
       <div class="bmeta" id="bMeta"></div>
@@ -1494,10 +1673,6 @@ footer{border-top:1px solid var(--line)}
       <div id="bRoad"></div>
     </div>
 
-    <div data-btab-pane="ann" style="display:none">
-      <div class="bmeta" id="bAnnMeta"></div>
-      <div class="card" style="padding:8px 18px"><div id="bAnn"></div></div>
-    </div>
   </div>
   <div data-page="feed" style="display:none">
     <div class="placeholder"><b>动态 · 待搭建</b></div>
@@ -3964,11 +4139,205 @@ function qaRead(st, arr){
     '<div class="t">自动判读 · '+qbIndexName(QA.idx)+' · '+D.qb.as_of+'</div>'
   + '<div class="b">'+txt+'</div><div class="rule">'+rule+' 本判读只复述规则，不构成投资建议。</div>';
 }
+/* ================= 宏观日历 / 解禁统计 / 自选股回购 ================= */
+var MC = {month:null, selected:null, tab:'events'};
+var UN = {mu:{market:'A',offset:0}, su:{market:'A',offset:0}};
+var BB = {mu:'A'};
+function mcEsc(x){ return String(x===null||x===undefined?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function mcVal(x,d){ return (x===null||x===undefined||isNaN(+x)) ? '未获取' : (+x).toFixed(d===undefined?2:d); }
+function mcPct(x){ return (x===null||x===undefined||isNaN(+x)) ? '未获取' : (+x).toFixed(2)+'%'; }
+function mcRatioCls(x){ return x>50 ? 'r50' : (x>20 ? 'r20' : ''); }
+function mcMonthShift(m,d){
+  var y=+m.slice(0,4), n=+m.slice(5,7)-1+d;
+  y+=Math.floor(n/12); n=((n%12)+12)%12;
+  return y+'-'+String(n+1).padStart(2,'0');
+}
+function mcMonthName(m){ return m.slice(0,4)+' 年 '+ (+m.slice(5,7)) +' 月'; }
+function mcData(){ return (D && D.macroCal) ? D.macroCal : {events:[]}; }
+function mcEventsOn(date){ return (mcData().events||[]).filter(function(e){return e.date===date;}); }
+function mcInit(){
+  var def=mcData().default_date || (D.snap&&D.snap.date) || '2026-12-11';
+  if(!MC.selected) MC.selected=def;
+  if(!MC.month) MC.month=def.slice(0,7);
+  var j=document.getElementById('mcJump'); if(j) j.value=MC.month;
+  mcRenderCal(); mcRenderEvents(); mcRenderTab();
+  unRender('mu'); unRender('su'); bbRender();
+}
+function mcShift(d){ MC.month=mcMonthShift(MC.month,d); var j=document.getElementById('mcJump'); if(j) j.value=MC.month; mcRenderCal(); }
+function mcJump(v){ if(!v) return; MC.month=v; mcRenderCal(); }
+function mcToday(){ var d=mcData().default_date || D.snap.date; MC.selected=d; MC.month=d.slice(0,7); var j=document.getElementById('mcJump'); if(j) j.value=MC.month; mcRenderCal(); mcSelect(d); }
+function mcSelect(date){
+  MC.selected=date; MC.tab='events';
+  if(date.slice(0,7)!==MC.month){MC.month=date.slice(0,7);mcRenderCal();}
+  else mcRenderCal();
+  mcRenderEvents(); mcRenderTab();
+  var el=document.getElementById('mcDetail'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function mcRenderCal(){
+  var box=document.getElementById('mcGrid'); if(!box) return;
+  var label=document.getElementById('mcMonth'); if(label) label.textContent=mcMonthName(MC.month);
+  var y=+MC.month.slice(0,4), m=+MC.month.slice(5,7)-1;
+  var first=new Date(Date.UTC(y,m,1)), days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  var lead=(first.getUTCDay()+6)%7, html='';
+  for(var b=0;b<lead;b++) html+='<div class="mcBlank" aria-hidden="true"></div>';
+  for(var d=1;d<=days;d++){
+    var dt=MC.month+'-'+String(d).padStart(2,'0'), ev=mcEventsOn(dt);
+    var cls='mcDay'+(dt===MC.selected?' sel':'')+(dt===mcData().default_date?' today':'');
+    html+='<button type="button" class="'+cls+'" data-date="'+dt+'" onclick="mcSelect(\''+dt+'\')" aria-label="'+dt+'，'+ev.length+'项事件">';
+    html+='<span class="mcDNum">'+d+'</span>';
+    ev.slice(0,3).forEach(function(e){
+      var f=/FOMC/i.test(e.title||'') && !/策略会议/.test(e.title||'');
+      html+='<span class="mcEv '+mcEsc(e.country)+(f?' fomc':'')+'" title="'+mcEsc(e.title)+'">'+mcEsc(e.short||e.title)+'</span>';
+    });
+    if(ev.length>3) html+='<span class="mcMore">+'+(ev.length-3)+' 项</span>';
+    html+='</button>';
+  }
+  box.innerHTML=html;
+}
+function mcTab(t){ MC.tab=t; mcRenderTab(); }
+function mcRenderTab(){
+  document.querySelectorAll('.mcTab').forEach(function(b){b.classList.toggle('on',b.dataset.mct===MC.tab);});
+  document.querySelectorAll('.mcPane').forEach(function(p){p.classList.toggle('on',p.dataset.mcp===MC.tab);});
+  if(MC.tab==='unlock') unRender('mu');
+  if(MC.tab==='buyback') bbRender();
+}
+function mcRenderEvents(){
+  var box=document.getElementById('mcEvents'); if(!box) return;
+  var date=MC.selected, ev=mcEventsOn(date);
+  var cn={CN:'中国',US:'美国',EU:'欧洲',OTHER:'其他'};
+  var h='<div class="mcEventHead"><h2>'+date+' · 宏观事件</h2><span>已核验 '+ev.length+' 项 · 点击日历其他日期可切换</span></div>';
+  if(!ev.length){ h+='<div class="card mcEmpty">当前事件库未收录这一天的已确认事件。<br>这只表示本页数据覆盖情况，不代表当日没有新增会议或临时公告。</div>'; }
+  else h+='<div class="card">'+ev.map(function(e){
+    var f=/FOMC/i.test(e.title||'') && !/策略会议/.test(e.title||'');
+    return '<div class="mcEvent"><div class="mcTags"><span class="mcTag '+(e.country==='CN'?'':'ov')+'">'+mcEsc(cn[e.country]||e.country)+'</span>'
+      +(e.country==='EU'?'<span class="mcTag eu">利率决议</span>':'')
+      +(f?'<span class="mcTag fomc">FOMC</span>':'')
+      +'<span class="mcTag '+(e.country==='CN'?'':'ov')+'">'+mcEsc(e.category||'事件')+'</span></div>'
+      +'<div><div class="mcETitle">'+mcEsc(e.title)+'</div><div class="mcEDesc">'+mcEsc(e.detail||'')+'</div>'
+      +'<div class="mcSrc">'+mcEsc(e.source_name||'来源未获取')+(e.source_url?' · <a href="'+mcEsc(e.source_url)+'" target="_blank" rel="noopener">查看官方来源 ↗</a>':'')
+      +(e.confidence==='estimated'?' · 估计日期':'')+'</div></div></div>';
+  }).join('')+'</div>';
+  box.innerHTML=h;
+}
+
+/* ---------- 解禁统计：宏观页与股票页共用数据、各自保留控件状态 ---------- */
+function unData(pref){ var u=D&&D.unlock; return u&&u[UN[pref].market] ? u[UN[pref].market] : null; }
+function unSetMarket(p,m){ UN[p].market=m; UN[p].offset=0; unRender(p); }
+function unShift(p,d){ UN[p].offset=Math.max(0,Math.min(12,UN[p].offset+d)); unRender(p); }
+function unMonthOf(p){ return mcMonthShift((D.unlock&&D.unlock.start_month)||'2026-12',UN[p].offset); }
+function unRender(p){
+  var chart=document.getElementById(p+'UnChart'); if(!chart) return;
+  var d=unData(p), month=unMonthOf(p), ml=document.getElementById(p+'UnMonth');
+  if(ml) ml.textContent=mcMonthName(month);
+  document.querySelectorAll('[data-unseg="'+p+'"] button').forEach(function(b){b.classList.toggle('on',b.dataset.market===UN[p].market);});
+  var meta=document.getElementById(p+'UnMeta');
+  if(!d || d.status==='unavailable'){
+    if(meta) meta.textContent=(d&&d.note)||'未获取';
+    chart.innerHTML='<div class="mcEmpty">'+mcEsc((d&&d.note)||'该市场解禁数据未获取')+'</div>';
+    var tb0=document.getElementById(p+'UnTable'); if(tb0) tb0.innerHTML='';
+    return;
+  }
+  if(meta) meta.textContent=(d.source||'金融终端')+' · 价格基准 '+(d.price_date||'未获取')+' · '+(d.note||'');
+  var rows=d.months||[], W=Math.max(320,chart.clientWidth||800), H=chart.clientHeight||330;
+  var L=58,R=56,T=20,B=54,pw=W-L-R,ph=H-T-B;
+  var vmax=Math.max(1,...rows.map(function(x){return +x.value||0;}))*1.12;
+  var rmax=Math.max(60,...rows.map(function(x){return Math.max(+x.float_ratio||0,+x.total_ratio||0);}))*1.12;
+  var step=pw/Math.max(1,rows.length), bw=Math.min(34,step*.46);
+  function Y(v){return T+ph*(1-v/vmax);} function YR(v){return T+ph*(1-v/rmax);}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="100%" role="img" aria-label="月度解禁市值及占比">';
+  [0,.5,1].forEach(function(f){var v=vmax*f,y=Y(v);s+='<line x1="'+L+'" y1="'+y+'" x2="'+(L+pw)+'" y2="'+y+'" stroke="var(--grid)"/><text x="'+(L-7)+'" y="'+(y+3)+'" text-anchor="end" font-size="10" fill="#9c8b86">'+Math.round(v)+'</text>';});
+  [20,50].forEach(function(v){var y=YR(v);s+='<line x1="'+L+'" y1="'+y+'" x2="'+(L+pw)+'" y2="'+y+'" stroke="'+(v===50?'#c8352a':'#c47a1e')+'" stroke-dasharray="4 4" opacity=".7"/><text x="'+(L+pw+5)+'" y="'+(y+3)+'" font-size="10" fill="'+(v===50?'#c8352a':'#a45e0d')+'">'+v+'%</text>';});
+  rows.forEach(function(x,i){
+    var cx=L+step*(i+.5), val=+x.value||0, y=Y(val);
+    s+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(0,T+ph-y)+'" rx="3" fill="#c8352a" opacity=".62"><title>'+x.month+' 解禁市值 '+mcVal(val)+' 亿元</title></rect>';
+    var lab=x.month.slice(2,4)+'/'+x.month.slice(5,7);
+    s+='<text x="'+cx+'" y="'+(T+ph+18)+'" text-anchor="middle" font-size="9.5" fill="#9c8b86">'+lab+'</text>';
+    if(i%2===0||W>700) s+='<text x="'+cx+'" y="'+Math.max(T+9,y-5)+'" text-anchor="middle" font-size="9" fill="#8d6d68">'+Math.round(val)+'</text>';
+  });
+  [['float_ratio','#703d4e','占流通'],['total_ratio','#7f8b96','占总市值']].forEach(function(cfg){
+    var pen=false,path='';
+    rows.forEach(function(x,i){var v=x[cfg[0]];if(v===null||v===undefined){pen=false;return;}var cx=L+step*(i+.5),y=YR(+v);path+=(pen?'L':'M')+cx.toFixed(1)+','+y.toFixed(1)+' ';pen=true;});
+    s+='<path d="'+path+'" fill="none" stroke="'+cfg[1]+'" stroke-width="1.7"/>';
+    rows.forEach(function(x,i){var v=x[cfg[0]];if(v===null||v===undefined)return;var cx=L+step*(i+.5),y=YR(+v),cl=v>50?'#c8352a':(v>20?'#c47a1e':cfg[1]);s+='<circle cx="'+cx+'" cy="'+y+'" r="'+(v>20?4:3)+'" fill="'+cl+'"><title>'+x.month+' '+cfg[2]+' '+mcPct(v)+'</title></circle>';});
+  });
+  s+='<text x="8" y="14" font-size="10" fill="#9c8b86">亿元</text><text x="'+(W-8)+'" y="14" text-anchor="end" font-size="10" fill="#9c8b86">比例</text></svg>';
+  chart.innerHTML=s;
+  unRenderTable(p,month);
+}
+function unRenderTable(p,month){
+  var box=document.getElementById(p+'UnTable'); if(!box)return;
+  var d=unData(p), rows=(d.rows&&d.rows[month])||[];
+  if(!rows.length){box.innerHTML='<div class="mcEmpty">'+mcMonthName(month)+' Top10 明细未获取；月度聚合是否可用见上方图形。</div>';return;}
+  var cov='';
+  if(UN[p].market==='HK'){
+    var mm=(d.months||[]).find(function(x){return x.month===month;});
+    if(mm) cov='<div class="unMeta">'+month+' 总市值比白名单 '+mm.comparable_stocks+' / '+mm.stocks+' 只（覆盖 '+mcPct(mm.coverage)+'）；流通比不展示，不可比个股显示「未获取」，不按0处理。</div>';
+  }
+  var h=cov+'<div class="mcTableWrap"><table class="mcTable"><thead><tr><th>代码 / 简称</th><th>解禁日</th><th>'+(UN[p].market==='A'?'申万':'恒生')+' 一级 / 二级 / 三级</th><th class="num">解禁市值<br>(亿元)</th><th class="num">占当前<br>流通市值</th><th class="num">占当前<br>总市值</th><th>解禁来源 / 原始属性</th></tr></thead><tbody>';
+  rows.slice(0,10).forEach(function(r){
+    h+='<tr><td><b>'+mcEsc(r.code||'未获取')+'</b><br>'+mcEsc(r.name)+'</td><td>'+mcEsc(r.date)+'</td>'
+      +'<td>'+mcEsc(r.ind1||'未获取')+' / '+mcEsc(r.ind2||'未获取')+' / '+mcEsc(r.ind3||'未获取')+'</td>'
+      +'<td class="num">'+mcVal(r.value)+'</td><td class="num '+mcRatioCls(r.float_ratio)+'">'+mcPct(r.float_ratio)+'</td>'
+      +'<td class="num '+mcRatioCls(r.total_ratio)+'">'+mcPct(r.total_ratio)+'</td>'
+      +'<td>'+mcEsc(r.source_type||'未获取')+(r.raw_type?'<br><span style="color:var(--ink3)">原始：'+mcEsc(r.raw_type)+'</span>':'')+'</td></tr>';
+  });
+  box.innerHTML=h+'</tbody></table></div>';
+}
+
+/* ---------- 自选股回购 ---------- */
+function bbSetMarket(m){BB.mu=m;bbRender();}
+function bbRender(){
+  var chart=document.getElementById('bbChart'); if(!chart)return;
+  document.querySelectorAll('[data-bbseg] button').forEach(function(b){b.classList.toggle('on',b.dataset.market===BB.mu);});
+  var pack=D.buyback&&D.buyback[BB.mu], meta=document.getElementById('bbMeta');
+  if(!pack){if(meta)meta.textContent='未获取';chart.innerHTML='<div class="mcEmpty">回购数据未获取</div>';return;}
+  if(meta)meta.textContent=(pack.source||'公司公告')+' · '+(pack.note||'');
+  var rows=pack.chart||[], list=pack.rows||[], unit=pack.currency||'亿元';
+  if(!rows.length){chart.innerHTML='<div class="mcEmpty">自选股回购图表未获取</div>';}
+  else{
+    var W=Math.max(320,chart.clientWidth||800), rowH=48, H=rows.length*rowH+40;
+    var compact=W<640, L=compact?82:92, R=compact?12:170, T=20, pw=Math.max(80,W-L-R);
+    var mx=Math.max(1,...rows.map(function(r){return Math.max(+r.plan_high||0,+r.done||0);}))*1.12;
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="'+H+'" role="img" aria-label="自选股计划与已完成回购金额">';
+    rows.forEach(function(r,i){
+      var y=T+i*rowH+7, ph=(+r.plan_high||0)/mx*pw, dh=(+r.done||0)/mx*pw;
+      s+='<text x="'+(L-8)+'" y="'+(y+12)+'" text-anchor="end" font-size="11.5" fill="#5a4a45">'+mcEsc(r.name)+'</text>';
+      if(r.plan_high!==null&&r.plan_high!==undefined)s+='<rect x="'+L+'" y="'+y+'" width="'+ph+'" height="12" rx="3" fill="#d98c84"><title>计划金额上限 '+mcVal(r.plan_high)+unit+'</title></rect>';
+      s+='<rect x="'+L+'" y="'+(y+17)+'" width="'+dh+'" height="12" rx="3" fill="#703d4e"><title>已完成 '+mcVal(r.done)+unit+'</title></rect>';
+      s+='<text x="'+(L+4)+'" y="'+(y+40)+'" font-size="9.5" fill="#9c8b86">计划 '+mcVal(r.plan_high)+' / 完成 '+mcVal(r.done)+' '+unit+'</text>';
+      if(!compact){
+        var rt1='市值 '+mcPct(r.plan_mcap_pct)+' / '+mcPct(r.done_mcap_pct);
+        var rt2='股数 '+mcPct(r.done_share_pct);
+        s+='<text x="'+(L+pw+8)+'" y="'+(y+12)+'" font-size="9.5" fill="#8d6d68">'+mcEsc(rt1)+'</text>';
+        s+='<text x="'+(L+pw+8)+'" y="'+(y+27)+'" font-size="9.5" fill="#8d6d68">'+mcEsc(rt2)+'</text>';
+      }
+    });
+    s+='</svg>';chart.innerHTML=s;
+  }
+  var lb=document.getElementById('bbList');
+  if(!list.length){lb.innerHTML='<div class="mcEmpty">所选市场自选股回购公告未获取；无公告与未获取不混写。</div>';return;}
+  lb.innerHTML=list.map(function(r){
+    return '<div class="bbItem"><div class="bbTop"><span class="bbName">'+mcEsc(r.name)+' · '+mcEsc(r.code)+'</span><span class="bbStatus">'+mcEsc(r.status||'状态未获取')+'</span><span class="bbDate">首次 '+mcEsc(r.announce_date||'未获取')+' · 进展 '+mcEsc(r.latest_date||'未获取')+'</span></div>'
+      +'<div class="bbGrid"><div class="bbKV"><div class="k">计划金额（上限）</div><div class="v">'+mcVal(r.plan_high)+' '+unit+'</div></div>'
+      +'<div class="bbKV"><div class="k">已累计回购金额</div><div class="v">'+mcVal(r.done)+' '+unit+'</div></div>'
+      +'<div class="bbKV"><div class="k">计划 / 完成占当前总市值</div><div class="v">'+mcPct(r.plan_mcap_pct)+' / '+mcPct(r.done_mcap_pct)+'</div></div>'
+      +'<div class="bbKV"><div class="k">已回购股数占总股本</div><div class="v">'+mcPct(r.done_share_pct)+'</div></div></div>'
+      +'<div class="bbPurpose">'+mcEsc(r.purpose||'回购目的未获取')+(r.quality_note?' · '+mcEsc(r.quality_note):'')+'</div>'
+      +(r.url?'<div class="bbLink"><a href="'+mcEsc(r.url)+'" target="_blank" rel="noopener">公司公告 ↗</a></div>':'')+'</div>';
+  }).join('');
+}
+function mcVisibleRender(){
+  if(!D)return;
+  var h=(location.hash||'').replace('#','');
+  if(h==='macro'){mcRenderCal();mcRenderEvents();unRender('mu');bbRender();}
+  if(h==='stocks-unlock')unRender('su');
+}
+window.addEventListener('resize',function(){clearTimeout(window.__mcT);window.__mcT=setTimeout(function(){unRender('mu');unRender('su');bbRender();},180);});
 </script>
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612111141';
+  window.__QV = '202612111157';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
