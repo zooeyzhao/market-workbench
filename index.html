@@ -702,8 +702,8 @@ footer{border-top:1px solid var(--line)}
     </div>
     <div class="datebar">
       <b>2026-12-11</b><span>星期五</span>
-      <span class="sep">|</span><span>A股盘中</span>
-      <span class="sep">|</span><span>数据截至 11:40</span>
+      <span class="sep">|</span><span>A股最新交易日</span>
+      <span class="sep">|</span><span>数据截至 15:00 收盘</span>
     </div>
   </div>
 </div>
@@ -722,13 +722,12 @@ footer{border-top:1px solid var(--line)}
     <a href="#stocks-hk">港股</a>
     <a href="#stocks-global">海外</a>
     <a href="#stocks-commodity">商品</a>
-    <a href="#stocks-unlock">解禁统计</a>
     <a href="#quant">量化指标</a>
   </div>
 
   <!-- ============ A股 ============ -->
   <div data-page="stocks-a">
-    <div class="datebar2">2026-12-11 星期五 · A股盘中 · 数据截至 11:40</div>
+    <div class="datebar2">2026-12-11 星期五 · A股最新交易日 · 15:00 收盘</div>
     <section>
       <div class="shead"><h2>1 · 市场指数</h2><span class="note">11:40 盘中 · 15:20 收盘 · 两段都跑</span></div>
       <div class="glab">宽基</div>
@@ -1010,34 +1009,6 @@ footer{border-top:1px solid var(--line)}
       </div>
     </section>
     <div class="notebox">LME 铜库内仅有 2025-05-16 起的日线（换月 35 次，价格有跳变）；COMEX 铜为周频近3年。铜卡片图位展示 LME，COMEX 仅给数值。</div>
-  </div>
-  <div data-page="stocks-unlock" style="display:none">
-    
-  <div class="mcHead stockUnlockHead"><h1>解禁统计</h1><p>A股与港股公开披露的限售股解禁排期，月度规模与当月Top10共用宏观日历的同一数据层。金额为按 2026-12-10 收盘静态估算，不代表未来实际减持。</p></div>
-  
-    <div class="unBar">
-      <div class="unSeg" data-unseg="su">
-        <button type="button" class="on" data-market="A" onclick="unSetMarket('su','A')">A股</button>
-        <button type="button" data-market="HK" onclick="unSetMarket('su','HK')">港股</button>
-      </div>
-      <div class="unMonth">
-        <button type="button" class="mcBtn" onclick="unShift('su',-1)" aria-label="上一月">←</button>
-        <span class="unMonthLabel" id="suUnMonth">—</span>
-        <button type="button" class="mcBtn" onclick="unShift('su',1)" aria-label="下一月">→</button>
-      </div>
-    </div>
-    <div class="unMeta" id="suUnMeta">数据读取中…</div>
-    <div class="card" style="padding:12px 12px 10px">
-      <div class="unChart" id="suUnChart"></div>
-      <div class="unLegend"><span><i style="background:rgba(200,53,42,.62)"></i>解禁市值（亿元/亿港元）</span><span><i style="background:#703d4e;height:2px"></i>A股：占全A流通；港股：占流通（不展示）</span><span><i style="background:#7f8b96;height:2px"></i>A股：占全A总市值；港股：白名单占总市值</span><span>个股比例 &gt;20% 琥珀、&gt;50% 红色</span></div>
-    </div>
-    <div class="shead" style="margin-top:12px"><h2>当月解禁市值 Top10</h2><span class="note">左右箭头切换 T 至 T+12 月 · 静态价格估算</span></div>
-    <div id="suUnTable"></div>
-    <div class="card unNotes">
-      <b>解禁来源字段：</b>A股以公司公告原文优先、同花顺F10「股本结构」补充，逐条标明「公告原文核验 / 公告值 / 预测值」；预测类型须以后续公告为准，仍检索不到的才标「未获取」，不按股东名称猜测。<br>
-      <b>月度与个股比例：</b>A股月度线为当月解禁市值÷三交易所官方全A市值（剔除B股，固定2026-12-10），不是把个股比例平均或加总；个股占比按股数计算，等价于同一价格下的市值占比。当前流通分母为2026-12-10快照，解禁前流通比另列，因此两者可能差异很大。港股流通比不展示，总市值比只用白名单。比例不是实际减持比例。<br>
-      <b>来源类型的一般解读（仅作背景，不用于给个股贴标签）：</b>①创投机构与首发原股东通常成本较低，持股期满后退出意愿相对更强；②定增机构常有退出期限与收益考核，浮盈时减持约束较少；③股权激励员工常分批解禁，可能有部分变现；④控股股东/实控人受减持规则与控制权约束，直接减持意愿通常相对低，更多影响情绪。实际行为仍须看股东公告、成本、减持规则与公司基本面。
-    </div>
   </div>
   
   <!-- ============ 量化指标 ============ -->
@@ -1608,6 +1579,36 @@ footer{border-top:1px solid var(--line)}
 
 
   <div data-page="macro" style="display:none">
+    <div class="placeholder"><b>宏观 · 待搭建</b></div>
+  </div>
+  <div data-page="bond" style="display:none">
+    <div class="placeholder"><b>固收 · 待搭建</b></div>
+  </div>
+  <div data-page="brief" style="display:none">
+    <div class="btabs" id="bTabs">
+      <a href="javascript:void(0)" data-btab="social" class="on">公众号</a>
+      <a href="javascript:void(0)" data-btab="roadshow">近期路演</a>
+    </div>
+    <div data-btab-pane="social">
+      <div class="bmeta" id="bMeta"></div>
+      <div class="vsec" style="margin-top:16px">热力词<span class="note" style="font-weight:400">热词看推荐热度，冷词看风险预警</span></div>
+      <div class="card" style="padding:6px 18px 10px">
+        <div class="hwlbl">热词 · 推荐关注<span>按推荐数排序</span></div>
+        <div id="bHot"></div>
+        <div class="hwlbl cold">冷词 · 风险预警<span>按防范数排序</span></div>
+        <div id="bCold"></div>
+      </div>
+      <div id="bViews"></div>
+      <div class="vsec">重点新闻</div>
+      <div class="card" style="padding:6px 20px 10px"><div class="tl" id="bNews"></div></div>
+    </div>
+
+    <div data-btab-pane="roadshow" style="display:none">
+      <div id="bRoad"></div>
+    </div>
+
+  </div>
+  <div data-page="feed" style="display:none">
     
   <div class="mcHead"><h1>宏观日历</h1><p>重点会议、宏观数据与央行决议提示；中国为红色标签，美国/其他海外为灰蓝，欧洲利率决议为绿色，<b>FOMC重点描边</b>。点击日期后，下方默认显示当天宏观事件。</p></div>
   <div class="card mcCal">
@@ -1690,36 +1691,6 @@ footer{border-top:1px solid var(--line)}
   <div class="card rbCard rbTop"><h2 id="rbTopTitle">模拟调整后前十大重仓股</h2><div id="rbTop10"></div></div>
 </div>
   </div>
-  </div>
-  <div data-page="bond" style="display:none">
-    <div class="placeholder"><b>固收 · 待搭建</b></div>
-  </div>
-  <div data-page="brief" style="display:none">
-    <div class="btabs" id="bTabs">
-      <a href="javascript:void(0)" data-btab="social" class="on">公众号</a>
-      <a href="javascript:void(0)" data-btab="roadshow">近期路演</a>
-    </div>
-    <div data-btab-pane="social">
-      <div class="bmeta" id="bMeta"></div>
-      <div class="vsec" style="margin-top:16px">热力词<span class="note" style="font-weight:400">热词看推荐热度，冷词看风险预警</span></div>
-      <div class="card" style="padding:6px 18px 10px">
-        <div class="hwlbl">热词 · 推荐关注<span>按推荐数排序</span></div>
-        <div id="bHot"></div>
-        <div class="hwlbl cold">冷词 · 风险预警<span>按防范数排序</span></div>
-        <div id="bCold"></div>
-      </div>
-      <div id="bViews"></div>
-      <div class="vsec">重点新闻</div>
-      <div class="card" style="padding:6px 20px 10px"><div class="tl" id="bNews"></div></div>
-    </div>
-
-    <div data-btab-pane="roadshow" style="display:none">
-      <div id="bRoad"></div>
-    </div>
-
-  </div>
-  <div data-page="feed" style="display:none">
-    <div class="placeholder"><b>动态 · 待搭建</b></div>
   </div>
 
   <footer>
@@ -2193,7 +2164,7 @@ function renderAll(){
 document.addEventListener('DOMContentLoaded', ()=>{ if (D) { renderAll(); try{ renderBrief(); initBTabs(); }catch(e){ console.warn('brief', e); } try{ qbInit(); }catch(e){ console.warn('quant', e); } try{ mcInit(); }catch(e){ console.warn('macro calendar', e); } } });
 
 /* ---------- 路由 ---------- */
-const PAGES = ['stocks-a','stocks-hk','stocks-global','stocks-commodity','stocks-unlock','quant','macro','bond','brief','feed'];
+const PAGES = ['stocks-a','stocks-hk','stocks-global','stocks-commodity','quant','macro','bond','brief','feed'];
 function route(){
   const h = (location.hash||'').replace('#','') || 'stocks-a';
   const target = PAGES.includes(h) ? h : 'stocks-a';
@@ -4185,7 +4156,7 @@ function qaRead(st, arr){
 }
 /* ================= 宏观日历 / 解禁统计 / 自选股回购 ================= */
 var MC = {month:null, selected:null, tab:'events'};
-var UN = {mu:{market:'A',offset:0}, su:{market:'A',offset:0}};
+var UN = {mu:{market:'A',offset:0}};
 var BB = {mu:'A'};
 function mcEsc(x){ return String(x===null||x===undefined?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function mcVal(x,d){ return (x===null||x===undefined||isNaN(+x)) ? '未获取' : (+x).toFixed(d===undefined?2:d); }
@@ -4205,7 +4176,7 @@ function mcInit(){
   if(!MC.month) MC.month=def.slice(0,7);
   var j=document.getElementById('mcJump'); if(j) j.value=MC.month;
   mcRenderCal(); mcRenderEvents(); mcRenderTab();
-  unRender('mu'); unRender('su'); bbRender(); rbInit();
+  unRender('mu'); bbRender(); rbInit();
 }
 function mcShift(d){ MC.month=mcMonthShift(MC.month,d); var j=document.getElementById('mcJump'); if(j) j.value=MC.month; mcRenderCal(); }
 function mcJump(v){ if(!v) return; MC.month=v; mcRenderCal(); }
@@ -4265,7 +4236,7 @@ function mcRenderEvents(){
   box.innerHTML=h;
 }
 
-/* ---------- 解禁统计：宏观页与股票页共用数据、各自保留控件状态 ---------- */
+/* ---------- 动态页 · 股票解禁 ---------- */
 function unData(pref){ var u=D&&D.unlock; return u&&u[UN[pref].market] ? u[UN[pref].market] : null; }
 function unSetMarket(p,m){ UN[p].market=m; UN[p].offset=0; unRender(p); }
 function unShift(p,d){ UN[p].offset=Math.max(0,Math.min(12,UN[p].offset+d)); unRender(p); }
@@ -4321,7 +4292,7 @@ function unRenderTable(p,month){
     if(mm) cov='<div class="unMeta">'+month+' 总市值比白名单 '+mm.comparable_stocks+' / '+mm.stocks+' 只（覆盖 '+mcPct(mm.coverage)+'）；流通比不展示，不可比个股显示「未获取」，不按0处理。</div>';
   }
   var isA=UN[p].market==='A';
-  var h=cov+'<div class="mcTableWrap"><table class="mcTable"><thead><tr><th>代码 / 简称</th><th>解禁日</th><th>'+(isA?'申万':'恒生')+' 一级 / 二级 / 三级</th><th class="num">解禁市值<br>(亿元)</th><th class="num">占当前<br>流通市值</th><th class="num">占总股本<br><span style="font-weight:400">同价占总市值</span></th><th>解禁来源 / 核验状态</th></tr></thead><tbody>';
+  var h=cov+'<div class="mcTableWrap"><table class="mcTable"><colgroup><col style="width:110px"><col style="width:92px"><col style="width:238px"><col style="width:158px"><col style="width:126px"><col style="width:116px"><col style="width:170px"></colgroup><thead><tr><th>代码 / 简称</th><th>解禁日</th><th>'+(isA?'申万':'恒生')+' 一级 / 二级 / 三级</th><th class="num">解禁市值<br>(亿元)</th><th class="num">占当前<br>流通市值</th><th class="num">占总股本<br><span style="font-weight:400">同价占总市值</span></th><th>解禁来源 / 核验状态</th></tr></thead><tbody>';
   rows.slice(0,10).forEach(function(r){
     var calc=(isA&&r.unlock_shares!==null&&r.unlock_shares!==undefined)?'<br><span style="color:var(--ink3);font-size:10px">'+mcVal(r.unlock_shares,4)+'亿股 × '+mcVal(r.reference_price)+'元 · '+mcEsc(r.price_date||'价格日未获取')+'</span>':'';
     var pre=(isA&&r.pre_unlock_float_ratio!==null&&r.pre_unlock_float_ratio!==undefined)?'<br><span style="color:var(--ink3);font-size:10px">解禁前 '+mcPct(r.pre_unlock_float_ratio)+'</span>':'';
@@ -4333,7 +4304,7 @@ function unRenderTable(p,month){
       +'<td>'+mcEsc(r.ind1||'未获取')+' / '+mcEsc(r.ind2||'未获取')+' / '+mcEsc(r.ind3||'未获取')+'</td>'
       +'<td class="num">'+mcVal(r.value)+calc+'</td><td class="num '+mcRatioCls(r.float_ratio)+'">'+mcPct(r.float_ratio)+pre+'</td>'
       +'<td class="num '+mcRatioCls(r.total_ratio)+'">'+mcPct(r.total_ratio)+'</td>'
-      +'<td>'+src+'</td></tr>';
+      +'<td class="unSource">'+src+'</td></tr>';
   });
   box.innerHTML=h+'</tbody></table></div>';
 }
@@ -4383,17 +4354,17 @@ function bbRender(){
 function mcVisibleRender(){
   if(!D)return;
   var h=(location.hash||'').replace('#','');
-  if(h==='macro'){mcRenderCal();mcRenderEvents();unRender('mu');bbRender();rbRender();}
-  if(h==='stocks-unlock')unRender('su');
+  if(h==='feed'){mcRenderCal();mcRenderEvents();unRender('mu');bbRender();rbRender();}
 }
-window.addEventListener('resize',function(){clearTimeout(window.__mcT);window.__mcT=setTimeout(function(){unRender('mu');unRender('su');bbRender();rbRender();},180);});
+window.addEventListener('resize',function(){clearTimeout(window.__mcT);window.__mcT=setTimeout(function(){unRender('mu');bbRender();rbRender();},180);});
 
 /* ---------- 指数调仓：官方名单 + 明示的模拟权重 ---------- */
 var RB={code:'000300.SH',inited:false};
-var RB_ORDER=['000001.SH','000300.SH','000905.SH','000852.SH','930050.CSI','000903.SH','399903.SZ','000510.SH','399006.SZ','000688.SH'];
+var RB_ORDER=['000300.SH','000905.SH','000852.SH','930050.CSI','000903.SH','399903.SZ','000510.SH','399006.SZ','000688.SH'];
 function rbPack(){return D&&D.rebalance?D.rebalance:{};}
 function rbList(){
  var x=rbPack().indices||[],a=Array.isArray(x)?x.slice():Object.keys(x).map(function(k){var v=Object.assign({},x[k]);if(!v.code)v.code=k;return v;});
+ a=a.filter(function(v){return v.code!=='000001.SH';});
  a.sort(function(x,y){var ix=RB_ORDER.indexOf(x.code),iy=RB_ORDER.indexOf(y.code);return (ix<0?99:ix)-(iy<0?99:iy);});return a;
 }
 function rbInit(){
@@ -4418,13 +4389,23 @@ function rbPie(id,rows,emptyText){
  var el=document.getElementById(id);if(!el)return;var a=rbSix(rows);
  if(!a.length){el.innerHTML='<div class="rbNotice">'+mcEsc(emptyText||'行业权重未获取')+'</div>';return;}
  var colors=['#c8352a','#dc7163','#e8a094','#703d4e','#c47a1e','#9aa5af'],total=a.reduce(function(s,x){return s+x.weight;},0)||100;
- var acc=0,circ=2*Math.PI*46;
- var s='<div class="rbPie"><svg viewBox="0 0 132 132" role="img" aria-label="行业权重饼图"><circle cx="66" cy="66" r="46" fill="none" stroke="rgba(128,110,105,.09)" stroke-width="20"/>';
- a.forEach(function(x,i){var frac=x.weight/total,dash=Math.max(0,frac*circ-.7),gap=circ-dash,off=-acc*circ;acc+=frac;
-  s+='<circle cx="66" cy="66" r="46" fill="none" stroke="'+colors[i]+'" stroke-width="20" stroke-dasharray="'+dash+' '+gap+'" stroke-dashoffset="'+off+'" transform="rotate(-90 66 66)"><title>'+mcEsc(x.name)+' '+mcPct(x.weight)+'</title></circle>';});
- s+='<text x="66" y="63" text-anchor="middle" font-size="11" fill="#9c8b86">合计</text><text x="66" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#5a4a45">100%</text></svg><div class="rbLegend">';
- a.forEach(function(x,i){s+='<div class="rbLegendRow"><i style="background:'+colors[i]+'"></i><span>'+mcEsc(x.name)+'</span><b>'+mcPct(x.weight)+'</b></div>';});
- el.innerHTML=s+'</div></div>';
+ var acc=0,circ=2*Math.PI*72,arcs='',labels=[];
+ a.forEach(function(x,i){
+  var frac=x.weight/total,dash=Math.max(0,frac*circ-.8),gap=circ-dash,off=-acc*circ;
+  var mid=-Math.PI/2+(acc+frac/2)*2*Math.PI,c=Math.cos(mid),sn=Math.sin(mid),side=c>=0?1:-1;acc+=frac;
+  var tip=mcEsc(x.name+' 占比 '+mcPct(x.weight));
+  arcs+='<circle class="rbSlice" cx="180" cy="150" r="72" fill="none" stroke="'+colors[i]+'" stroke-width="30" stroke-dasharray="'+dash+' '+gap+'" stroke-dashoffset="'+off+'" transform="rotate(-90 180 150)"><title>'+tip+'</title></circle>';
+  labels.push({name:x.name,weight:x.weight,color:colors[i],side:side,x1:180+c*90,y1:150+sn*90,x2:180+c*104,y2:150+sn*104,x3:180+side*113,tx:180+side*123,ly:150+sn*104,anchor:side>0?'start':'end',tip:tip});
+ });
+ [1,-1].forEach(function(side){
+  var g=labels.filter(function(v){return v.side===side;}).sort(function(x,y){return x.ly-y.ly;});if(!g.length)return;
+  for(var i=1;i<g.length;i++)if(g[i].ly-g[i-1].ly<21)g[i].ly=g[i-1].ly+21;
+  if(g[g.length-1].ly>278){var down=g[g.length-1].ly-278;g.forEach(function(v){v.ly-=down;});}
+  for(var j=g.length-2;j>=0;j--)if(g[j+1].ly-g[j].ly<21)g[j].ly=g[j+1].ly-21;
+  if(g[0].ly<22){var up=22-g[0].ly;g.forEach(function(v){v.ly+=up;});}
+ });
+ var lines='';labels.forEach(function(v){lines+='<path d="M'+v.x1.toFixed(1)+','+v.y1.toFixed(1)+' L'+v.x2.toFixed(1)+','+v.y2.toFixed(1)+' L'+v.x3+','+v.ly.toFixed(1)+'" fill="none" stroke="'+v.color+'" stroke-width="1" opacity=".65"/><text class="rbPieLabel" x="'+v.tx+'" y="'+(v.ly+4).toFixed(1)+'" text-anchor="'+v.anchor+'" font-size="12.5" fill="#5a4a45"><title>'+v.tip+'</title>'+mcEsc(v.name)+'</text>';});
+ el.innerHTML='<div class="rbPie"><svg viewBox="0 0 360 310" role="img" aria-label="行业权重饼图，行业标在图周，悬停显示占比"><circle cx="180" cy="150" r="72" fill="none" stroke="rgba(128,110,105,.09)" stroke-width="30"/>'+arcs+lines+'<text x="180" y="146" text-anchor="middle" font-size="12" fill="#9c8b86">行业构成</text><text x="180" y="169" text-anchor="middle" font-size="18" font-weight="700" fill="#5a4a45">100%</text></svg></div>';
 }
 function rbChanges(rows,after){
  var el=document.getElementById('rbChanges');if(!el)return;
@@ -4439,31 +4420,22 @@ function rbChanges(rows,after){
 function rbStockTable(id,rows,weight){
  var el=document.getElementById(id);if(!el)return;
  if(!rows||!rows.length){el.innerHTML='<div class="rbNotice">无定期调仓名单或明细未获取</div>';return;}
- var h='<div class="rbTableWrap"><table class="rbTable"><thead><tr><th>代码 / 简称</th><th>申万一级 / 二级 / 三级</th><th class="num">总市值<br>(亿元)</th>'+(weight?'<th class="num">权重</th>':'')+'</tr></thead><tbody>';
+ var h='<div class="rbTableWrap"><table class="rbTable"><thead><tr><th class="rbCode">代码</th><th class="rbName">简称</th><th>申万一级 / 二级 / 三级</th><th class="num">总市值<br>(亿元)</th>'+(weight?'<th class="num">权重</th>':'')+'</tr></thead><tbody>';
  rows.forEach(function(r){var ind=[r.ind1||r['申万一级'],r.ind2||r['申万二级'],r.ind3||r['申万三级']].map(function(x){return x||'未获取';});
   var cap=r.market_cap!==undefined?r.market_cap:(r.total_mcap!==undefined?r.total_mcap:r['总市值_亿元']);
-  h+='<tr><td><b>'+mcEsc(r.code)+'</b><br>'+mcEsc(r.name)+'</td><td class="rbInd">'+mcEsc(ind[0])+' / '+mcEsc(ind[1])+' / '+mcEsc(ind[2])+'</td><td class="num">'+mcVal(cap)+'</td>'+(weight?'<td class="num">'+mcPct(rbWeight(r))+'</td>':'')+'</tr>';});
+  h+='<tr><td class="rbCode"><b>'+mcEsc(r.code)+'</b></td><td class="rbName">'+mcEsc(r.name)+'</td><td class="rbInd">'+mcEsc(ind[0])+' / '+mcEsc(ind[1])+' / '+mcEsc(ind[2])+'</td><td class="num">'+mcVal(cap)+'</td>'+(weight?'<td class="num">'+mcPct(rbWeight(r))+'</td>':'')+'</tr>';});
  el.innerHTML=h+'</tbody></table></div>';
 }
 function rbRender(){
  if(!RB.inited)return;var p=rbCurrent(),meta=document.getElementById('rbMeta');
  if(!p){if(meta)meta.textContent='指数调仓数据未获取（2026-12-11）';return;}
- var root=rbPack(),noReview=p.status==='no_periodic_review';
- var bt=document.getElementById('rbBeforeTitle'),at=document.getElementById('rbAfterTitle'),tt=document.getElementById('rbTopTitle');
- if(bt)bt.textContent=noReview?'当前行业权重':'调整前行业权重';
- if(at)at.textContent=noReview?'定期调仓说明':'模拟调整后行业权重';
- if(tt)tt.textContent=noReview?'当前前十大重仓股':'模拟调整后前十大重仓股';
- var eff=document.getElementById('rbEffective');if(eff)eff.textContent=noReview?'综合指数 · 无半年度定期调仓':('生效日期 '+mcEsc(p.effective_date||'未获取')+' · 调整后为模拟权重');
+ var root=rbPack();
+ var eff=document.getElementById('rbEffective');if(eff)eff.textContent='生效日期 '+mcEsc(p.effective_date||'未获取')+' · 调整后为模拟权重';
  if(meta)meta.textContent='调整前权重日期 '+(p.weight_date||root.weight_date||'未获取')+' · 市值日期 '+(p.market_cap_date||root.market_cap_date||'未获取')+' · '+(p.methodology||root.methodology||'');
  rbPie('rbBeforePie',p.before_industry,'调整前行业权重未获取');
- if(noReview){
-  rbPie('rbAfterPie',[],'上证指数为全样本综合指数，无本轮定期调入调出，不制作调整后模拟饼图。');
-  var ch=document.getElementById('rbChanges');if(ch)ch.innerHTML='<div class="rbNotice">无定期调仓，不计算行业调整变化。</div>';
-  rbStockTable('rbAdds',[]);rbStockTable('rbRemoves',[]);
- }else{
-  rbPie('rbAfterPie',p.after_industry,'模拟调整后行业权重未获取');rbChanges(p.top_industry_changes,p.after_industry);
-  rbStockTable('rbAdds',p.adds||[]);rbStockTable('rbRemoves',p.removes||[]);
- }
+ rbPie('rbAfterPie',p.after_industry,'模拟调整后行业权重未获取');
+ rbChanges(p.top_industry_changes,p.after_industry);
+ rbStockTable('rbAdds',p.adds||[]);rbStockTable('rbRemoves',p.removes||[]);
  rbStockTable('rbTop10',p.top10||[],true);
  var src=document.getElementById('rbSources');if(src){var urls=p.source_urls||[];src.innerHTML=urls.map(function(u,i){var url=typeof u==='string'?u:u.url;return '<a href="'+mcEsc(url)+'" target="_blank" rel="noopener">官方调整公告'+(urls.length>1?(i+1):'')+' ↗</a>';}).join('');}
 }
@@ -4471,7 +4443,7 @@ function rbRender(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612111451';
+  window.__QV = '202612111522';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
