@@ -436,7 +436,7 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
   .qsel{width:100%}
   .qchk button{flex:1;justify-content:center}
 }
-/* 宏观日历 / 解禁 / 回购：沿用工作台红色液态玻璃语言 */
+/* 动态 · 宏观日历 / 解禁 / 回购：沿用工作台红色液态玻璃语言 */
 .mcHead{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .mcHead h1{margin:0;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:9px}
 .mcHead h1:before{content:"";width:4px;height:19px;border-radius:2px;background:var(--brand)}
@@ -495,12 +495,14 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .unMonth{margin-left:auto;display:flex;align-items:center;gap:6px}
 .unMonthLabel{min-width:105px;text-align:center;font-size:13px;font-weight:700;color:var(--ink)}
 .mcTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.45)}
-.mcTable{border-collapse:collapse;width:100%;min-width:1060px;font-size:11.5px}
+.mcTable{border-collapse:collapse;table-layout:fixed;width:100%;min-width:1010px;font-size:11.5px}
 .mcTable th{position:sticky;top:0;background:#fbf7f5;color:var(--ink3);font-weight:600;text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .mcTable td{padding:9px 8px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.5}
 .mcTable tr:last-child td{border-bottom:0}.mcTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mcTable .r20{color:#a45e0d;background:rgba(196,122,30,.11);font-weight:750}
 .mcTable .r50{color:#9e2a23;background:rgba(200,53,42,.13);font-weight:800}
+.mcTable td:first-child,.mcTable td:nth-child(2){white-space:nowrap}
+.mcTable .unSource{max-width:140px;font-size:10px;line-height:1.45;overflow-wrap:anywhere;word-break:normal}
 .unNotes{margin-top:10px;padding:12px 15px;font-size:11px;color:var(--ink3);line-height:1.8}
 .unNotes b{color:var(--ink2)}
 /* 回购 */
@@ -513,7 +515,6 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .bbGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
 .bbKV .k{font-size:10.5px;color:var(--ink3)}.bbKV .v{font-size:13px;font-weight:650;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums}
 .bbPurpose{font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:8px}.bbLink{font-size:11px;margin-top:6px}.bbLink a{color:var(--brand);text-decoration:none}
-.stockUnlockHead{margin:14px 0 10px}
 @media(max-width:900px){.mcAsOf{width:100%;margin-left:0}.bbGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.unChart{height:300px}}
 @media(max-width:640px){
  .mcCal{padding:10px 7px}.mcWeek,.mcGrid{gap:2px}.mcDay,.mcBlank{min-height:70px}.mcDay{padding:4px 2px;border-radius:6px}
@@ -533,23 +534,26 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .rbGrid3,.rbGrid2{display:grid;gap:12px;margin-top:12px}
 .rbGrid3{grid-template-columns:repeat(3,minmax(0,1fr))}.rbGrid2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rbCard{padding:13px 13px 11px;min-width:0}.rbCard h2{margin:0 0 10px;font-size:14px;color:var(--ink)}
-.rbTop{margin-top:12px}.rbPie{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center}
-.rbPie svg{width:132px;height:132px;display:block}.rbLegend{display:grid;gap:6px;min-width:0}
-.rbLegendRow{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11px;color:var(--ink2)}
-.rbLegendRow i{width:8px;height:8px;border-radius:2px}.rbLegendRow b{font-weight:650;font-variant-numeric:tabular-nums}
+.rbTop{margin-top:12px}.rbPie{width:100%;min-height:270px;display:flex;align-items:center;justify-content:center}
+.rbPie svg{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:360/310;overflow:visible}
+.rbSlice{transition:opacity .15s}.rbSlice:hover{opacity:.8}.rbPieLabel{font-weight:600}
 .rbChange{padding:8px 0;border-bottom:1px solid var(--divider)}.rbChange:last-child{border-bottom:0}
 .rbChangeHead{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2);margin-bottom:5px}
 .rbDeltaUp{color:#c8352a;font-weight:700}.rbDeltaDown{color:#12855c;font-weight:700}
 .rbBars{display:grid;gap:4px}.rbBarLine{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;gap:5px;align-items:center;font-size:9.5px;color:var(--ink3)}
 .rbTrack{height:6px;border-radius:4px;background:rgba(128,110,105,.09);overflow:hidden}.rbFill{height:100%;border-radius:4px}
-.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;width:100%;min-width:520px;font-size:10.5px}
-.rbTable th{text-align:left;padding:8px 7px;color:var(--ink3);background:#fbf7f5;border-bottom:1px solid var(--line);white-space:nowrap}
-.rbTable td{padding:7px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.45}.rbTable tr:last-child td{border-bottom:0}
-.rbTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rbInd{color:var(--ink3);font-size:9.5px}
+.rbGrid2>.rbCard>h2{margin:-13px -13px 11px;padding:11px 13px;border-radius:11px 11px 0 0;background:linear-gradient(135deg,#c8352a,#a92d26);color:#fff;border-bottom:1px solid rgba(128,35,30,.18);font-size:14px;letter-spacing:.02em}
+.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;width:100%;min-width:680px;font-size:12px}
+.rbTable th{text-align:left;padding:9px 8px;color:var(--ink3);background:rgba(200,53,42,.055);border-bottom:1px solid var(--line);white-space:nowrap}
+.rbTable td{padding:9px 8px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.5}.rbTable tr:last-child td{border-bottom:0}
+.rbTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rbTable th.rbCode{width:100px}.rbTable th.rbName{width:88px}
+.rbTable .rbCode{white-space:nowrap;font-size:11.5px;font-variant-numeric:tabular-nums}.rbTable .rbName{white-space:nowrap;font-size:12.5px;font-weight:650;color:var(--ink)}
+.rbInd{color:var(--ink3);font-size:11.5px;min-width:180px}
 .rbNotice{padding:18px 12px;text-align:center;color:var(--ink3);font-size:11.5px;line-height:1.75}
 .rbSources{margin-top:8px;font-size:10.5px;color:var(--ink3);line-height:1.7}.rbSources a{color:var(--brand);text-decoration:none;margin-right:10px}
 @media(max-width:1020px){.rbGrid3{grid-template-columns:repeat(2,minmax(0,1fr))}.rbGrid3>.rbCard:last-child{grid-column:1/-1}}
-@media(max-width:640px){.rbGrid3,.rbGrid2{grid-template-columns:1fr}.rbGrid3>.rbCard:last-child{grid-column:auto}.rbPie{grid-template-columns:118px minmax(0,1fr)}.rbPie svg{width:118px;height:118px}.rbSelect{flex:1;min-width:150px}.rbEffective{width:100%}}
+@media(max-width:640px){.rbGrid3,.rbGrid2{grid-template-columns:1fr}.rbGrid3>.rbCard:last-child{grid-column:auto}.rbPie{min-height:250px}.rbPie svg{max-width:360px}.rbSelect{flex:1;min-width:150px}.rbEffective{width:100%}}
 
 /* ================= 液态玻璃主题（中性白灰底 + 单一品牌红，干净配色） ================= */
 :root{
@@ -4292,7 +4296,7 @@ function unRenderTable(p,month){
     if(mm) cov='<div class="unMeta">'+month+' 总市值比白名单 '+mm.comparable_stocks+' / '+mm.stocks+' 只（覆盖 '+mcPct(mm.coverage)+'）；流通比不展示，不可比个股显示「未获取」，不按0处理。</div>';
   }
   var isA=UN[p].market==='A';
-  var h=cov+'<div class="mcTableWrap"><table class="mcTable"><colgroup><col style="width:110px"><col style="width:92px"><col style="width:238px"><col style="width:158px"><col style="width:126px"><col style="width:116px"><col style="width:170px"></colgroup><thead><tr><th>代码 / 简称</th><th>解禁日</th><th>'+(isA?'申万':'恒生')+' 一级 / 二级 / 三级</th><th class="num">解禁市值<br>(亿元)</th><th class="num">占当前<br>流通市值</th><th class="num">占总股本<br><span style="font-weight:400">同价占总市值</span></th><th>解禁来源 / 核验状态</th></tr></thead><tbody>';
+  var h=cov+'<div class="mcTableWrap"><table class="mcTable"><colgroup><col style="width:110px"><col style="width:92px"><col style="width:238px"><col style="width:158px"><col style="width:126px"><col style="width:116px"><col style="width:140px"></colgroup><thead><tr><th>代码 / 简称</th><th>解禁日</th><th>'+(isA?'申万':'恒生')+' 一级 / 二级 / 三级</th><th class="num">解禁市值<br>(亿元)</th><th class="num">占当前<br>流通市值</th><th class="num">占总股本<br><span style="font-weight:400">同价占总市值</span></th><th>解禁来源 / 核验状态</th></tr></thead><tbody>';
   rows.slice(0,10).forEach(function(r){
     var calc=(isA&&r.unlock_shares!==null&&r.unlock_shares!==undefined)?'<br><span style="color:var(--ink3);font-size:10px">'+mcVal(r.unlock_shares,4)+'亿股 × '+mcVal(r.reference_price)+'元 · '+mcEsc(r.price_date||'价格日未获取')+'</span>':'';
     var pre=(isA&&r.pre_unlock_float_ratio!==null&&r.pre_unlock_float_ratio!==undefined)?'<br><span style="color:var(--ink3);font-size:10px">解禁前 '+mcPct(r.pre_unlock_float_ratio)+'</span>':'';
@@ -4443,7 +4447,7 @@ function rbRender(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612111522';
+  window.__QV = '202612111526';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
