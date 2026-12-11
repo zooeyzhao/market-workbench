@@ -462,6 +462,7 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .mcEv.US,.mcEv.OTHER{background:rgba(91,108,125,.10);border-left-color:#6f7f90;color:#536273}
 .mcEv.EU{background:rgba(18,133,92,.10);border-left-color:#12855c;color:#176b4e}
 .mcEv.fomc{background:rgba(112,61,78,.15);border-left-color:#703d4e;color:#703d4e;font-weight:800;box-shadow:inset 0 0 0 1px rgba(112,61,78,.16)}
+.mcEv.deriv,.mcEv.deriv.CN,.mcEv.deriv.US,.mcEv.deriv.OTHER{background:rgba(47,95,208,.16);border-left-color:#2f5fd0;color:#214aab;font-weight:800;box-shadow:inset 0 0 0 1px rgba(47,95,208,.12)}
 .mcMore{font-size:9px;color:var(--ink3);padding-left:3px}
 .mcLegend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--ink3)}
 .mcLegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -477,7 +478,7 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .mcEvent:last-child{border-bottom:0}
 .mcTags{display:flex;gap:4px;flex-wrap:wrap;align-content:flex-start}
 .mcTag{display:inline-block;padding:2px 6px;border-radius:5px;font-size:10px;line-height:1.5;background:rgba(200,53,42,.1);color:#9e2a23}
-.mcTag.ov{background:rgba(91,108,125,.11);color:#536273}.mcTag.eu{background:rgba(18,133,92,.1);color:#176b4e}.mcTag.fomc{background:#703d4e;color:#fff}
+.mcTag.ov{background:rgba(91,108,125,.11);color:#536273}.mcTag.eu{background:rgba(18,133,92,.1);color:#176b4e}.mcTag.fomc{background:#703d4e;color:#fff}.mcTag.deriv{background:#2f5fd0;color:#fff;font-weight:700}
 .mcETitle{font-size:13.5px;font-weight:650;color:var(--ink);line-height:1.55}
 .mcEDesc{font-size:12px;color:var(--ink2);line-height:1.7;margin-top:4px}
 .mcSrc{font-size:11px;margin-top:5px;color:var(--ink3)}.mcSrc a{color:var(--brand);text-decoration:none}
@@ -543,18 +544,18 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .rbBars{display:grid;gap:4px}.rbBarLine{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;gap:5px;align-items:center;font-size:9.5px;color:var(--ink3)}
 .rbTrack{height:6px;border-radius:4px;background:rgba(128,110,105,.09);overflow:hidden}.rbFill{height:100%;border-radius:4px}
 .rbGrid2>.rbCard>h2{margin:-13px -13px 11px;padding:11px 13px;border-radius:11px 11px 0 0;background:linear-gradient(135deg,#c8352a,#a92d26);color:#fff;border-bottom:1px solid rgba(128,35,30,.18);font-size:14px;letter-spacing:.02em}
-.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;table-layout:fixed;width:100%;min-width:600px;font-size:12px}
+.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;table-layout:fixed;width:100%;min-width:0;font-size:12px}
 .rbTable th{text-align:left;padding:9px 8px;color:var(--ink3);background:rgba(200,53,42,.055);border-bottom:1px solid var(--line);white-space:nowrap}
 .rbTable td{padding:9px 8px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.5}.rbTable tr:last-child td{border-bottom:0}
 .rbTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rbGrid2 .rbTable th.rbCode{width:22%}.rbGrid2 .rbTable th.rbName{width:22%}.rbGrid2 .rbTable th:nth-child(3){width:34%}.rbGrid2 .rbTable th:nth-child(4){width:22%}
+.rbGrid2 .rbTable th.rbCode{width:22%}.rbGrid2 .rbTable th.rbName{width:22%}.rbGrid2 .rbTable th:nth-child(3){width:38%}.rbGrid2 .rbTable th:nth-child(4){width:18%}
 .rbTop .rbTable th.rbCode{width:14%}.rbTop .rbTable th.rbName{width:14%}.rbTop .rbTable th:nth-child(3){width:30%}.rbTop .rbTable th:nth-child(4){width:22%}.rbTop .rbTable th:nth-child(5){width:20%}
-.rbTable .rbCode{white-space:nowrap;font-size:11.5px;font-variant-numeric:tabular-nums}.rbTable .rbName{white-space:nowrap;font-size:12.5px;font-weight:650;color:var(--ink)}
+.rbTable .rbCode{white-space:normal;overflow-wrap:anywhere;font-size:11.5px;font-variant-numeric:tabular-nums}.rbTable .rbName{white-space:nowrap;font-size:12.5px;font-weight:650;color:var(--ink)}
 .rbInd{color:var(--ink3);font-size:11.5px;min-width:0;overflow-wrap:normal}
 .rbNotice{padding:18px 12px;text-align:center;color:var(--ink3);font-size:11.5px;line-height:1.75}
 .rbSources{margin-top:8px;font-size:10.5px;color:var(--ink3);line-height:1.7}.rbSources a{color:var(--brand);text-decoration:none;margin-right:10px}
 @media(max-width:1020px){.rbGrid3{grid-template-columns:repeat(2,minmax(0,1fr))}.rbGrid3>.rbCard:last-child{grid-column:1/-1}}
-@media(max-width:640px){.rbGrid3,.rbGrid2{grid-template-columns:1fr}.rbGrid3>.rbCard:last-child{grid-column:auto}.rbPie{min-height:250px}.rbPie svg{max-width:360px}.rbSelect{flex:1;min-width:150px}.rbEffective{width:100%}}
+@media(max-width:640px){.rbGrid3,.rbGrid2{grid-template-columns:1fr}.rbGrid3>.rbCard:last-child{grid-column:auto}.rbPie{min-height:250px}.rbPie svg{max-width:360px}.rbSelect{flex:1;min-width:150px}.rbEffective{width:100%}.rbTable{min-width:600px}}
 
 /* ================= 液态玻璃主题（中性白灰底 + 单一品牌红，干净配色） ================= */
 :root{
@@ -1615,7 +1616,6 @@ footer{border-top:1px solid var(--line)}
   </div>
   <div data-page="feed" style="display:none">
     
-  <div class="mcHead"><h1>财经日历</h1><p>重点会议、宏观数据与央行决议提示；中国为红色标签，美国/其他海外为灰蓝，欧洲利率决议为绿色，<b>FOMC重点描边</b>。点击日期后，下方默认显示当天财经事件。</p></div>
   <div class="mcDetail" id="mcDetail">
     <div class="mcTabs">
       <button type="button" class="mcTab on" data-mct="events" onclick="mcTab('events')">财经事件</button>
@@ -1624,6 +1624,7 @@ footer{border-top:1px solid var(--line)}
       <button type="button" class="mcTab" data-mct="rebalance" onclick="mcTab('rebalance')">指数调仓</button>
     </div>
     <div class="mcPane on" data-mcp="events">
+      <div class="mcHead"><h1>财经日历</h1><p>重点会议、宏观数据、央行决议与衍生品到期提示；中国为红色标签，美国/其他海外为灰蓝，欧洲利率决议为绿色，<b>FOMC重点描边</b>，<b>衍生品到期/交割为醒目蓝色</b>。点击日期后，下方默认显示当天财经事件。</p></div>
       <div class="card mcCal">
         <div class="mcCalBar">
           <button type="button" class="mcBtn" onclick="mcShift(-1)" aria-label="上一月">←</button>
@@ -1633,9 +1634,9 @@ footer{border-top:1px solid var(--line)}
           <button type="button" class="mcBtn" onclick="mcToday()">当前月</button>
           <span class="mcAsOf">事件截至 2026-12-11 · 官方日程 + 衍生品规则推算</span>
         </div>
-        <div class="mcWeek"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+        <div class="mcWeek"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="mcGrid" id="mcGrid"></div>
-        <div class="mcLegend"><span><i style="background:#c8352a"></i>中国</span><span><i style="background:#6f7f90"></i>美国/其他海外</span><span><i style="background:#12855c"></i>欧洲利率决议</span><span><i style="background:#703d4e"></i>FOMC重点</span><span>每天最多3个标签，其余显示 +N，点击查看完整列表</span></div>
+        <div class="mcLegend"><span><i style="background:#c8352a"></i>中国</span><span><i style="background:#6f7f90"></i>美国/其他海外</span><span><i style="background:#12855c"></i>欧洲利率决议</span><span><i style="background:#703d4e"></i>FOMC重点</span><span><i style="background:#2f5fd0"></i>衍生品到期/交割</span><span>每天最多3个标签，其余显示 +N，点击查看完整列表</span></div>
       </div>
       <div class="mcFootnote">会议与数据只列官方已确认日期；多日会议覆盖全部会期，FOMC/ECB/BOJ末日单独标利率决议。衍生品覆盖股指期货/期权、ETF期权和季月国债期货：2026按交易所休市安排顺延，2027按国务院节假日安排推算并待交易所年度安排复核；商品衍生品因品种规则不同未批量纳入。 未公布日期的中国未来会议不预填；日历空白不等于当日没有临时事件。</div>
       <div id="mcEvents"></div>
@@ -4200,7 +4201,7 @@ function mcRenderCal(){
   var label=document.getElementById('mcMonth'); if(label) label.textContent=mcMonthName(MC.month);
   var y=+MC.month.slice(0,4), m=+MC.month.slice(5,7)-1;
   var first=new Date(Date.UTC(y,m,1)), days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
-  var lead=(first.getUTCDay()+6)%7, html='';
+  var lead=first.getUTCDay(), html='';
   for(var b=0;b<lead;b++) html+='<div class="mcBlank" aria-hidden="true"></div>';
   for(var d=1;d<=days;d++){
     var dt=MC.month+'-'+String(d).padStart(2,'0'), ev=mcEventsOn(dt);
@@ -4209,7 +4210,7 @@ function mcRenderCal(){
     html+='<span class="mcDNum">'+d+'</span>';
     ev.slice(0,3).forEach(function(e){
       var f=/FOMC/i.test(e.title||'') && !/策略会议/.test(e.title||'');
-      html+='<span class="mcEv '+mcEsc(e.country)+(f?' fomc':'')+'" title="'+mcEsc(e.title)+'">'+mcEsc(e.short||e.title)+'</span>';
+      html+='<span class="mcEv '+mcEsc(e.country)+(f?' fomc':'')+(e.category==='衍生品'?' deriv':'')+'" title="'+mcEsc(e.title)+'">'+mcEsc(e.short||e.title)+'</span>';
     });
     if(ev.length>3) html+='<span class="mcMore">+'+(ev.length-3)+' 项</span>';
     html+='</button>';
@@ -4235,7 +4236,7 @@ function mcRenderEvents(){
     return '<div class="mcEvent"><div class="mcTags"><span class="mcTag '+(e.country==='CN'?'':'ov')+'">'+mcEsc(cn[e.country]||e.country)+'</span>'
       +(e.country==='EU'?'<span class="mcTag eu">利率决议</span>':'')
       +(f?'<span class="mcTag fomc">FOMC</span>':'')
-      +'<span class="mcTag '+(e.country==='CN'?'':'ov')+'">'+mcEsc(e.category||'事件')+'</span></div>'
+      +'<span class="mcTag '+(e.category==='衍生品'?'deriv':(e.country==='CN'?'':'ov'))+'">'+mcEsc(e.category||'事件')+'</span></div>'
       +'<div><div class="mcETitle">'+mcEsc(e.title)+'</div><div class="mcEDesc">'+mcEsc(e.detail||'')+'</div>'
       +'<div class="mcSrc">'+mcEsc(e.source_name||'来源未获取')+(e.source_url?' · <a href="'+mcEsc(e.source_url)+'" target="_blank" rel="noopener">查看官方来源 ↗</a>':'')
       +(e.holiday_adjusted?' · 节假日顺延':'')
@@ -4451,7 +4452,7 @@ function rbRender(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612111607';
+  window.__QV = '202612111618';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
