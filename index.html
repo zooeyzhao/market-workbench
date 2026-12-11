@@ -524,6 +524,33 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
  .bbGrid{grid-template-columns:1fr 1fr}.bbDate{width:100%;margin-left:0}.mcTab{padding:8px 12px}
 }
 
+/* 指数调仓 */
+.rbBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 10px}
+.rbBar label{font-size:12.5px;font-weight:650;color:var(--ink2)}
+.rbSelect{min-width:190px;min-height:44px;padding:0 34px 0 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.78);color:var(--ink);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.rbSelect:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.rbEffective{font-size:11.5px;color:var(--ink3)}
+.rbGrid3,.rbGrid2{display:grid;gap:12px;margin-top:12px}
+.rbGrid3{grid-template-columns:repeat(3,minmax(0,1fr))}.rbGrid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rbCard{padding:13px 13px 11px;min-width:0}.rbCard h2{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.rbTop{margin-top:12px}.rbPie{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;align-items:center}
+.rbPie svg{width:132px;height:132px;display:block}.rbLegend{display:grid;gap:6px;min-width:0}
+.rbLegendRow{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:11px;color:var(--ink2)}
+.rbLegendRow i{width:8px;height:8px;border-radius:2px}.rbLegendRow b{font-weight:650;font-variant-numeric:tabular-nums}
+.rbChange{padding:8px 0;border-bottom:1px solid var(--divider)}.rbChange:last-child{border-bottom:0}
+.rbChangeHead{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2);margin-bottom:5px}
+.rbDeltaUp{color:#c8352a;font-weight:700}.rbDeltaDown{color:#12855c;font-weight:700}
+.rbBars{display:grid;gap:4px}.rbBarLine{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;gap:5px;align-items:center;font-size:9.5px;color:var(--ink3)}
+.rbTrack{height:6px;border-radius:4px;background:rgba(128,110,105,.09);overflow:hidden}.rbFill{height:100%;border-radius:4px}
+.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;width:100%;min-width:520px;font-size:10.5px}
+.rbTable th{text-align:left;padding:8px 7px;color:var(--ink3);background:#fbf7f5;border-bottom:1px solid var(--line);white-space:nowrap}
+.rbTable td{padding:7px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.45}.rbTable tr:last-child td{border-bottom:0}
+.rbTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rbInd{color:var(--ink3);font-size:9.5px}
+.rbNotice{padding:18px 12px;text-align:center;color:var(--ink3);font-size:11.5px;line-height:1.75}
+.rbSources{margin-top:8px;font-size:10.5px;color:var(--ink3);line-height:1.7}.rbSources a{color:var(--brand);text-decoration:none;margin-right:10px}
+@media(max-width:1020px){.rbGrid3{grid-template-columns:repeat(2,minmax(0,1fr))}.rbGrid3>.rbCard:last-child{grid-column:1/-1}}
+@media(max-width:640px){.rbGrid3,.rbGrid2{grid-template-columns:1fr}.rbGrid3>.rbCard:last-child{grid-column:auto}.rbPie{grid-template-columns:118px minmax(0,1fr)}.rbPie svg{width:118px;height:118px}.rbSelect{flex:1;min-width:150px}.rbEffective{width:100%}}
+
 /* ================= 液态玻璃主题（中性白灰底 + 单一品牌红，干净配色） ================= */
 :root{
   --bg:#f7f7f8;
@@ -1644,7 +1671,24 @@ footer{border-top:1px solid var(--line)}
   <div class="mcFootnote">口径修正：金额不能占「总股本」，本页改为「金额占当前总市值」；另列「已回购股数占总股本」。港股一般授权只有股数上限，不当作固定金额计划。</div>
   <div class="shead" style="margin-top:12px"><h2>自选股回购公告</h2><span class="note">A股12只 · 港股2只 · 仅自选股</span></div>
   <div class="bbList" id="bbList"></div></div>
-    <div class="mcPane" data-mcp="rebalance"><div class="card mcEmpty">指数调仓后续再讨论，本版不取数、不展示占位数值。</div></div>
+    <div class="mcPane" data-mcp="rebalance">
+  <div class="rbBar">
+    <label for="rbSelect">查看指数</label>
+    <select id="rbSelect" class="rbSelect" onchange="rbSet(this.value)" aria-label="选择指数"></select>
+    <span class="rbEffective" id="rbEffective"></span>
+  </div>
+  <div class="unMeta" id="rbMeta"></div><div class="rbSources" id="rbSources"></div>
+  <div class="rbGrid3">
+    <div class="card rbCard"><h2 id="rbBeforeTitle">调整前行业权重</h2><div id="rbBeforePie"></div></div>
+    <div class="card rbCard"><h2 id="rbAfterTitle">模拟调整后行业权重</h2><div id="rbAfterPie"></div></div>
+    <div class="card rbCard"><h2>前五大行业变化</h2><div id="rbChanges"></div></div>
+  </div>
+  <div class="rbGrid2">
+    <div class="card rbCard"><h2>调入市值 Top20</h2><div id="rbAdds"></div></div>
+    <div class="card rbCard"><h2>调出市值 Top20</h2><div id="rbRemoves"></div></div>
+  </div>
+  <div class="card rbCard rbTop"><h2 id="rbTopTitle">模拟调整后前十大重仓股</h2><div id="rbTop10"></div></div>
+</div>
   </div>
   </div>
   <div data-page="bond" style="display:none">
@@ -4161,7 +4205,7 @@ function mcInit(){
   if(!MC.month) MC.month=def.slice(0,7);
   var j=document.getElementById('mcJump'); if(j) j.value=MC.month;
   mcRenderCal(); mcRenderEvents(); mcRenderTab();
-  unRender('mu'); unRender('su'); bbRender();
+  unRender('mu'); unRender('su'); bbRender(); rbInit();
 }
 function mcShift(d){ MC.month=mcMonthShift(MC.month,d); var j=document.getElementById('mcJump'); if(j) j.value=MC.month; mcRenderCal(); }
 function mcJump(v){ if(!v) return; MC.month=v; mcRenderCal(); }
@@ -4200,6 +4244,7 @@ function mcRenderTab(){
   document.querySelectorAll('.mcPane').forEach(function(p){p.classList.toggle('on',p.dataset.mcp===MC.tab);});
   if(MC.tab==='unlock') unRender('mu');
   if(MC.tab==='buyback') bbRender();
+  if(MC.tab==='rebalance') rbRender();
 }
 function mcRenderEvents(){
   var box=document.getElementById('mcEvents'); if(!box) return;
@@ -4338,15 +4383,95 @@ function bbRender(){
 function mcVisibleRender(){
   if(!D)return;
   var h=(location.hash||'').replace('#','');
-  if(h==='macro'){mcRenderCal();mcRenderEvents();unRender('mu');bbRender();}
+  if(h==='macro'){mcRenderCal();mcRenderEvents();unRender('mu');bbRender();rbRender();}
   if(h==='stocks-unlock')unRender('su');
 }
-window.addEventListener('resize',function(){clearTimeout(window.__mcT);window.__mcT=setTimeout(function(){unRender('mu');unRender('su');bbRender();},180);});
+window.addEventListener('resize',function(){clearTimeout(window.__mcT);window.__mcT=setTimeout(function(){unRender('mu');unRender('su');bbRender();rbRender();},180);});
+
+/* ---------- 指数调仓：官方名单 + 明示的模拟权重 ---------- */
+var RB={code:'000300.SH',inited:false};
+var RB_ORDER=['000001.SH','000300.SH','000905.SH','000852.SH','930050.CSI','000903.SH','399903.SZ','000510.SH','399006.SZ','000688.SH'];
+function rbPack(){return D&&D.rebalance?D.rebalance:{};}
+function rbList(){
+ var x=rbPack().indices||[],a=Array.isArray(x)?x.slice():Object.keys(x).map(function(k){var v=Object.assign({},x[k]);if(!v.code)v.code=k;return v;});
+ a.sort(function(x,y){var ix=RB_ORDER.indexOf(x.code),iy=RB_ORDER.indexOf(y.code);return (ix<0?99:ix)-(iy<0?99:iy);});return a;
+}
+function rbInit(){
+ var sel=document.getElementById('rbSelect');if(!sel)return;
+ var a=rbList();sel.innerHTML=a.map(function(x){return '<option value="'+mcEsc(x.code)+'">'+mcEsc(x.name)+'</option>';}).join('');
+ if(!a.some(function(x){return x.code===RB.code;}))RB.code=a.length?a[0].code:'000300.SH';
+ sel.value=RB.code;RB.inited=true;rbRender();
+}
+function rbSet(code){RB.code=code;var sel=document.getElementById('rbSelect');if(sel)sel.value=code;rbRender();}
+function rbCurrent(){var a=rbList();return a.find(function(x){return x.code===RB.code;})||a[0]||null;}
+function rbWeight(x){return +(x.weight_pct!==undefined?x.weight_pct:(x.weight!==undefined?x.weight:x.value))||0;}
+function rbName(x){return x.name||x.industry||x.ind1||'未获取';}
+function rbSix(rows){
+ rows=(rows||[]).map(function(x){return {name:rbName(x),weight:rbWeight(x)};}).sort(function(a,b){return b.weight-a.weight;});
+ if(!rows.length)return [];
+ var suppliedOther=rows.filter(function(x){return x.name==='其他';}).reduce(function(s,x){return s+x.weight;},0);
+ var nonOther=rows.filter(function(x){return x.name!=='其他';});
+ var top=nonOther.slice(0,5),other=suppliedOther+nonOther.slice(5).reduce(function(s,x){return s+x.weight;},0);
+ if(nonOther.length>5||suppliedOther>0)top.push({name:'其他',weight:other});return top;
+}
+function rbPie(id,rows,emptyText){
+ var el=document.getElementById(id);if(!el)return;var a=rbSix(rows);
+ if(!a.length){el.innerHTML='<div class="rbNotice">'+mcEsc(emptyText||'行业权重未获取')+'</div>';return;}
+ var colors=['#c8352a','#dc7163','#e8a094','#703d4e','#c47a1e','#9aa5af'],total=a.reduce(function(s,x){return s+x.weight;},0)||100;
+ var acc=0,circ=2*Math.PI*46;
+ var s='<div class="rbPie"><svg viewBox="0 0 132 132" role="img" aria-label="行业权重饼图"><circle cx="66" cy="66" r="46" fill="none" stroke="rgba(128,110,105,.09)" stroke-width="20"/>';
+ a.forEach(function(x,i){var frac=x.weight/total,dash=Math.max(0,frac*circ-.7),gap=circ-dash,off=-acc*circ;acc+=frac;
+  s+='<circle cx="66" cy="66" r="46" fill="none" stroke="'+colors[i]+'" stroke-width="20" stroke-dasharray="'+dash+' '+gap+'" stroke-dashoffset="'+off+'" transform="rotate(-90 66 66)"><title>'+mcEsc(x.name)+' '+mcPct(x.weight)+'</title></circle>';});
+ s+='<text x="66" y="63" text-anchor="middle" font-size="11" fill="#9c8b86">合计</text><text x="66" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#5a4a45">100%</text></svg><div class="rbLegend">';
+ a.forEach(function(x,i){s+='<div class="rbLegendRow"><i style="background:'+colors[i]+'"></i><span>'+mcEsc(x.name)+'</span><b>'+mcPct(x.weight)+'</b></div>';});
+ el.innerHTML=s+'</div></div>';
+}
+function rbChanges(rows,after){
+ var el=document.getElementById('rbChanges');if(!el)return;
+ if(!rows||!rows.length){el.innerHTML='<div class="rbNotice">行业变化未获取</div>';return;}
+ var mx=Math.max(1,...rows.map(function(x){return Math.max(+x.before||0,+x.after||0);}));
+ el.innerHTML=rows.map(function(x){
+  var b=+x.before||0,a=+x.after||0,d=(x.delta_pp!==undefined?+x.delta_pp:a-b),cls=d>=0?'rbDeltaUp':'rbDeltaDown';
+  function bar(label,v,color){return '<div class="rbBarLine"><span>'+label+'</span><div class="rbTrack"><div class="rbFill" style="width:'+(v/mx*100)+'%;background:'+color+'"></div></div><b>'+mcPct(v)+'</b></div>';}
+  return '<div class="rbChange"><div class="rbChangeHead"><b>'+mcEsc(rbName(x))+'</b><span class="'+cls+'">'+(d>=0?'+':'')+d.toFixed(2)+'pp</span></div><div class="rbBars">'+bar('调整前',b,'#a9b0b7')+bar('调整后',a,'#c8352a')+'</div></div>';
+ }).join('');
+}
+function rbStockTable(id,rows,weight){
+ var el=document.getElementById(id);if(!el)return;
+ if(!rows||!rows.length){el.innerHTML='<div class="rbNotice">无定期调仓名单或明细未获取</div>';return;}
+ var h='<div class="rbTableWrap"><table class="rbTable"><thead><tr><th>代码 / 简称</th><th>申万一级 / 二级 / 三级</th><th class="num">总市值<br>(亿元)</th>'+(weight?'<th class="num">权重</th>':'')+'</tr></thead><tbody>';
+ rows.forEach(function(r){var ind=[r.ind1||r['申万一级'],r.ind2||r['申万二级'],r.ind3||r['申万三级']].map(function(x){return x||'未获取';});
+  var cap=r.market_cap!==undefined?r.market_cap:(r.total_mcap!==undefined?r.total_mcap:r['总市值_亿元']);
+  h+='<tr><td><b>'+mcEsc(r.code)+'</b><br>'+mcEsc(r.name)+'</td><td class="rbInd">'+mcEsc(ind[0])+' / '+mcEsc(ind[1])+' / '+mcEsc(ind[2])+'</td><td class="num">'+mcVal(cap)+'</td>'+(weight?'<td class="num">'+mcPct(rbWeight(r))+'</td>':'')+'</tr>';});
+ el.innerHTML=h+'</tbody></table></div>';
+}
+function rbRender(){
+ if(!RB.inited)return;var p=rbCurrent(),meta=document.getElementById('rbMeta');
+ if(!p){if(meta)meta.textContent='指数调仓数据未获取（2026-12-11）';return;}
+ var root=rbPack(),noReview=p.status==='no_periodic_review';
+ var bt=document.getElementById('rbBeforeTitle'),at=document.getElementById('rbAfterTitle'),tt=document.getElementById('rbTopTitle');
+ if(bt)bt.textContent=noReview?'当前行业权重':'调整前行业权重';
+ if(at)at.textContent=noReview?'定期调仓说明':'模拟调整后行业权重';
+ if(tt)tt.textContent=noReview?'当前前十大重仓股':'模拟调整后前十大重仓股';
+ var eff=document.getElementById('rbEffective');if(eff)eff.textContent=noReview?'综合指数 · 无半年度定期调仓':('生效日期 '+mcEsc(p.effective_date||'未获取')+' · 调整后为模拟权重');
+ if(meta)meta.textContent='调整前权重日期 '+(p.weight_date||root.weight_date||'未获取')+' · 市值日期 '+(p.market_cap_date||root.market_cap_date||'未获取')+' · '+(p.methodology||root.methodology||'');
+ rbPie('rbBeforePie',p.before_industry,'调整前行业权重未获取');
+ if(noReview){
+  rbPie('rbAfterPie',[],'上证指数为全样本综合指数，无本轮定期调入调出，不制作调整后模拟饼图。');
+  var ch=document.getElementById('rbChanges');if(ch)ch.innerHTML='<div class="rbNotice">无定期调仓，不计算行业调整变化。</div>';
+  rbStockTable('rbAdds',[]);rbStockTable('rbRemoves',[]);
+ }else{
+  rbPie('rbAfterPie',p.after_industry,'模拟调整后行业权重未获取');rbChanges(p.top_industry_changes,p.after_industry);
+  rbStockTable('rbAdds',p.adds||[]);rbStockTable('rbRemoves',p.removes||[]);
+ }
+ rbStockTable('rbTop10',p.top10||[],true);
+ var src=document.getElementById('rbSources');if(src){var urls=p.source_urls||[];src.innerHTML=urls.map(function(u,i){var url=typeof u==='string'?u:u.url;return '<a href="'+mcEsc(url)+'" target="_blank" rel="noopener">官方调整公告'+(urls.length>1?(i+1):'')+' ↗</a>';}).join('');}
+}
 </script>
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612111431';
+  window.__QV = '202612111451';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
