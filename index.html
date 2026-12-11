@@ -436,7 +436,7 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
   .qsel{width:100%}
   .qchk button{flex:1;justify-content:center}
 }
-/* 动态 · 宏观日历 / 解禁 / 回购：沿用工作台红色液态玻璃语言 */
+/* 动态 · 财经日历 / 解禁 / 回购：沿用工作台红色液态玻璃语言 */
 .mcHead{margin:4px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .mcHead h1{margin:0;font-size:20px;color:var(--ink);display:flex;align-items:center;gap:9px}
 .mcHead h1:before{content:"";width:4px;height:19px;border-radius:2px;background:var(--brand)}
@@ -534,7 +534,7 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .rbGrid3,.rbGrid2{display:grid;gap:12px;margin-top:12px}
 .rbGrid3{grid-template-columns:repeat(3,minmax(0,1fr))}.rbGrid2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rbCard{padding:13px 13px 11px;min-width:0}.rbCard h2{margin:0 0 10px;font-size:14px;color:var(--ink)}
-.rbTop{margin-top:12px}.rbPie{width:100%;min-height:270px;display:flex;align-items:center;justify-content:center}
+.rbTop{margin-top:12px}.rbTop .rbTableWrap{max-width:760px;margin:0 auto}.rbPie{width:100%;min-height:270px;display:flex;align-items:center;justify-content:center}
 .rbPie svg{display:block;width:100%;max-width:360px;height:auto;aspect-ratio:360/310;overflow:visible}
 .rbSlice{transition:opacity .15s}.rbSlice:hover{opacity:.8}.rbPieLabel{font-weight:600}
 .rbChange{padding:8px 0;border-bottom:1px solid var(--divider)}.rbChange:last-child{border-bottom:0}
@@ -543,13 +543,13 @@ details.sess li{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-botto
 .rbBars{display:grid;gap:4px}.rbBarLine{display:grid;grid-template-columns:34px minmax(0,1fr) 44px;gap:5px;align-items:center;font-size:9.5px;color:var(--ink3)}
 .rbTrack{height:6px;border-radius:4px;background:rgba(128,110,105,.09);overflow:hidden}.rbFill{height:100%;border-radius:4px}
 .rbGrid2>.rbCard>h2{margin:-13px -13px 11px;padding:11px 13px;border-radius:11px 11px 0 0;background:linear-gradient(135deg,#c8352a,#a92d26);color:#fff;border-bottom:1px solid rgba(128,35,30,.18);font-size:14px;letter-spacing:.02em}
-.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;width:100%;min-width:680px;font-size:12px}
+.rbTableWrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}.rbTable{border-collapse:collapse;table-layout:fixed;width:100%;min-width:600px;font-size:12px}
 .rbTable th{text-align:left;padding:9px 8px;color:var(--ink3);background:rgba(200,53,42,.055);border-bottom:1px solid var(--line);white-space:nowrap}
 .rbTable td{padding:9px 8px;border-bottom:1px solid var(--divider);color:var(--ink2);vertical-align:top;line-height:1.5}.rbTable tr:last-child td{border-bottom:0}
 .rbTable td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rbTable th.rbCode{width:100px}.rbTable th.rbName{width:88px}
+.rbTable th.rbCode{width:100px}.rbTable th.rbName{width:88px}.rbTable th:nth-child(3){width:190px}
 .rbTable .rbCode{white-space:nowrap;font-size:11.5px;font-variant-numeric:tabular-nums}.rbTable .rbName{white-space:nowrap;font-size:12.5px;font-weight:650;color:var(--ink)}
-.rbInd{color:var(--ink3);font-size:11.5px;min-width:180px}
+.rbInd{color:var(--ink3);font-size:11.5px;min-width:0;overflow-wrap:normal}
 .rbNotice{padding:18px 12px;text-align:center;color:var(--ink3);font-size:11.5px;line-height:1.75}
 .rbSources{margin-top:8px;font-size:10.5px;color:var(--ink3);line-height:1.7}.rbSources a{color:var(--brand);text-decoration:none;margin-right:10px}
 @media(max-width:1020px){.rbGrid3{grid-template-columns:repeat(2,minmax(0,1fr))}.rbGrid3>.rbCard:last-child{grid-column:1/-1}}
@@ -1614,7 +1614,7 @@ footer{border-top:1px solid var(--line)}
   </div>
   <div data-page="feed" style="display:none">
     
-  <div class="mcHead"><h1>宏观日历</h1><p>重点会议、宏观数据与央行决议提示；中国为红色标签，美国/其他海外为灰蓝，欧洲利率决议为绿色，<b>FOMC重点描边</b>。点击日期后，下方默认显示当天宏观事件。</p></div>
+  <div class="mcHead"><h1>财经日历</h1><p>重点会议、宏观数据与央行决议提示；中国为红色标签，美国/其他海外为灰蓝，欧洲利率决议为绿色，<b>FOMC重点描边</b>。点击日期后，下方默认显示当天财经事件。</p></div>
   <div class="card mcCal">
     <div class="mcCalBar">
       <button type="button" class="mcBtn" onclick="mcShift(-1)" aria-label="上一月">←</button>
@@ -1628,10 +1628,10 @@ footer{border-top:1px solid var(--line)}
     <div class="mcGrid" id="mcGrid"></div>
     <div class="mcLegend"><span><i style="background:#c8352a"></i>中国</span><span><i style="background:#6f7f90"></i>美国/其他海外</span><span><i style="background:#12855c"></i>欧洲利率决议</span><span><i style="background:#703d4e"></i>FOMC重点</span><span>每天最多3个标签，其余显示 +N，点击查看完整列表</span></div>
   </div>
-  <div class="mcFootnote">只列官方已确认日期的重点事件；国家统计局日程为初步计划，2027年中国数据日程尚未发布，不作推算。FOMC落在决议日。 未公布日期的中国未来会议不预填；日历空白不等于当日没有临时事件。</div>
+  <div class="mcFootnote">只列官方已确认日期的重点事件；国家统计局日程为初步计划，2027年中国数据日程尚未发布，不作推算。多日会议覆盖全部会期，FOMC/ECB/BOJ末日单独标利率决议。 未公布日期的中国未来会议不预填；日历空白不等于当日没有临时事件。</div>
   <div class="mcDetail" id="mcDetail">
     <div class="mcTabs">
-      <button type="button" class="mcTab on" data-mct="events" onclick="mcTab('events')">宏观事件</button>
+      <button type="button" class="mcTab on" data-mct="events" onclick="mcTab('events')">财经事件</button>
       <button type="button" class="mcTab" data-mct="unlock" onclick="mcTab('unlock')">股票解禁</button>
       <button type="button" class="mcTab" data-mct="buyback" onclick="mcTab('buyback')">股东回购</button>
       <button type="button" class="mcTab" data-mct="rebalance" onclick="mcTab('rebalance')">指数调仓</button>
@@ -4158,7 +4158,7 @@ function qaRead(st, arr){
     '<div class="t">自动判读 · '+qbIndexName(QA.idx)+' · '+D.qb.as_of+'</div>'
   + '<div class="b">'+txt+'</div><div class="rule">'+rule+' 本判读只复述规则，不构成投资建议。</div>';
 }
-/* ================= 宏观日历 / 解禁统计 / 自选股回购 ================= */
+/* ================= 财经日历 / 解禁统计 / 自选股回购 ================= */
 var MC = {month:null, selected:null, tab:'events'};
 var UN = {mu:{market:'A',offset:0}};
 var BB = {mu:'A'};
@@ -4225,7 +4225,7 @@ function mcRenderEvents(){
   var box=document.getElementById('mcEvents'); if(!box) return;
   var date=MC.selected, ev=mcEventsOn(date);
   var cn={CN:'中国',US:'美国',EU:'欧洲',OTHER:'其他'};
-  var h='<div class="mcEventHead"><h2>'+date+' · 宏观事件</h2><span>已核验 '+ev.length+' 项 · 点击日历其他日期可切换</span></div>';
+  var h='<div class="mcEventHead"><h2>'+date+' · 财经事件</h2><span>已核验 '+ev.length+' 项 · 点击日历其他日期可切换</span></div>';
   if(!ev.length){ h+='<div class="card mcEmpty">当前事件库未收录这一天的已确认事件。<br>这只表示本页数据覆盖情况，不代表当日没有新增会议或临时公告。</div>'; }
   else h+='<div class="card">'+ev.map(function(e){
     var f=/FOMC/i.test(e.title||'') && !/策略会议/.test(e.title||'');
@@ -4447,7 +4447,7 @@ function rbRender(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612111526';
+  window.__QV = '202612111552';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
