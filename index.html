@@ -1632,7 +1632,7 @@ footer{border-top:1px solid var(--line)}
           <button type="button" class="mcBtn" onclick="mcShift(1)" aria-label="下一月">→</button>
           <input type="month" class="mcJump" id="mcJump" onchange="mcJump(this.value)" aria-label="跳转月份">
           <button type="button" class="mcBtn" onclick="mcToday()">当前月</button>
-          <span class="mcAsOf">事件截至 2026-12-14 · 官方日程 + 衍生品规则推算</span>
+          <span class="mcAsOf">事件截至 2026-12-15 · 官方日程 + 衍生品规则推算</span>
         </div>
         <div class="mcWeek"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="mcGrid" id="mcGrid"></div>
@@ -4458,7 +4458,7 @@ function rbRender(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612151956';
+  window.__QV = '202612152037';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
