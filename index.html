@@ -1632,13 +1632,13 @@ footer{border-top:1px solid var(--line)}
           <button type="button" class="mcBtn" onclick="mcShift(1)" aria-label="下一月">→</button>
           <input type="month" class="mcJump" id="mcJump" onchange="mcJump(this.value)" aria-label="跳转月份">
           <button type="button" class="mcBtn" onclick="mcToday()">当前月</button>
-          <span class="mcAsOf">事件截至 2026-12-24 · 官方日程 + 衍生品规则推算</span>
+          <span class="mcAsOf">事件截至 2026-12-25 · 官方日程 + 衍生品规则推算</span>
         </div>
         <div class="mcWeek"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
         <div class="mcGrid" id="mcGrid"></div>
         <div class="mcLegend"><span><i style="background:#c8352a"></i>中国</span><span><i style="background:#6f7f90"></i>美国/其他海外</span><span><i style="background:#12855c"></i>欧洲利率决议</span><span><i style="background:#703d4e"></i>FOMC重点</span><span><i style="background:#2f5fd0"></i>衍生品到期/交割</span><span>每天最多3个标签，其余显示 +N，点击查看完整列表</span></div>
       </div>
-      <div class="mcFootnote">会议与数据只列官方已确认日期；多日会议覆盖全部会期，FOMC/ECB/BOJ末日单独标利率决议。衍生品覆盖股指期货/期权、ETF期权和季月国债期货：2026按交易所休市安排顺延，2027按国务院节假日安排推算并待交易所年度安排复核；商品衍生品因品种规则不同未批量纳入。 未公布日期的中国未来会议不预填；日历空白不等于当日没有临时事件。</div>
+      <div class="mcFootnote">会议与数据只列官方已确认日期；多日会议覆盖全部会期，FOMC/ECB/BOJ末日单独标利率决议。衍生品覆盖股指期货/期权、ETF期权和季月国债期货：2026—2027均按沪深交易所及中金所年度休市安排核对顺延；商品衍生品因品种规则不同未批量纳入。 未公布日期的中国未来会议不预填；日历空白不等于当日没有临时事件。</div>
       <div id="mcEvents"></div>
     </div>
     <div class="mcPane" data-mcp="unlock">
@@ -4458,7 +4458,7 @@ function rbRender(){
 <script>
 (function(){
   var tip = document.getElementById('loadTip');
-  window.__QV = '202612251729';
+  window.__QV = '202612251735';
   fetch('data.json?v=' + window.__QV)
     .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function(d){ if(tip) tip.style.display='none'; boot(d); })
